@@ -13,6 +13,9 @@ const nextConfig = {
       { source: "/programs/the-becoming", destination: "/thementorship", permanent: true },
       { source: "/the-mentorship", destination: "/thementorship", permanent: true },
       { source: "/thebecoming", destination: "/thementorship", permanent: true },
+      // Clean, shareable link to the Power Hour booking page (slug stays `ignite` internally).
+      { source: "/power-hour", destination: "/programs/ignite", permanent: false },
+      { source: "/powerhour", destination: "/programs/ignite", permanent: false },
     ];
   },
 };
