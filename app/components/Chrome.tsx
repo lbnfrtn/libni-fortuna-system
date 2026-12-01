@@ -13,7 +13,6 @@ const NAV: NavItem[] = [
     label: "Work with Me", href: "/work-with-me", children: [
       { label: "Work with Me · Overview", href: "/work-with-me" },
       { label: "One-on-One Mentorship", href: "/one-on-one" },
-      { label: "Liberate · Group Coaching", href: "/liberate" },
       { label: "Essence Retreat", href: "/programs/essence-retreat" },
       { label: "Founders Circle", href: "/programs/founders-circle" },
       { label: "Workshops & Trainings", href: "/programs/workshops" },
@@ -47,15 +46,9 @@ function NavA({ item, className }: { item: NavLink; className?: string }) {
 // Site-wide announcement. It sits in normal flow above the nav and scrolls
 // away, so the nav can pin to the top on its own.
 export function AnnouncementBar() {
-  return (
-    <div className="ed-topbar">
-      <Link href="/liberate">
-        <b>Now open</b>
-        <span>Liberate — a 3-month group coaching experience. Next intake begins November 17, 2026.</span>
-        <u className="ed-topbar-cta">Read more</u>
-      </Link>
-    </div>
-  );
+  // Hidden while Liberate is off the site (Libni, 2026-12-02). To bring back a
+  // site-wide banner, return the <div className="ed-topbar">…</div> with new copy.
+  return null;
 }
 
 // Shared header + footer for the PUBLIC marketing pages.

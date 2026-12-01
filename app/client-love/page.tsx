@@ -113,7 +113,7 @@ export default async function ClientLove() {
       <EdFinal
         title="Your story could be"
         gold="the next turning point."
-        ctas={[{ label: "Find your path", href: "/start", variant: "gold" }, { label: "Explore Liberate", href: "/liberate", variant: "light" }]}
+        ctas={[{ label: "Find your path", href: "/start", variant: "gold" }, { label: "Work with me 1:1", href: "/programs/the-becoming", variant: "light" }]}
       />
     </SitePage>
   );

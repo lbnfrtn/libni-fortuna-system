@@ -67,7 +67,7 @@ export default async function Stories() {
             <h2 className="ed-display-md">When you come home to yourself, everything begins to shift.</h2>
           </div>
           <div className="ed-off1 ed-reveal">
-            <EdCtas ctas={[{ label: "Explore Liberate", href: "/liberate", variant: "ink" }, { label: "Work with me 1:1", href: "/programs/the-becoming", variant: "ghost" }]} />
+            <EdCtas ctas={[{ label: "Work with me 1:1", href: "/programs/the-becoming", variant: "ink" }, { label: "Find your path", href: "/start", variant: "ghost" }]} />
             <p style={{ marginTop: 22 }}><Link href="/client-love" className="ed-link">Videos, screenshots and more</Link></p>
           </div>
         </div>

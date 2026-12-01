@@ -141,7 +141,7 @@ const BECOMING_Q: Question[] = [
       BECOMING_INVEST.notReady,
     ],
     routes: [
-      { on: BECOMING_INVEST.group, text: "Beautiful — that sounds like Liberate: the same depth, held in a small circle. Have a look, and still send this through if you'd like me to reach out.", cta: "Explore Liberate", href: "/liberate" },
+      { on: BECOMING_INVEST.group, text: "Beautiful — that sounds like coming home alongside others. Group rounds are between intakes right now, but send this through and I'll reach out when the next one opens — or we can begin one-to-one.", cta: "See how we work together", href: "/work-with-me" },
       { on: BECOMING_INVEST.retreat, text: "Then a retreat may be your doorway — four days to come all the way home. Have a look, and still send this through if you'd like me to reach out.", cta: "Explore the retreat", href: "/programs/essence-retreat" },
       { on: BECOMING_INVEST.powerHour, text: "A beautiful place to start. The Power Hour is ninety minutes, just us — you'll leave clearer, and we'll both know whether The Becoming is next.", cta: "See the Power Hour", href: "/programs/ignite" },
       { on: BECOMING_INVEST.workshops, text: "Lovely — the monthly Workshops are ongoing support for ₱999 a month: live workshops, webinars and journaling prompts. Have a look, and still send this through if you'd like.", cta: "Explore the Workshops", href: "/workshops" },

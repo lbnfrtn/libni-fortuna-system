@@ -135,7 +135,6 @@ export default async function WorkWithMe() {
             <p className="ed-lede ed-muted">Held by others — over a season, or one immersive stretch.</p>
           </div>
           <div className="ww-grid g2">
-            <ProgramCard slug="liberate" tag="Group · 12 weeks" cta="Explore Liberate" image={photo("offer_liberate", "/photos/liberate/inside-8.jpg")} />
             <ProgramCard slug="essence-retreat" tag="Retreat · 4 days · Siargao" cta="Explore Essence" image={photo("offer_essence", "/photos/liberate/retreat-1.jpg")} />
           </div>
         </div>

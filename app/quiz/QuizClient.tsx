@@ -66,7 +66,7 @@ const DOORS: Record<Door, { name: string; why: string; href: string; cta: string
   "project-me": { name: "Project Me", why: "A daily practice in your pocket — something to listen to, a way to breathe, a place to write it out.", href: "https://projectme.libni.co", cta: "Open Project Me" },
   "essence-retreat": { name: "Essence Retreat", why: "Four days in Siargao to come all the way home, held in a circle of twenty.", href: "/programs/essence-retreat", cta: "Discover Essence" },
   "the-becoming": { name: "The Becoming", why: "Twelve weeks of sustained 1:1 work at the root — my deepest container.", href: "/programs/the-becoming", cta: "Explore The Becoming" },
-  liberate: { name: "Liberate", why: "Transformation held in a small circle — depth, with the strength of not being alone.", href: "/liberate", cta: "Explore Liberate" },
+  liberate: { name: "In a circle", why: "You grow best alongside others walking the same road. Group rounds are between intakes right now — see the ways we can work together.", href: "/work-with-me", cta: "Explore ways to work together" },
 };
 
 export default function QuizClient() {

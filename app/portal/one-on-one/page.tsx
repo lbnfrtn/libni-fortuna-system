@@ -81,7 +81,7 @@ export default async function OneOnOnePortal() {
           </div>
           <div className="ed-off1 ed-reveal" style={{ color: "rgba(251,249,246,.75)" }}>
             <p><a href="mailto:hello@libni.co" style={{ borderBottom: "1px solid var(--ed-gold)" }}>hello@libni.co</a></p>
-            <p style={{ marginTop: 14, fontSize: 15 }}>Want to go deeper after this? <Link href="/one-on-one" style={{ borderBottom: "1px solid var(--ed-gold)" }}>The two doors</Link> · <Link href="/liberate" style={{ borderBottom: "1px solid var(--ed-gold)" }}>Liberate</Link></p>
+            <p style={{ marginTop: 14, fontSize: 15 }}>Want to go deeper after this? <Link href="/one-on-one" style={{ borderBottom: "1px solid var(--ed-gold)" }}>The two doors</Link></p>
           </div>
         </div>
       </section>

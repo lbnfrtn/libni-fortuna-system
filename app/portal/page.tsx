@@ -43,7 +43,7 @@ export default async function PortalPage({ searchParams }: { searchParams: Promi
               <PortalLogin program={picked} />
               <p className="ed-muted" style={{ fontSize: 14, marginTop: 36 }}>
                 {picked === "liberate"
-                  ? <>Not in Liberate yet? <Link href="/liberate" className="ed-link">See the next intake</Link></>
+                  ? <>Not in Liberate yet? <Link href="/work-with-me" className="ed-link">See how to work with me</Link></>
                   : <>Not working with me 1:1 yet? <Link href="/one-on-one" className="ed-link">See the two doors</Link></>}
               </p>
             </>

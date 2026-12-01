@@ -16,6 +16,10 @@ const nextConfig = {
       // Clean, shareable link to the Power Hour booking page (slug stays `ignite` internally).
       { source: "/power-hour", destination: "/programs/ignite", permanent: false },
       { source: "/powerhour", destination: "/programs/ignite", permanent: false },
+      // Liberate is off the site between cohorts (Libni, 2026-12-02). Send any
+      // visit or old link home. Remove these two lines to bring the page back.
+      { source: "/liberate", destination: "/", permanent: false },
+      { source: "/liberate/:path*", destination: "/", permanent: false },
     ];
   },
 };
