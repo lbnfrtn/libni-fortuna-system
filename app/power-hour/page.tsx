@@ -27,7 +27,7 @@ export default async function IgnitePage() {
         meta={{ label: "Investment", value: peso(offer.pricePHP!) }}
         ctas={[{ label: "Book your session", href: "#book", variant: "gold" }, { label: "Talk to me first", href: "/contact", variant: "light" }]}
         image="/photos/libni-portrait.jpg"
-        alt="Ignite"
+        alt="Libni Fortuna"
       />
 
       <section className="ed-sec ed-ivory" id="book">

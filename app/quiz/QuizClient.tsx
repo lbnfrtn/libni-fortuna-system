@@ -62,7 +62,7 @@ const SPACES: Record<Space, { name: string; line: string; body: string }> = {
 };
 
 const DOORS: Record<Door, { name: string; why: string; href: string; cta: string }> = {
-  ignite: { name: "Power Hour", why: "One focused 90-minute session — the simplest, most honest way to begin.", href: "/programs/ignite", cta: "Explore Power Hour" },
+  ignite: { name: "Power Hour", why: "One focused 90-minute session — the simplest, most honest way to begin.", href: "/power-hour", cta: "Explore Power Hour" },
   "project-me": { name: "Project Me", why: "A daily practice in your pocket — something to listen to, a way to breathe, a place to write it out.", href: "https://projectme.libni.co", cta: "Open Project Me" },
   "essence-retreat": { name: "Essence Retreat", why: "Four days in Siargao to come all the way home, held in a circle of twenty.", href: "/programs/essence-retreat", cta: "Discover Essence" },
   "the-becoming": { name: "The Becoming", why: "Twelve weeks of sustained 1:1 work at the root — my deepest container.", href: "/programs/the-becoming", cta: "Explore The Becoming" },

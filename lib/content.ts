@@ -272,7 +272,7 @@ export const DEFAULT_BRANDS: Brand[] = [
 export const DEFAULT_BIO_LINKS: BioLink[] = [
   { id: "mentorship", label: "Apply for 1:1 mentorship", note: "The Becoming · 12 weeks, just us", href: "/apply/the-becoming" },
   { id: "programs", label: "Join a program", note: "Liberate, retreats, workshops", href: "/work-with-me" },
-  { id: "power-hour", label: "Book a Power Hour", note: "90 minutes to move what’s stuck", href: "/programs/ignite" },
+  { id: "power-hour", label: "Book a Power Hour", note: "90 minutes to move what’s stuck", href: "/power-hour" },
   { id: "speaker", label: "Get me as your speaker", note: "Keynotes, workshops, retreats", href: "/speaking" },
   { id: "newsletter", label: "Subscribe to my newsletter", note: "Letters, practices, a free guide", href: "/resources" },
   { id: "brands", label: "Brand collabs & PR kit", note: "Partnerships, activations, the media kit", href: "/programs/brands" },

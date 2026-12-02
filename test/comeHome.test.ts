@@ -25,11 +25,14 @@ describe("Come Home to Yourself", () => {
     expect(orderTokenValid("LF-come-home-abc-1234", undefined)).toBe(false);
   });
 
-  it("sends buyers to its own welcome page; other offers keep /welcome/<slug>", async () => {
+  it("sends buyers to a friendly welcome page; offers without one keep /welcome/<slug>", async () => {
     const o = await createOrder({ offerSlug: "come-home", planType: "full", contact: { name: "Maria", email: "m@example.com" }, createdBy: "website" });
     expect(o.totalPHP).toBe(499);
     expect(welcomeLink(o)).toContain(`/come-home/welcome?o=${encodeURIComponent(o.id)}&t=${orderToken(o.id)}`);
-    expect(welcomeLink({ id: "LF-ignite-x-1", offerSlug: "ignite" })).toContain("/welcome/ignite?o=LF-ignite-x-1&t=");
+    // Power Hour keeps the internal slug `ignite` but lands clients on /welcome/power-hour.
+    expect(welcomeLink({ id: "LF-ignite-x-1", offerSlug: "ignite" })).toContain("/welcome/power-hour?o=LF-ignite-x-1&t=");
+    // An offer with no custom welcomePath falls back to /welcome/<slug>.
+    expect(welcomeLink({ id: "LF-tb-x-1", offerSlug: "the-becoming" })).toContain("/welcome/the-becoming?o=LF-tb-x-1&t=");
   });
 
   it("paying tags the buyer in EmailOctopus with their personal link", async () => {

@@ -143,7 +143,7 @@ const BECOMING_Q: Question[] = [
     routes: [
       { on: BECOMING_INVEST.group, text: "Beautiful — that sounds like coming home alongside others. Group rounds are between intakes right now, but send this through and I'll reach out when the next one opens — or we can begin one-to-one.", cta: "See how we work together", href: "/work-with-me" },
       { on: BECOMING_INVEST.retreat, text: "Then a retreat may be your doorway — four days to come all the way home. Have a look, and still send this through if you'd like me to reach out.", cta: "Explore the retreat", href: "/programs/essence-retreat" },
-      { on: BECOMING_INVEST.powerHour, text: "A beautiful place to start. The Power Hour is ninety minutes, just us — you'll leave clearer, and we'll both know whether The Becoming is next.", cta: "See the Power Hour", href: "/programs/ignite" },
+      { on: BECOMING_INVEST.powerHour, text: "A beautiful place to start. The Power Hour is ninety minutes, just us — you'll leave clearer, and we'll both know whether The Becoming is next.", cta: "See the Power Hour", href: "/power-hour" },
       { on: BECOMING_INVEST.workshops, text: "Lovely — the monthly Workshops are ongoing support for ₱999 a month: live workshops, webinars and journaling prompts. Have a look, and still send this through if you'd like.", cta: "Explore the Workshops", href: "/workshops" },
       { on: BECOMING_INVEST.notReady, text: "Thank you for your honesty — that matters more than a yes. The door stays open. Let me send you my letters and a free guide in the meantime.", cta: "Join my newsletter", href: "/resources" },
     ],
@@ -173,7 +173,7 @@ function liberateQuestions(): Question[] {
         hard: true,
         text: "Thank you for your honesty — that matters more than a yes. Liberate asks for a real investment, and I'd rather you come when it's within reach than stretch for it. The door stays open. If you'd like a smaller first step, the Power Hour is ninety minutes, just us.",
         cta: "See the Power Hour",
-        href: "/programs/ignite",
+        href: "/power-hour",
       },
     },
     { id: "questions", label: "What would you like to talk through on the call?", type: "textarea", placeholder: "Anything you're unsure about — the pace, the payment plan, whether it's the right space for you." },

@@ -110,7 +110,7 @@ export default async function ComeHomeWelcome({ searchParams }: { searchParams: 
               <p className="ch-italic" style={{ marginTop: 14 }}>Because there is so much more of you waiting to be lived.</p>
             </div>
             <div className="ed-off1 ch-next">
-              <a className="ch-next-row" href="/programs/ignite">
+              <a className="ch-next-row" href="/power-hour">
                 <small>1:1 · 90 minutes</small>
                 <h3>Power Hour</h3>
                 <p>One focused conversation to move what&rsquo;s been stuck. Ninety minutes, just the two of us.</p>

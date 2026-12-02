@@ -31,6 +31,7 @@ export const OFFERS: Record<string, Offer> = {
     allowDeposit: false,
     methods: ["GCASH", "PAYMAYA", "QRPH", "CREDIT_CARD"],
     onboardingPack: "ignite",
+    welcomePath: "/welcome/power-hour",
     refundNote:
       "Life happens — you can reschedule once with at least 48 hours' notice. Sessions cancelled with less notice, or missed, aren't refundable, but let's talk if something serious came up.",
   },
@@ -48,6 +49,7 @@ export const OFFERS: Record<string, Offer> = {
     allowDeposit: false,
     methods: ["GCASH", "PAYMAYA", "QRPH", "CREDIT_CARD"],
     onboardingPack: "ignite",
+    welcomePath: "/welcome/power-hour-in-person",
     refundNote:
       "Life happens — you can reschedule once with at least 48 hours' notice. Sessions cancelled with less notice, or missed, aren't refundable, but let's talk if something serious came up.",
     hideFromStart: true,
@@ -266,8 +268,16 @@ export const OFFERS: Record<string, Offer> = {
   },
 };
 
+// Public-facing aliases: a client-friendly slug maps to the real internal one,
+// so URLs like /welcome/power-hour resolve without renaming the stored slug
+// (which would break existing orders, tags and already-sent links). 2026-12-02.
+const OFFER_ALIASES: Record<string, string> = {
+  "power-hour": "ignite",
+  "power-hour-in-person": "ignite-in-person",
+};
+
 export function getOffer(slug: string): Offer | undefined {
-  return OFFERS[slug];
+  return OFFERS[slug] ?? OFFERS[OFFER_ALIASES[slug]];
 }
 
 export function listOffers(): Offer[] {

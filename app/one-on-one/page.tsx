@@ -30,7 +30,7 @@ export default async function OneOnOne() {
         title={<>1:1 <span className="ed-gold">support.</span></>}
         lede="I take a handful of people into private work at a time."
         sub="Two doors. Ninety minutes to move what’s been stuck — or twelve weeks to go to the root and stay there until it’s done. Both are just you and me."
-        ctas={[{ label: "Explore The Becoming", href: "/programs/the-becoming", variant: "gold" }, { label: "Book a Power Hour", href: "/programs/ignite", variant: "light" }]}
+        ctas={[{ label: "Explore The Becoming", href: "/programs/the-becoming", variant: "gold" }, { label: "Book a Power Hour", href: "/power-hour", variant: "light" }]}
         image={photo("oneonone_hero")}
         alt="Libni Fortuna"
       />
@@ -82,7 +82,7 @@ export default async function OneOnOne() {
               </>
             )}
             <p className="ed-oneone-price"><span>Investment</span><b>{peso(ph.pricePHP!)}</b><em>90 minutes · online or in person · pay &amp; book</em></p>
-            <EdCtas ctas={[{ label: "Book your session", href: "/programs/ignite#book", variant: "ink" }, { label: "Read the full page", href: "/programs/ignite", variant: "ghost" }]} />
+            <EdCtas ctas={[{ label: "Book your session", href: "/power-hour#book", variant: "ink" }, { label: "Read the full page", href: "/power-hour", variant: "ghost" }]} />
           </div>
         </div>
       </section>
@@ -112,7 +112,7 @@ export default async function OneOnOne() {
         title="Ready to be met?"
         gold="Let’s begin, one to one."
         copy={["Apply for The Becoming and we’ll talk first. Or book a Power Hour and I’ll see you in ninety minutes."]}
-        ctas={[{ label: "Explore The Becoming", href: "/programs/the-becoming", variant: "gold" }, { label: "Book a Power Hour", href: "/programs/ignite", variant: "light" }]}
+        ctas={[{ label: "Explore The Becoming", href: "/programs/the-becoming", variant: "gold" }, { label: "Book a Power Hour", href: "/power-hour", variant: "light" }]}
       />
     </SitePage>
   );
