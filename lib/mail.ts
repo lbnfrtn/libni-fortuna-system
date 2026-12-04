@@ -13,6 +13,8 @@ export interface MailInput {
   /** Plain text with blank lines between paragraphs; URLs become links. */
   text: string;
   unsubscribeUrl?: string;
+  /** Who a reply goes to. Default hello@libni.co; internal alerts set it to the person who wrote in. */
+  replyTo?: string;
 }
 export interface MailResult { ok: boolean; id?: string; mock?: boolean; error?: string }
 
@@ -73,7 +75,7 @@ export async function sendMail(input: MailInput): Promise<MailResult> {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: mailFrom(), to: [input.to], reply_to: "hello@libni.co", subject: input.subject, html, text: input.text, headers }),
+      body: JSON.stringify({ from: mailFrom(), to: [input.to], reply_to: input.replyTo || "hello@libni.co", subject: input.subject, html, text: input.text, headers }),
     });
     const j = (await res.json().catch(() => ({}))) as { id?: string; message?: string; name?: string };
     if (!res.ok) return { ok: false, error: j.message || j.name || `HTTP ${res.status}` };

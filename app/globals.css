@@ -60,6 +60,20 @@
   --color-plum: var(--plum);
   --font-serif: var(--font-serif);
   --font-sans: var(--font-body);
+
+  /* Alpha Human Training section (/alphahumantraining) — its own palette, prefixed ah- so it never
+     changes libni.co's colours. Fonts come from variables set in app/alphahumantraining/layout.tsx. */
+  --color-ah-ink: #171717;
+  --color-ah-ink-2: #222120;
+  --color-ah-gold: #c99a5b;
+  --color-ah-cream: #fbf8f2;
+  --color-ah-soft-gold: #e4c99d;
+  --color-ah-taupe: #8a7966;
+  --color-ah-dark-taupe: #5e5143;
+  --color-ah-bronze: #8a6228;
+  --color-ah-sand: #e8e0d2;
+  --color-ah-paper: #ffffff;
+  --font-ah-display: var(--font-ah-mont), ui-sans-serif, system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }

@@ -1,0 +1,179 @@
+/* Alpha Human Training and Coaching — its own brand inside libni.co (/alphahumantraining).
+   Palette from AlphaHuman-Brand-Assets: Ink / Warm Gold / Warm Cream (55 / 30 / 10).
+   Warm Gold is for shapes only on cream (2.4:1); gold-coloured TEXT on cream uses Deep Bronze.
+
+   Everything is prefixed `ah-` or scoped under `.ah`, so nothing here touches the rest of libni.co.
+   Colour/font utilities (bg-ah-ink, font-ah-display…) are tokens in app/globals.css @theme.
+
+   Cascade note: libni.co's globals.css styles bare h1–h4, p, a, label and inputs WITHOUT a layer,
+   which would beat every Tailwind utility (those live in @layer utilities). The unlayered rule at the
+   bottom rolls those elements back to the layered styles (Tailwind + the components below). */
+
+@layer components {
+  .ah {
+    --ah-ink: #171717;
+    --ah-gold: #c99a5b;
+    --ah-cream: #fbf8f2;
+    --ah-soft-gold: #e4c99d;
+    --ah-taupe: #8a7966;
+    --ah-dark-taupe: #5e5143;
+    --ah-bronze: #8a6228;
+    --ah-sand: #e8e0d2;
+    --ah-paper: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--ah-cream);
+    color: var(--ah-ink);
+    font-family: var(--font-ah-dm), ui-sans-serif, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .ah ::selection { background: var(--ah-soft-gold); color: var(--ah-ink); }
+  .ah :focus-visible { outline: 2px solid var(--ah-gold); outline-offset: 3px; }
+
+  .ah-wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
+  @media (min-width: 768px) { .ah-wrap { padding-inline: 40px; } }
+
+  .ah-sec { padding-block: 72px; }
+  @media (min-width: 768px) { .ah-sec { padding-block: 120px; } }
+
+  /* Eyebrow / label: Montserrat SemiBold, capitals, wide tracking (brand tagline style). */
+  .ah-eyebrow {
+    font-family: var(--font-ah-mont), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--ah-bronze);
+    margin: 0;
+  }
+  .ah-on-ink .ah-eyebrow { color: var(--ah-soft-gold); }
+
+  /* Display type echoes the wordmark: a Light line, then a Bold line. */
+  .ah-display {
+    font-family: var(--font-ah-mont), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+  }
+  .ah-display .ah-lt { font-weight: 300; display: block; }
+  .ah-display .ah-bd { font-weight: 700; display: block; }
+  .ah-h1 { font-size: clamp(2.5rem, 7vw, 5.25rem); }
+  .ah-h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); }
+  .ah-h3 {
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-family: var(--font-ah-mont), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .ah-lede { font-size: clamp(1.06rem, 1.6vw, 1.25rem); line-height: 1.6; color: var(--ah-dark-taupe); }
+  .ah-on-ink .ah-lede { color: #d9d2c6; }
+
+  .ah-rule { display: block; width: 56px; height: 1px; background: var(--ah-gold); }
+
+  /* Buttons */
+  .ah-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 28px;
+    font-family: var(--font-ah-mont), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .ah-btn:active { transform: translateY(1px); }
+  .ah-btn-gold { background: var(--ah-gold); color: var(--ah-ink); }
+  .ah-btn-gold:hover { background: var(--ah-soft-gold); color: var(--ah-ink); }
+  .ah-btn-ink { background: var(--ah-ink); color: var(--ah-cream); }
+  .ah-btn-ink:hover { background: var(--ah-bronze); color: var(--ah-cream); }
+  .ah-btn-line { border-color: currentColor; }
+  .ah-btn-line:hover { background: var(--ah-ink); color: var(--ah-cream); border-color: var(--ah-ink); }
+  .ah-on-ink .ah-btn-line:hover { background: var(--ah-cream); color: var(--ah-ink); border-color: var(--ah-cream); }
+
+  .ah-link-arrow {
+    font-family: var(--font-ah-mont), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--ah-gold);
+    padding-bottom: 6px;
+  }
+  .ah-link-arrow svg { transition: transform .25s ease; }
+  .ah-link-arrow:hover svg { transform: translateX(4px); }
+
+  /* Arch-topped photo frame */
+  .ah-arch { border-radius: 999px 999px 0 0; overflow: hidden; }
+
+  /* Press logos: one tone so the row reads as a single line of marks. */
+  .ah-press-logo {
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: multiply;
+    opacity: 0.72;
+    transition: opacity .25s ease;
+  }
+  .ah-press-logo:hover { opacity: 1; }
+
+  /* Form fields */
+  .ah-field {
+    width: 100%;
+    background: var(--ah-paper);
+    border: 1px solid var(--ah-sand);
+    border-radius: 0;
+    padding: 14px 16px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ah-ink);
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .ah-field:focus { outline: none; border-color: var(--ah-gold); box-shadow: 0 0 0 3px rgba(201,154,91,.18); }
+  .ah-field::placeholder { color: #a99c8b; }
+  .ah-label {
+    display: block;
+    font-family: var(--font-ah-mont), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .ah-label .ah-opt { font-weight: 400; letter-spacing: 0.04em; text-transform: none; color: var(--ah-taupe); }
+
+  /* Gentle rise on load (hero) and on scroll (where supported). */
+  .ah-rise { animation: ah-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .ah-rise-2 { animation-delay: .12s; }
+  .ah-rise-3 { animation-delay: .24s; }
+  .ah-rise-4 { animation-delay: .36s; }
+  @supports (animation-timeline: view()) {
+    .ah-reveal {
+      animation: ah-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ah-rise, .ah-reveal { animation: none !important; }
+  }
+}
+
+@keyframes ah-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Unlayered on purpose (see the cascade note at the top). */
+.ah h1, .ah h2, .ah h3, .ah h4, .ah p, .ah a, .ah a:hover, .ah label,
+.ah input, .ah select, .ah textarea, .ah input:focus, .ah select:focus, .ah textarea:focus {
+  all: revert-layer;
+}

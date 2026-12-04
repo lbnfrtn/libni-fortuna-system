@@ -7,7 +7,7 @@ import { sendMail, mailConfigured } from "@/lib/mail";
 // personally follow up. The admin's Today page surfaces the same as live counts.
 // ============================================================================
 
-function ownerEmail(): string {
+export function ownerEmail(): string {
   return (process.env.NOTIFY_OWNER_EMAIL || "hello@libni.co").trim();
 }
 
