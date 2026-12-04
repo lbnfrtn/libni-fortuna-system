@@ -189,8 +189,8 @@ export const OFFERS: Record<string, Offer> = {
     blurb: "The membership app — daily practice, breathwork and The Circle.",
     track: "consumer",
     journey: "E",
-    pricePHP: 1499,
-    priceUnit: "per 3 months",
+    pricePHP: 777, // founding price, locked for life, for anyone who joins by 11 Jan 2027 (then ₱999/mo; update this on 12 Jan)
+    priceUnit: "a month · founding price until Jan 11",
     allowPayInFull: false,
     allowInstalments: false,
     allowDeposit: false,

@@ -6,4 +6,4 @@
 // /programs/project-me, the Find-your-path and quiz results, and the portal
 // picker. The app itself (app.libni.co) keeps running for existing members.
 // To launch: set this to true and deploy.
-export const PROJECT_ME_LIVE = false;
+export const PROJECT_ME_LIVE = true;
