@@ -92,7 +92,7 @@ That's why I made Project Me. It's a pocket sanctuary. Tell it how you feel and 
 
 Inside: daily practices matched to how you feel, breathwork and guided audio, journaling prompts, and The Circle, a monthly live call.
 
-It's ₱1,499 for three months.
+As a founding member it's ₱777 a month, and that price is locked for life. It's only open until January 11.
 
 See Project Me: https://projectme.libni.co
 

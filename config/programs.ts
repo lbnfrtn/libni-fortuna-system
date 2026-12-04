@@ -169,7 +169,7 @@ export const PROGRAMS: Record<string, Program> = {
     includes: ["Daily practices matched to how you feel", "Breathwork &amp; guided audio", "Journaling prompts", "The Circle — a monthly live call"],
     details: [
       { label: "Format", value: "Membership app" },
-      { label: "Billing", value: "Every 3 months" },
+      { label: "Price", value: "₱777 a month, locked for life · founding price until Jan 11" },
     ],
   },
 
