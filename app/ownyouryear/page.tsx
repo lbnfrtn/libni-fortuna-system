@@ -6,46 +6,66 @@ import "./own-your-year.css";
 // Own Your Year — an interactive full-year wall calendar (a digital product).
 // SOLD ON PAYHIP, not through this site's own Xendit checkout (Libni's choice,
 // Dec 2026). So this page only links out — it adds no offer, payment or email.
+// Payhip emails every buyer a receipt with their download link automatically.
 // PRICE is shown for display only and MUST match the Payhip listing below.
 // If this ever becomes a native offer, move the price into config/offers.ts.
 const PAYHIP_URL = "https://payhip.com/b/xCKn0";
 const PRICE = "₱750";
 
-const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-// Decorative sample blocks for the preview: [month index, left %, width %, colour index].
-const BARS: [number, number, number, number][] = [
-  [0, 55, 22, 0], [1, 10, 10, 2], [2, 70, 16, 4], [3, 40, 20, 1],
-  [4, 8, 10, 3], [5, 2, 34, 3], [6, 60, 14, 5], [7, 78, 16, 0],
-  [8, 30, 12, 1], [9, 55, 24, 4], [10, 12, 10, 2], [11, 40, 30, 0],
+const IMG_DESKTOP = "/photos/own-your-year/planner-desktop.jpg";
+const IMG_PHONE = "/photos/own-your-year/planner-phone.jpg";
+
+const USES: [string, string][] = [
+  ["The big things", "Trips, launches, retreats, the course you keep putting off — see where they fit before the year fills up."],
+  ["Your rest", "Block whole seasons to slow down, so rest stops being whatever is left over."],
+  ["Your people", "Birthdays, anniversaries, date nights, book club. The moments that matter, never forgotten."],
+  ["Your word", "Name the one word your year is about, and keep it at the top where you'll see it every day."],
 ];
-const BAR_VARS = ["var(--oy-b0)", "var(--oy-b1)", "var(--oy-b2)", "var(--oy-b3)", "var(--oy-b4)", "var(--oy-b5)"];
+
+const STEPS: [string, string][] = [
+  ["Get it", "One-time payment through a secure checkout. Your download arrives instantly, and the link comes to your inbox too."],
+  ["Open it", "It's a single file. Double-click and it opens in your browser — no app, no account, no learning curve."],
+  ["Fill your year", "Drag across days to plan, colour-code, add stickers, and set it as your wallpaper. It saves itself as you go."],
+];
 
 const FEATURES: [string, string, string][] = [
   ["🗓️", "Your whole year, at a glance", "All twelve months on one screen — the view your mind actually wants."],
-  ["🖱️", "Drag to plan", "Drag across a run of days for a trip or a whole season; click one day for a quick note."],
+  ["🖱️", "Drag to plan", "Drag across a run of days for a trip or a whole season; tap one day for a quick note."],
   ["🎨", "Colour-code your life", "Work, rest, family, you — give each its own colour and watch the balance appear."],
-  ["✦", "Stickers &amp; your word", "Stamp your days with little markers, and name the word your year is about."],
-  ["🎌", "Your holidays, built in", "Switch on Philippine holidays — or your country&rsquo;s — in one tap."],
+  ["✦", "Stickers and your word", "Stamp your days with little markers, and name the word your year is about."],
+  ["🎌", "Your holidays, built in", "Switch on Philippine holidays — or your country's — in one tap."],
   ["🖼️", "Make it your wallpaper", "Export a clean image and let your whole year greet you every morning."],
 ];
 
 const FAQ: [string, string][] = [
-  ["How do I open it after I buy?", "You&rsquo;ll get a single file. Double-click it and it opens in your browser — no app, no login, no learning curve."],
-  ["Does it work offline?", "Yes, completely. Once it&rsquo;s on your computer, every feature works with no internet — including the wallpaper export."],
-  ["Will my plans be saved?", "Yes. Your calendar saves itself in the browser you open it in, and the back-up and restore buttons let you carry your year to another device."],
-  ["Can I use it for more than one year?", "Of course. Switch years with the arrows, and each year keeps its own events, stickers and word."],
+  ["Is this a subscription?", "No. You pay once and it's yours to keep — for this year and every year after."],
+  ["How do I get it after I pay?", "Your download opens right away, and Payhip emails you the link so you can come back to it anytime."],
+  ["Will it work on my phone?", "Yes. On your phone and iPad it becomes a tap-friendly month view. On a laptop you see the whole year at once."],
+  ["Do I need internet or an app?", "No app, no account. Once it's downloaded it works offline — including the wallpaper export."],
+  ["Will my plans be saved?", "Yes. Your calendar saves itself in the browser you use, and the back-up and restore buttons let you carry your year to another device."],
+  ["Can I use it for more than one year?", "Of course. Switch years with the arrows, and each year keeps its own plans, stickers and word."],
+  ["What if I need help?", "Send me a message on Instagram at @libnifortuna and I'll help you get set up."],
 ];
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_BASE_URL || "https://libni.co"),
   title: "Own Your Year · A digital year-planner · Libni Fortuna",
   description:
-    "Your entire year on one screen — so you can stop living inside the week and start shaping the whole thing on purpose. An interactive year-planner by Libni Fortuna.",
+    "Your entire year on one screen — so you can stop living inside the week and start shaping the whole thing on purpose. Works on phone, iPad and laptop. One-time purchase.",
   openGraph: {
     title: "Own Your Year — a digital year-planner by Libni Fortuna",
     description: "Your entire year on one screen, so you can shape it on purpose.",
+    images: [{ url: IMG_DESKTOP, width: 1600, height: 1086 }],
   },
 };
+
+function BuyButton({ label, wide }: { label: string; wide?: boolean }) {
+  return (
+    <a className="ed-btn ed-btn-solid" href={PAYHIP_URL} target="_blank" rel="noreferrer" style={wide ? { width: "100%" } : undefined}>
+      {label}
+    </a>
+  );
+}
 
 export default function OwnYourYearPage() {
   return (
@@ -54,44 +74,43 @@ export default function OwnYourYearPage() {
         {/* 01 — HERO */}
         <section className="oy-hero">
           <div className="ed-wrap oy-hero-grid">
-            <div className="oy-hero-copy">
-              <p className="ed-eyebrow">A year-planner for intentional living</p>
+            <div>
+              <p className="ed-eyebrow">A digital year-planner for intentional living</p>
               <h1 className="oy-title">Own <em>Your Year</em></h1>
-              <span className="oy-rule" aria-hidden />
               <p className="oy-lede">
-                Your entire year on one screen — so you can stop living inside the week and start shaping the whole thing on purpose.
+                See your whole year on one screen — the trips, the launches, the rest, the people — and shape it on purpose instead of letting it happen to you.
               </p>
               <div className="oy-buy">
-                <a className="ed-btn ed-btn-solid" href={PAYHIP_URL} target="_blank" rel="noreferrer">Get it for {PRICE}</a>
+                <BuyButton label={`Get it for ${PRICE}`} />
                 <span className="oy-note">one-time · yours forever</span>
               </div>
-              <ul className="oy-facts">
-                <li><b>12</b>months, one screen</li>
-                <li><b>&infin;</b>any year, yours to keep</li>
-                <li><b>0</b>apps · works offline</li>
+              <ul className="oy-assure">
+                <li>Instant download</li>
+                <li>Phone, iPad &amp; laptop</li>
+                <li>No app, no subscription</li>
               </ul>
             </div>
 
-            <div className="oy-preview" aria-hidden>
-              <div className="oy-pv-title">Own Your Year</div>
-              <div className="oy-pv-year">2027</div>
-              <div className="oy-mini">
-                {MONTHS.map((m, i) => (
-                  <div key={m} style={{ display: "contents" }}>
-                    <div className="oy-ml">{m}</div>
-                    <div className="oy-mr">
-                      {BARS.filter((b) => b[0] === i).map((b, j) => (
-                        <span key={j} className="oy-bar" style={{ left: `${b[1]}%`, width: `${b[2]}%`, background: BAR_VARS[b[3]] }} />
-                      ))}
-                    </div>
-                  </div>
-                ))}
+            <div className="oy-devices">
+              <div className="oy-laptop">
+                <img src={IMG_DESKTOP} alt="The Own Your Year planner showing a full year of plans on a laptop" width={1600} height={1086} />
               </div>
+              <div className="oy-laptop-base" aria-hidden />
+              <div className="oy-phone">
+                <img src={IMG_PHONE} alt="The planner's month view on a phone" width={640} height={1136} />
+              </div>
+              <span className="oy-tag oy-tag-1" aria-hidden>✈️ Siargao family trip</span>
+              <span className="oy-tag oy-tag-2" aria-hidden>🌙 Rest season</span>
             </div>
           </div>
         </section>
 
-        {/* 02 — THE ZOOM-OUT */}
+        {/* 02 — CREDIBILITY */}
+        <div className="oy-cred">
+          Made by <b>Libni Fortuna</b><span>·</span>TEDx speaker<span>·</span>1,000+ people guided back to themselves
+        </div>
+
+        {/* 03 — THE ZOOM-OUT */}
         <section className="ed-sec ed-linen">
           <div className="ed-wrap oy-narr">
             <p className="ed-eyebrow">Why this exists</p>
@@ -100,14 +119,77 @@ export default function OwnYourYearPage() {
               Monday to Monday, task to task, head down — and then somehow it&rsquo;s November, and you&rsquo;re wondering where the year went, and whether any of it was <span className="oy-em">yours</span>.
             </p>
             <p className="oy-p">
-              This is the zoom-out. One screen. Twelve months. Your whole year laid out in front of you, so you can finally see its shape — the trips, the launches, the rest you keep promising yourself, the season you want to go slow.
+              This is the zoom-out. One screen. Twelve months. Your whole year in front of you, so you can finally see its shape and choose what goes in it.
             </p>
             <p className="oy-p">You&rsquo;re not chasing the year anymore. You&rsquo;re <span className="oy-em">holding</span> it.</p>
           </div>
         </section>
 
-        {/* 03 — WHAT'S INSIDE */}
+        {/* 04 — SEE IT */}
         <section className="ed-sec ed-ivory">
+          <div className="ed-wrap">
+            <div className="oy-head">
+              <p className="ed-eyebrow">See your year like this</p>
+              <h2 className="oy-h2">Everything that matters, <em>all in one view.</em></h2>
+              <p className="oy-p">This is what a year looks like when you plan it on purpose.</p>
+            </div>
+            <div className="oy-show-img ed-reveal">
+              <img src={IMG_DESKTOP} alt="A full year planned in Own Your Year — trips, launches, rest seasons and family dates" loading="lazy" width={1600} height={1086} />
+            </div>
+            <div className="oy-uses">
+              {USES.map(([t, d]) => (
+                <div key={t} className="oy-use ed-reveal">
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </div>
+              ))}
+            </div>
+            <div className="oy-buy" style={{ justifyContent: "center", marginTop: 40 }}>
+              <BuyButton label={`Plan my year — ${PRICE}`} />
+            </div>
+          </div>
+        </section>
+
+        {/* 05 — HOW IT WORKS */}
+        <section className="ed-sec ed-linen">
+          <div className="ed-wrap">
+            <div className="oy-head">
+              <p className="ed-eyebrow">How it works</p>
+              <h2 className="oy-h2">Three steps. <em>Five minutes.</em></h2>
+            </div>
+            <ol className="oy-steps">
+              {STEPS.map(([t, d], i) => (
+                <li key={t} className="oy-step ed-reveal">
+                  <span className="oy-step-n">{i + 1}</span>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* 06 — EVERYWHERE */}
+        <section className="ed-sec ed-ivory">
+          <div className="ed-wrap oy-every">
+            <div className="oy-every-phone ed-reveal">
+              <img src={IMG_PHONE} alt="Own Your Year month view on a phone" loading="lazy" width={640} height={1136} />
+            </div>
+            <div className="ed-reveal">
+              <p className="ed-eyebrow">Works wherever you are</p>
+              <h2 className="oy-h2">Your year, <em>in your pocket too.</em></h2>
+              <ul className="oy-devs">
+                <li><b>Phone</b> — a tap-friendly month view. Tap any day to add a plan.</li>
+                <li><b>iPad</b> — a roomy month view that&rsquo;s a joy to fill in.</li>
+                <li><b>Laptop</b> — your whole year at a glance, on one screen.</li>
+                <li><b>Offline</b> — no internet needed once it&rsquo;s yours.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 07 — WHAT'S INSIDE */}
+        <section className="ed-sec ed-linen">
           <div className="ed-wrap">
             <div className="oy-head">
               <p className="ed-eyebrow">What&rsquo;s inside</p>
@@ -117,39 +199,41 @@ export default function OwnYourYearPage() {
               {FEATURES.map(([ico, title, body]) => (
                 <div key={title} className="oy-feat ed-reveal">
                   <div className="oy-ico" aria-hidden>{ico}</div>
-                  <h3 dangerouslySetInnerHTML={{ __html: title }} />
-                  <p dangerouslySetInnerHTML={{ __html: body }} />
+                  <h3>{title}</h3>
+                  <p>{body}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 04 — GET IT */}
-        <section className="ed-sec ed-linen" id="get">
+        {/* 08 — GET IT */}
+        <section className="ed-sec ed-ivory" id="get">
           <div className="ed-wrap oy-get-grid">
-            <div className="oy-get-copy ed-reveal">
+            <div className="ed-reveal">
               <p className="ed-eyebrow">Get your year</p>
               <h2 className="oy-h2">One calendar. <em>One year held on purpose.</em></h2>
               <div className="oy-price"><b>{PRICE}</b><span>one-time · yours forever</span></div>
               <ul className="oy-includes">
                 <li>The full interactive year-planner — one file, no app</li>
-                <li>Drag-to-plan events, stickers and your word for the year</li>
-                <li>Your country&rsquo;s holidays, and a one-click wallpaper export</li>
-                <li>Use it for any year, on any computer — even offline</li>
+                <li>Phone, iPad and laptop views</li>
+                <li>Drag-to-plan events, colours, stickers and your word for the year</li>
+                <li>Your country&rsquo;s holidays and a one-click wallpaper export</li>
+                <li>Use it for any year — 2027 and every year after</li>
               </ul>
             </div>
             <div className="oy-card ed-reveal" style={{ transitionDelay: ".1s" }}>
+              <img src={IMG_DESKTOP} alt="" loading="lazy" width={1600} height={1086} />
               <p className="oy-k">Own Your Year</p>
               <h3>See your whole year, and shape it on purpose.</h3>
-              <a className="ed-btn ed-btn-solid" href={PAYHIP_URL} target="_blank" rel="noreferrer" style={{ width: "100%" }}>Buy &amp; download — {PRICE}</a>
-              <p className="oy-sub">Secure checkout · GCash, cards &amp; more</p>
+              <BuyButton label={`Buy & download — ${PRICE}`} wide />
+              <p className="oy-sub">Secure checkout · GCash, cards &amp; more<br />Instant download — the link also comes to your inbox</p>
             </div>
           </div>
         </section>
 
-        {/* 05 — FAQ */}
-        <section className="ed-sec ed-ivory">
+        {/* 09 — FAQ */}
+        <section className="ed-sec ed-linen">
           <div className="ed-wrap ed-split ed-split-top ed-reveal">
             <div className="ed-c4">
               <p className="ed-eyebrow">Good to know</p>
@@ -157,7 +241,7 @@ export default function OwnYourYearPage() {
             </div>
             <div className="ed-off1 ed-faq">
               {FAQ.map(([q, a]) => (
-                <details key={q}><summary>{q}</summary><p className="ed-faq-a" dangerouslySetInnerHTML={{ __html: a }} /></details>
+                <details key={q}><summary>{q}</summary><p className="ed-faq-a">{a}</p></details>
               ))}
             </div>
           </div>
@@ -166,8 +250,14 @@ export default function OwnYourYearPage() {
         <EdFinal
           title="Stop chasing the year."
           gold="Hold it."
-          ctas={[{ label: `Get it for ${PRICE}`, href: PAYHIP_URL, variant: "solid", external: true }]}
+          ctas={[{ label: `Get it for ${PRICE}`, href: PAYHIP_URL, variant: "gold", external: true }]}
         />
+
+        {/* Sticky buy bar — phones and small tablets only */}
+        <div className="oy-sticky">
+          <span>Own Your Year · <b>{PRICE}</b></span>
+          <BuyButton label="Get it" />
+        </div>
       </div>
     </SitePage>
   );
