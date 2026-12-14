@@ -94,6 +94,17 @@
 .oy-card .ed-btn { width: 100%; justify-content: center; }
 .oy-card .oy-sub { color: var(--muted); font-size: 13px; margin-top: 14px; line-height: 1.5; }
 
+/* ---------- try it live ---------- */
+.oy-try-link { font-size: 15px; font-weight: 600; color: var(--plum); text-decoration: none; border-bottom: 1.5px solid var(--lilac-deep); padding-bottom: 2px; }
+.oy-try-link:hover { border-color: var(--plum); }
+.oy-prompts { list-style: none; padding: 0; margin: 0 auto 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 1000px; }
+.oy-prompts li { display: flex; align-items: center; gap: 9px; background: #fffdfa; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px 8px 8px; font-size: 14px; color: var(--ink); }
+.oy-prompts span { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--plum); color: #fff; font-size: 12px; font-weight: 700; align-items: center; justify-content: center; }
+.oy-try-frame { max-width: 1240px; margin: 0 auto; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--line); background: #5b4470; }
+.oy-try-frame iframe { display: block; width: 100%; height: min(1010px, 86vh); border: 0; }
+.oy-try-cta { text-align: center; margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.oy-try-cta .oy-p { margin: 0; }
+
 /* ---------- sticky mobile buy bar ---------- */
 .oy-sticky { display: none; }
 
@@ -105,6 +116,8 @@
   .oy-features, .oy-steps { grid-template-columns: 1fr; }
   .oy-tag-1 { left: 0; }
   .oy { padding-bottom: 76px; }
+  .oy-try-frame iframe { height: min(860px, 78vh); }
+  .oy-prompts { justify-content: flex-start; }
   .oy-sticky {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;

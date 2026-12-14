@@ -14,6 +14,15 @@ const PRICE = "₱750";
 
 const IMG_DESKTOP = "/photos/own-your-year/planner-desktop.jpg";
 const IMG_PHONE = "/photos/own-your-year/planner-phone.jpg";
+// A self-contained demo copy of the planner (sample year, separate storage, no backup/export).
+const DEMO_URL = "/ownyouryear/demo.html";
+
+const TRY_PROMPTS = [
+  "Drag across a few days to add a trip",
+  "Tap ✦ Stickers, then tap a day",
+  "Tap “my word” and type yours",
+  "Open the Vision, Monthly and Vision Board tabs",
+];
 
 const USES: [string, string][] = [
   ["The big things", "Trips, launches, retreats, the course you keep putting off — see where they fit before the year fills up."],
@@ -25,16 +34,19 @@ const USES: [string, string][] = [
 const STEPS: [string, string][] = [
   ["Get it", "One-time payment through a secure checkout. Your download arrives instantly, and the link comes to your inbox too."],
   ["Open it", "It's a single file. Double-click and it opens in your browser — no app, no account, no learning curve."],
-  ["Fill your year", "Drag across days to plan, colour-code, add stickers, and set it as your wallpaper. It saves itself as you go."],
+  ["Fill your year", "Write your vision, build your board, then drag across days to plan. It saves itself as you go."],
 ];
 
 const FEATURES: [string, string, string][] = [
   ["🗓️", "Your whole year, at a glance", "All twelve months on one screen — the view your mind actually wants."],
+  ["✨", "Your vision for the year", "How you want to feel, the goals you're going for (tick them off!), and an intention for every part of your life."],
+  ["🖼️", "A vision board, built in", "Add your own photos and the words that light you up — your year, made visible."],
+  ["📋", "Month-by-month summary", "Every plan and holiday listed per month, with a focus for each one. Tap any plan to change it."],
   ["🖱️", "Drag to plan", "Drag across a run of days for a trip or a whole season; tap one day for a quick note."],
   ["🎨", "Colour-code your life", "Work, rest, family, you — give each its own colour and watch the balance appear."],
   ["✦", "Stickers and your word", "Stamp your days with little markers, and name the word your year is about."],
   ["🎌", "Your holidays, built in", "Switch on Philippine holidays — or your country's — in one tap."],
-  ["🖼️", "Make it your wallpaper", "Export a clean image and let your whole year greet you every morning."],
+  ["🌅", "Make it your wallpaper", "Export a clean image and let your whole year greet you every morning."],
 ];
 
 const FAQ: [string, string][] = [
@@ -82,7 +94,7 @@ export default function OwnYourYearPage() {
               </p>
               <div className="oy-buy">
                 <BuyButton label={`Get it for ${PRICE}`} />
-                <span className="oy-note">one-time · yours forever</span>
+                <a className="oy-try-link" href="#try">Try it free first ↓</a>
               </div>
               <ul className="oy-assure">
                 <li>Instant download</li>
@@ -105,7 +117,31 @@ export default function OwnYourYearPage() {
           </div>
         </section>
 
-        {/* 02 — CREDIBILITY */}
+        {/* 02 — TRY IT LIVE */}
+        <section className="ed-sec ed-ivory oy-try" id="try">
+          <div className="ed-wrap">
+            <div className="oy-head">
+              <p className="ed-eyebrow">Try it — it&rsquo;s live</p>
+              <h2 className="oy-h2">Go ahead. <em>Plan a little of your year.</em></h2>
+              <p className="oy-p">This is the real planner. Play with it right here, before you buy.</p>
+            </div>
+            <ol className="oy-prompts">
+              {TRY_PROMPTS.map((t, i) => (
+                <li key={t}><span>{i + 1}</span>{t}</li>
+              ))}
+            </ol>
+            <div className="oy-try-frame">
+              <iframe src={DEMO_URL} title="Own Your Year — live demo" loading="lazy" />
+            </div>
+            <div className="oy-try-cta">
+              <p className="oy-p"><b>Loving it?</b> Keep your own year — your plans stay yours.</p>
+              <BuyButton label={`Get my own for ${PRICE}`} />
+              <span className="oy-note">one-time · instant download · this demo resets anytime</span>
+            </div>
+          </div>
+        </section>
+
+        {/* 03 — CREDIBILITY */}
         <div className="oy-cred">
           Made by <b>Libni Fortuna</b><span>·</span>TEDx speaker<span>·</span>1,000+ people guided back to themselves
         </div>
