@@ -15,7 +15,6 @@ The students' app stays separate at **app.alphahumantraining.com** (repo `~/alph
 | `/alphahumantraining` | `app/alphahumantraining/page.tsx` |
 | `/alphahumantraining/trainings` | `app/alphahumantraining/trainings/page.tsx` |
 | `/alphahumantraining/trainings/nlp-practitioner` | `app/alphahumantraining/trainings/nlp-practitioner/page.tsx` (own layout; words in `config/alpha-human-immersive.ts`) |
-| `/alphahumantraining/trainings/hypnotherapy` | `app/alphahumantraining/trainings/hypnotherapy/page.tsx` (no longer linked — see below) |
 | `/alphahumantraining/about` | `app/alphahumantraining/about/page.tsx` |
 | `/alphahumantraining/apply` (`?training=<slug>` preselects) | `app/alphahumantraining/apply/page.tsx` |
 
@@ -28,8 +27,8 @@ are ours. Her placeholders are not shown until she sends the real thing (list be
 
 She also said Hypnotherapy is **"all one training now"**: Home, Trainings, the footer and the Apply form now
 show one 7-day Immersive NLP Practitioner Training (with Hypnotherapy and Time Line Therapy) plus the two
-interest-list trainings. The old Hypnotherapist Certification page is unlinked but still at its URL until
-Libni confirms it can go (then redirect it to the NLP page).
+interest-list trainings. The old Hypnotherapist Certification page was removed on her yes (2026-12-15); its address redirects to the
+NLP page (`next.config.mjs`).
 
 ## Where things are
 - **All the words:** `config/alpha-human.ts`. Each item is marked `HER` (Libni's own words, source named)
@@ -74,9 +73,8 @@ Tests: `test/alphaHuman.test.ts`.
    demonstrating live, and Libni teaching (the stage shots on file are small; largest is 620 px wide).
 6. Included item 06: "a preparation call or pre-reading before day one" — confirm or drop.
 7. A WhatsApp or phone number, and links for a privacy policy, terms and refund policy (her footer).
-8. Confirm the old Hypnotherapist Certification page can be removed (it would redirect to the NLP page).
-9. Her NLP page calls her "NLP practitioner"; the rest of the site says "Master NLP Practitioner" — which?
-10. Master NLP Practitioner and Speaker Training details, when ready.
-11. Whether to add a link from libni.co's own menu (e.g. under "Work with Me").
-12. Whether alphahumantraining.com should forward here (keep the `app`, `send`, `resend._domainkey`
+8. Her NLP page calls her "NLP practitioner"; the rest of the site says "Master NLP Practitioner" — which?
+9. Master NLP Practitioner and Speaker Training details, when ready.
+10. Whether to add a link from libni.co's own menu (e.g. under "Work with Me").
+11. Whether alphahumantraining.com should forward here (keep the `app`, `send`, `resend._domainkey`
     and `_dmarc` DNS records — the students' app and its email depend on them).

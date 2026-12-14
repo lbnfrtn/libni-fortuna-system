@@ -12,7 +12,7 @@ const OPTIONS = [
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-/** The form, with ?training=hypnotherapy pre-selecting a training (links from training pages). */
+/** The form, with ?training=nlp-practitioner pre-selecting a training (links from training pages). */
 export function ApplyFormWithPreset() {
   return (
     <Suspense fallback={<ApplyForm preset={null} />}>

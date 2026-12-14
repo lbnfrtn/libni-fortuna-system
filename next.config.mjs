@@ -21,6 +21,9 @@ const nextConfig = {
       // visit or old link home. Remove these two lines to bring the page back.
       { source: "/liberate", destination: "/", permanent: false },
       { source: "/liberate/:path*", destination: "/", permanent: false },
+      // Alpha Human: Hypnotherapy is part of the 7-day Immersive NLP Practitioner Training now
+      // (Libni, 2026-12-15: "It's all one training now" / "Yes, remove it").
+      { source: "/alphahumantraining/trainings/hypnotherapy", destination: "/alphahumantraining/trainings/nlp-practitioner", permanent: false },
     ];
   },
 };

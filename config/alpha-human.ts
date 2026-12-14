@@ -107,67 +107,6 @@ export const TRAININGS_PAGE = {
   lede: "Practical certification trainings in how the mind works, and how to work with it.",
 };
 
-// Detail pages that use the shared TrainingPage layout. The NLP page has its own layout
-// (config/alpha-human-immersive.ts). The Hypnotherapy page is no longer linked (it is part of the
-// NLP training now) and stays reachable by its URL until Libni confirms it can go.
-export const TRAINING_PAGES: Record<
-  string,
-  {
-    eyebrow: string;
-    headline: [string, string];
-    overview: string;
-    meta: { k: string; v: string }[];
-    photo: { src: string; alt: string; ratio: string; position?: string };
-    curriculumTitle: string;
-    included: string[];
-  }
-> = {
-  hypnotherapy: {
-    eyebrow: "Certification training",
-    // HER — title slide of her hypnotherapy deck
-    headline: ["The Hypnotherapist", "Certification Training"],
-    // MINE
-    overview:
-      "Hypnosis is a natural state of focused attention, and a powerful way to help people change. This certification training teaches you to lead a session from the first conversation to the last suggestion, with care and within a clear scope of practice.",
-    meta: [
-      { k: "Approved by", v: "The American Board of Hypnotherapy" },
-      { k: "Presented by", v: "Libni Fortuna" },
-      { k: "Next intake", v: "Ask for dates" },
-    ],
-    photo: { src: "/photos/liberate-libni-thought.jpg", alt: "Libni Fortuna", ratio: "4/5", position: "50% 20%" },
-    curriculumTitle: "What you’ll learn",
-    // MINE wording
-    included: [
-      "Your training materials in the Alpha Human app",
-      "A private community wall for your cohort",
-      "A resources library of books, documents and links",
-    ],
-  },
-};
-
-// MINE — the "next intake" box on detail pages
-export const NEXT_INTAKE = {
-  title: "Next intake",
-  body: "Dates and investment are shared on request. Ask, and we’ll reply by email with the next intake and how to join.",
-};
-
-// Topics from her hypnotherapy deck (Prac-Hypno-2022_AlphaHuman.pptx). Titles are the deck's;
-// the one-line notes paraphrase what each slide covers (MINE).
-export const HYPNO_TOPICS: { title: string; note: string }[] = [
-  { title: "The Learning State", note: "Hakalau: moving from foveal to peripheral vision." },
-  { title: "Prime Directives", note: "How the unconscious mind works, and why you “say it the way you want it.”" },
-  { title: "The Pre-talk", note: "Helping the client feel comfortable with hypnosis and defining the relationship." },
-  { title: "Depths of Trance", note: "The signs of light, medium and deep trance." },
-  { title: "Suggestibility Tests", note: "The Book & Balloon, the Finger Vise and the Sway Test." },
-  { title: "Inductions", note: "Questions for induction, and pacing the client’s breathing." },
-  { title: "Convincers", note: "Showing a client they have been in trance, including arm levitation." },
-  { title: "Deepening Techniques", note: "Direct, indirect and Elman methods." },
-  { title: "Post-Hypnotic Suggestions", note: "Suggestions that work later, and multiple embedding." },
-  { title: "The Pendulum", note: "Working with the unconscious mind’s signals for yes and no." },
-  { title: "The General Paradigm", note: "A clear sequence for every client session." },
-  { title: "Scope of Practice", note: "Working only with the clients you are capable of helping." },
-];
-
 // MINE — what the student app does (all of it is live at app.alphahumantraining.com).
 export const APP_FEATURES: { title: string; body: string }[] = [
   { title: "Every recording", body: "Your training lessons in one place. Listen on your phone and pick up where you left off." },
