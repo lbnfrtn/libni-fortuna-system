@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { CHANNELS, PRESS } from "@/config/alpha-human";
-import { IMMERSIVE as P, IMMERSIVE_APPLY } from "@/config/alpha-human-immersive";
+import { IMMERSIVE as P, IMMERSIVE_APPLY, IMMERSIVE_OFFER } from "@/config/alpha-human-immersive";
+import { getOffer } from "@/config/offers";
+import { peso } from "@/lib/util";
 import { Display, Eyebrow } from "@/app/components/alpha-human/blocks";
 import { IconArrow, IconCheck, IconPlay } from "@/app/components/alpha-human/icons";
 import { LevelsClimb, Seal, StickyReserve, UsesTabs } from "@/app/components/alpha-human/immersive";
@@ -12,6 +14,12 @@ export const metadata: Metadata = {
   description: P.description,
   openGraph: { title: `${P.name} · Alpha Human`, description: P.description },
 };
+
+// The price lives in config/offers.ts only.
+const PRICE_PHP = getOffer(IMMERSIVE_OFFER)?.pricePHP;
+const PRICE = PRICE_PHP ? peso(PRICE_PHP) : null;
+/** FAQ answers may say {price}; without a price the sentence is left out. */
+const withPrice = (s: string) => (PRICE ? s.replaceAll("{price}", PRICE) : s.replace(/[^.]*\{price\}[^.]*\.\s*/g, ""));
 
 const SPOTIFY = "https://open.spotify.com/show/0RkZ89N1whSGJYEmLIIv1a"; // libni.co config/channels.ts
 
@@ -460,12 +468,13 @@ export default function ImmersiveNlp() {
                 {[
                   ["Where", P.cohort.place],
                   ["Format", P.cohort.formats],
+                  ...(PRICE ? [["Investment", PRICE]] : []),
                   ["Every day", P.cohort.hours],
                   ["Seats", P.cohort.seats],
                 ].map(([k, v]) => (
                   <div key={k} className="grid grid-cols-[5.5rem_1fr] gap-3 border-t border-ah-sand py-3.5">
                     <dt className="font-ah-display text-[11px] font-semibold uppercase tracking-[0.18em] text-ah-taupe">{k}</dt>
-                    <dd>{v}</dd>
+                    <dd className={k === "Investment" ? "font-ah-display text-[17px] font-semibold" : undefined}>{v}</dd>
                   </div>
                 ))}
               </dl>
@@ -501,7 +510,7 @@ export default function ImmersiveNlp() {
                     <span className="absolute top-0 left-1/2 h-4 w-px bg-current" />
                   </span>
                 </summary>
-                <p className="max-w-2xl pb-7 text-[16px] leading-[1.75] text-ah-dark-taupe">{f.a}</p>
+                <p className="max-w-2xl pb-7 text-[16px] leading-[1.75] text-ah-dark-taupe">{withPrice(f.a)}</p>
               </details>
             ))}
           </div>

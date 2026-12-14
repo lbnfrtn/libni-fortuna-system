@@ -83,7 +83,7 @@ export default function Home() {
             </div>
             <ArrowLink href="/alphahumantraining/trainings">All trainings</ArrowLink>
           </div>
-          <div className="mt-14 grid gap-5 md:mt-20 md:grid-cols-2">
+          <div className="mt-14 grid gap-5 md:mt-20 md:grid-cols-3">
             {TRAININGS.map((t, i) => (
               <TrainingCard key={t.slug} t={t} index={i} />
             ))}

@@ -4,7 +4,7 @@ import { ClosingCta, PageHead, TrainingCard } from "@/app/components/alpha-human
 
 export const metadata: Metadata = {
   title: "Trainings",
-  description: "The Immersive NLP Practitioner Training with Hypnotherapy and Time Line Therapy certification, plus Master NLP Practitioner and Speaker Training.",
+  description: "The Immersive NLP Practitioner Training with Hypnotherapy and Time Line Therapy certification, plus Speaker Training.",
 };
 
 export default function Trainings() {
@@ -12,7 +12,7 @@ export default function Trainings() {
     <>
       <PageHead eyebrow={TRAININGS_PAGE.eyebrow} lines={TRAININGS_PAGE.headline} lede={TRAININGS_PAGE.lede} />
       <section className="ah-wrap pb-24 md:pb-32">
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-3">
           {TRAININGS.map((t, i) => (
             <TrainingCard key={t.slug} t={t} index={i} />
           ))}

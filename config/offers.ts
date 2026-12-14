@@ -110,6 +110,25 @@ export const OFFERS: Record<string, Offer> = {
     waitlistOnly: true, // until a dated event with a price exists
   },
 
+  // Alpha Human — the 7-day Immersive NLP Practitioner Training (libni.co/alphahumantraining).
+  // Price from Libni, 2026-12-15: "the price is 70,000". People apply on the Alpha Human page and
+  // get a personal reply; the Payment Desk can send the link. Refund terms: hers, not set yet.
+  "alpha-human-nlp": {
+    slug: "alpha-human-nlp",
+    name: "Alpha Human · Immersive NLP Practitioner Training",
+    blurb: "Seven days, three certifications: NLP Practitioner, Hypnotherapy and Time Line Therapy.",
+    track: "consumer",
+    journey: "B",
+    pricePHP: 70000,
+    allowPayInFull: true,
+    allowInstalments: false,
+    allowDeposit: false,
+    callOptional: true,
+    methods: ["GCASH", "PAYMAYA", "QRPH", "CREDIT_CARD"],
+    onboardingPack: "workshops",
+    hideFromStart: true, // sold from its own page, not the libni.co recommender
+  },
+
   "the-becoming": {
     slug: "the-becoming",
     name: "The Becoming",

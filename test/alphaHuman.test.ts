@@ -19,7 +19,8 @@ describe("Alpha Human enquiry check", () => {
     });
   });
   it("interest-list trainings say so", () => {
-    expect(AH_TRAININGS["master-nlp"]).toBe("Master NLP Practitioner (interest list)");
+    expect(AH_TRAININGS.speaker).toBe("Speaker Training (interest list)");
+    expect(AH_TRAININGS["master-nlp"]).toBeUndefined();
     expect(AH_TRAININGS.unsure).toBe("Not sure yet");
   });
   it("drops bots: trap filled or sent too fast", () => {

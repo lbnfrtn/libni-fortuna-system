@@ -325,8 +325,8 @@ export const IMMERSIVE = {
 
   reserve: {
     eyebrow: "Reserve your seat",
-    // MINE — stands in for her price / seats / payment placeholders until she sends them.
-    howTo: "Send us your details and we will reply personally by email with the investment, payment options and how to confirm your seat.",
+    // MINE — stands in for her seats / payment placeholders until she sends them.
+    howTo: "Send us your details and we will reply personally by email with payment options and how to confirm your seat.",
   },
 
   faq: {
@@ -342,8 +342,8 @@ export const IMMERSIVE = {
       { q: "What if the work brings up strong emotions?", a: "Change work touches real material, so the room is built for safety. Pacing, consent and nervous system regulation are part of how Libni teaches, and you always choose how far to go." },
       { q: "What if I am not ready for this?", a: "Most people never feel completely ready. If something in you is curious, that is usually enough to begin. Write to us and we can talk it through before you decide." },
       { q: "What if I cannot keep up?", a: "The days are paced so you can learn, not just survive. There is time to practise, ask questions and rest, and you are supported throughout." },
-      // MINE — her answer pointed to a Pay now button that has no payment link yet.
-      { q: "How do I pay and reserve my seat?", a: "Tap Reserve your seat and send us your details. We will reply personally by email with the investment, payment options and how to confirm your seat." },
+      // MINE — her answer pointed to a Pay now button that has no payment link yet. {price} = config/offers.ts.
+      { q: "How do I pay and reserve my seat?", a: "The investment is {price}. Tap Reserve your seat and send us your details. We will reply personally by email with payment options and how to confirm your seat." },
       { q: "Can my company send me or my team?", a: "Yes. Write to us about team or corporate enrolment and we will arrange it with you." },
     ],
   },
@@ -355,5 +355,8 @@ export const IMMERSIVE = {
     mailto: "mailto:hello@libni.co?subject=Alpha%20Human%20NLP%20Practitioner%20Training",
   },
 };
+
+/** Its price lives in config/offers.ts (the one place prices live). */
+export const IMMERSIVE_OFFER = "alpha-human-nlp";
 
 export const IMMERSIVE_APPLY = "/alphahumantraining/apply?training=nlp-practitioner";

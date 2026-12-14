@@ -62,9 +62,11 @@ Tests: `test/alphaHuman.test.ts`.
 1. Approve or rewrite every `MINE` line in `config/alpha-human.ts` and `config/alpha-human-immersive.ts`
    (on the NLP page: the "Send us your details…" line in the Reserve card, and the FAQ answer
    "How do I pay and reserve my seat?").
-2. **NLP training, from her own page's placeholders:** investment (price), number of seats, venue details,
-   payment link + payment methods + payment deadline, refund policy, and whether price and certification
-   are the same for every format (in person / hybrid / online).
+2. **NLP training, from her own page's placeholders:** number of seats, venue details, payment link +
+   payment methods + payment deadline, refund policy, and whether the ₱70,000 and the certification are
+   the same for every format (in person / hybrid / online) — shown as one price for now.
+   (Price given 2026-12-15: "the price is 70,000" → `config/offers.ts`, offer `alpha-human-nlp`, which
+   also lets the Payment Desk send a ₱70,000 link. Instalments/deposit left off until she says.)
 3. Which body certifies each of the three certificates and what each certificate states (her page:
    "ADD ACCREDITATION OR REGISTRATION NOTE"); whether the site may name Tad James Co. / ABNLP / The American
    Board of Hypnotherapy.
@@ -73,8 +75,10 @@ Tests: `test/alphaHuman.test.ts`.
    demonstrating live, and Libni teaching (the stage shots on file are small; largest is 620 px wide).
 6. Included item 06: "a preparation call or pre-reading before day one" — confirm or drop.
 7. A WhatsApp or phone number, and links for a privacy policy, terms and refund policy (her footer).
-8. Her NLP page calls her "NLP practitioner"; the rest of the site says "Master NLP Practitioner" — which?
-9. Master NLP Practitioner and Speaker Training details, when ready.
-10. Whether to add a link from libni.co's own menu (e.g. under "Work with Me").
-11. Whether alphahumantraining.com should forward here (keep the `app`, `send`, `resend._domainkey`
+8. Speaker Training details, when ready. **Master NLP Practitioner is off the site for now** (2026-12-15:
+   "dont put the master nlp yet") — both the training card and "Master" in her title on these pages
+   (her title reads "NLP Practitioner"; her media-kit words in `config/alpha-human.ts` keep a note).
+   libni.co's own pages are unchanged.
+9. Whether to add a link from libni.co's own menu (e.g. under "Work with Me").
+10. Whether alphahumantraining.com should forward here (keep the `app`, `send`, `resend._domainkey`
     and `_dmarc` DNS records — the students' app and its email depend on them).
