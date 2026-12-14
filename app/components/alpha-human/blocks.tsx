@@ -49,8 +49,51 @@ export function ArrowLink({ href, children, external }: { href: string; children
   );
 }
 
+/** The open training, full width in ink, above the interest-list cards. */
+export function FeaturedTrainingCard({ t }: { t: Training }) {
+  return (
+    <Link
+      href={t.href ?? `/alphahumantraining/apply?training=${t.slug}`}
+      className="ah-reveal ah-on-ink group relative grid gap-10 overflow-hidden bg-ah-ink p-7 text-ah-cream transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_28px_56px_-28px_rgba(23,23,23,.6)] md:col-span-2 md:grid-cols-[1.25fr_.75fr] md:gap-16 md:p-12"
+    >
+      <Image
+        src="/alphahuman/alpha-human-symbol-gold.svg"
+        alt=""
+        aria-hidden
+        width={271}
+        height={312}
+        className="pointer-events-none absolute -right-16 -bottom-24 w-[300px] opacity-[0.06]"
+      />
+      <div className="relative">
+        <div className="flex items-center gap-5">
+          <span className="font-ah-display text-[44px] leading-none font-light text-ah-gold">01</span>
+          <span className="font-ah-display text-[10px] font-semibold uppercase tracking-[0.22em] text-ah-soft-gold">{t.kicker}</span>
+        </div>
+        <h3 className="mt-9 font-ah-display text-[clamp(1.7rem,3.2vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.015em]">{t.name}</h3>
+        <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-[#d9d2c6]">{t.summary}</p>
+      </div>
+      <div className="relative flex flex-col justify-end">
+        {t.facts && (
+          <ul className="border-t border-white/15">
+            {t.facts.map((f) => (
+              <li key={f} className="border-b border-white/15 py-3.5 text-[15px] text-ah-cream/90">
+                {f}
+              </li>
+            ))}
+          </ul>
+        )}
+        <span className="mt-8 inline-flex items-center gap-3 font-ah-display text-[12px] font-semibold uppercase tracking-[0.2em] text-ah-gold">
+          See the training
+          <IconArrow className="transition-transform duration-300 group-hover:translate-x-1" />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
 /** One card per training. Open trainings link to their page; the rest go to the interest list. */
 export function TrainingCard({ t, index }: { t: Training; index: number }) {
+  if (t.open && index === 0) return <FeaturedTrainingCard t={t} />;
   const href = t.href ?? `/alphahumantraining/apply?training=${t.slug}`;
   return (
     <Link

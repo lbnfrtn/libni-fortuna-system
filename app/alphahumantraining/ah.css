@@ -50,6 +50,8 @@
     margin: 0;
   }
   .ah-on-ink .ah-eyebrow { color: var(--ah-soft-gold); }
+  /* A cream card sitting inside an ink section reads as cream again. */
+  .ah-on-ink .ah-on-cream .ah-eyebrow { color: var(--ah-bronze); }
 
   /* Display type echoes the wordmark: a Light line, then a Bold line. */
   .ah-display {
@@ -165,12 +167,24 @@
       animation-range: entry 0% entry 40%;
     }
   }
+  /* A tab panel settling in when it opens. */
+  .ah-fade { animation: ah-fade .5s ease both; }
+
+  /* A slow ribbon of words (the NLP presuppositions). The list is in the DOM twice; the copy is aria-hidden. */
+  .ah-marquee { animation: ah-marquee 60s linear infinite; }
+  .ah-marquee:hover { animation-play-state: paused; }
+
   @media (prefers-reduced-motion: reduce) {
-    .ah-rise, .ah-reveal { animation: none !important; }
+    .ah-rise, .ah-reveal, .ah-fade { animation: none !important; }
+    .ah-marquee { animation: none !important; flex-wrap: wrap; width: auto; padding-inline: 20px; }
+    .ah-marquee > ul[aria-hidden="true"] { display: none; }
+    .ah-marquee > ul { flex-wrap: wrap; row-gap: 8px; }
   }
 }
 
 @keyframes ah-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes ah-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes ah-marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 20px)); } }
 
 /* Unlayered on purpose (see the cascade note at the top). */
 .ah h1, .ah h2, .ah h3, .ah h4, .ah p, .ah a, .ah a:hover, .ah label,

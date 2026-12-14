@@ -14,10 +14,22 @@ The students' app stays separate at **app.alphahumantraining.com** (repo `~/alph
 | --- | --- |
 | `/alphahumantraining` | `app/alphahumantraining/page.tsx` |
 | `/alphahumantraining/trainings` | `app/alphahumantraining/trainings/page.tsx` |
-| `/alphahumantraining/trainings/nlp-practitioner` | `app/alphahumantraining/trainings/nlp-practitioner/page.tsx` |
-| `/alphahumantraining/trainings/hypnotherapy` | `app/alphahumantraining/trainings/hypnotherapy/page.tsx` |
+| `/alphahumantraining/trainings/nlp-practitioner` | `app/alphahumantraining/trainings/nlp-practitioner/page.tsx` (own layout; words in `config/alpha-human-immersive.ts`) |
+| `/alphahumantraining/trainings/hypnotherapy` | `app/alphahumantraining/trainings/hypnotherapy/page.tsx` (no longer linked — see below) |
 | `/alphahumantraining/about` | `app/alphahumantraining/about/page.tsx` |
 | `/alphahumantraining/apply` (`?training=<slug>` preselects) | `app/alphahumantraining/apply/page.tsx` |
+
+## The NLP training page (2026-12-15)
+Libni sent her own page, "Alpha Human — Immersive NLP Practitioner Training - Website.html", and asked us to
+"redo this, curate this beautifully". She chose **Tighten it**: her 22 sections became 11, merged where they
+repeated (Is this for you + Who it is for; Three levels + Curriculum + Time Line Therapy in three moves +
+What you earn). Her words are kept as written in `config/alpha-human-immersive.ts`; only the lines marked MINE
+are ours. Her placeholders are not shown until she sends the real thing (list below).
+
+She also said Hypnotherapy is **"all one training now"**: Home, Trainings, the footer and the Apply form now
+show one 7-day Immersive NLP Practitioner Training (with Hypnotherapy and Time Line Therapy) plus the two
+interest-list trainings. The old Hypnotherapist Certification page is unlinked but still at its URL until
+Libni confirms it can go (then redirect it to the NLP page).
 
 ## Where things are
 - **All the words:** `config/alpha-human.ts`. Each item is marked `HER` (Libni's own words, source named)
@@ -48,15 +60,23 @@ Training choices come from `TRAININGS` in `config/alpha-human.ts`; closed ones s
 Tests: `test/alphaHuman.test.ts`.
 
 ## Waiting on Libni
-1. Approve or rewrite every `MINE` line in `config/alpha-human.ts`.
-2. Next dates, investment and format (in person / online) for NLP Practitioner and Hypnotherapy, if she wants them shown.
-   (Prices would go in `config/offers.ts` only if these become paid checkouts.)
-3. Which body certifies the NLP Practitioner, and whether the site may name Tad James Co. / FasTrak™ / ABNLP.
-4. Master NLP Practitioner and Speaker Training details, when ready.
-5. Real testimonials from Alpha Human graduates (with their permission).
-6. A privacy notice for the form (Philippines Data Privacy Act): her own or her lawyer's wording.
-7. Larger photos of her teaching (the stage shots are small; largest is 620 px wide).
-8. FAQ questions and answers, if she wants an FAQ.
-9. Whether to add a link from libni.co's own menu (e.g. under "Work with Me").
-10. Whether alphahumantraining.com should forward here (keep the `app`, `send`, `resend._domainkey`
+1. Approve or rewrite every `MINE` line in `config/alpha-human.ts` and `config/alpha-human-immersive.ts`
+   (on the NLP page: the "Send us your details…" line in the Reserve card, and the FAQ answer
+   "How do I pay and reserve my seat?").
+2. **NLP training, from her own page's placeholders:** investment (price), number of seats, venue details,
+   payment link + payment methods + payment deadline, refund policy, and whether price and certification
+   are the same for every format (in person / hybrid / online).
+3. Which body certifies each of the three certificates and what each certificate states (her page:
+   "ADD ACCREDITATION OR REGISTRATION NOTE"); whether the site may name Tad James Co. / ABNLP / The American
+   Board of Hypnotherapy.
+4. Three graduate testimonials (name + role, with their permission) for a "From the room" section.
+5. Photos for "Inside the training": the room on a training day, practice in small groups, Libni
+   demonstrating live, and Libni teaching (the stage shots on file are small; largest is 620 px wide).
+6. Included item 06: "a preparation call or pre-reading before day one" — confirm or drop.
+7. A WhatsApp or phone number, and links for a privacy policy, terms and refund policy (her footer).
+8. Confirm the old Hypnotherapist Certification page can be removed (it would redirect to the NLP page).
+9. Her NLP page calls her "NLP practitioner"; the rest of the site says "Master NLP Practitioner" — which?
+10. Master NLP Practitioner and Speaker Training details, when ready.
+11. Whether to add a link from libni.co's own menu (e.g. under "Work with Me").
+12. Whether alphahumantraining.com should forward here (keep the `app`, `send`, `resend._domainkey`
     and `_dmarc` DNS records — the students' app and its email depend on them).

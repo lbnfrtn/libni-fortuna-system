@@ -11,7 +11,7 @@ const dmSans = DM_Sans({ variable: "--font-ah-dm", subsets: ["latin"], display: 
 const montserrat = Montserrat({
   variable: "--font-ah-mont",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["200", "300", "400", "500", "600", "700"],
   display: "swap",
 });
 

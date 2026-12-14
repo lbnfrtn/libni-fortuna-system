@@ -69,14 +69,13 @@ export const TRAININGS: Training[] = [
   {
     slug: "nlp-practitioner",
     href: "/alphahumantraining/trainings/nlp-practitioner",
-    // HER — program name from the app brief
-    name: "Integrated NLP Practitioner",
-    kicker: "Certification training",
-    // MINE
+    // HER — her page "Alpha Human — Immersive NLP Practitioner Training" (2026-12-15). Hypnotherapy and
+    // Time Line Therapy are part of this one 7-day training now (Libni, 2026-12-15: "It's all one training now").
+    name: "Immersive NLP Practitioner",
+    kicker: "7 days · 3 certifications",
     summary:
-      "The foundations of Neuro-Linguistic Programming: how language, thought and behaviour create the results you get, and how to change them.",
-    // From the course outline (content/inlp/OUTLINE.md)
-    facts: ["20 modules", "161 recorded lessons", "21 hours of pre-study"],
+      "An immersive, live NLP Practitioner training with Hypnotherapy and Time Line Therapy certification, taught by Libni Fortuna.",
+    facts: ["Next cohort: January 18–24, 2027", "In person · Hybrid · Online"],
     open: true,
   },
   {
@@ -87,19 +86,6 @@ export const TRAININGS: Training[] = [
     // MINE
     summary: "The next level after NLP Practitioner. Join the interest list to hear first when the next intake opens.",
     open: false,
-  },
-  {
-    slug: "hypnotherapy",
-    href: "/alphahumantraining/trainings/hypnotherapy",
-    // HER — title slide of her hypnotherapy deck
-    name: "Hypnotherapist Certification",
-    kicker: "Certification training",
-    // MINE
-    summary:
-      "Learn to guide another person into trance safely and skilfully: the pre-talk, inductions, deepening, suggestion and scope of practice.",
-    // HER — title slide of her hypnotherapy deck
-    badge: "Approved by The American Board of Hypnotherapy",
-    open: true,
   },
   {
     slug: "speaker",
@@ -121,7 +107,9 @@ export const TRAININGS_PAGE = {
   lede: "Practical certification trainings in how the mind works, and how to work with it.",
 };
 
-// Detail pages. Headlines are the training names; overview paragraphs are MINE.
+// Detail pages that use the shared TrainingPage layout. The NLP page has its own layout
+// (config/alpha-human-immersive.ts). The Hypnotherapy page is no longer linked (it is part of the
+// NLP training now) and stays reachable by its URL until Libni confirms it can go.
 export const TRAINING_PAGES: Record<
   string,
   {
@@ -134,27 +122,6 @@ export const TRAINING_PAGES: Record<
     included: string[];
   }
 > = {
-  "nlp-practitioner": {
-    eyebrow: "Certification training",
-    headline: ["Integrated NLP", "Practitioner"],
-    // MINE
-    overview:
-      "Neuro-Linguistic Programming studies how we think, speak and act, and how those patterns shape the results we get. In this practitioner training you learn the core models and techniques of NLP, and how to use them with yourself and with the people you work with.",
-    meta: [
-      { k: "Level", v: "Practitioner" },
-      { k: "Pre-study", v: "20 modules · 161 lessons" },
-      { k: "Next intake", v: "Ask for dates" },
-    ],
-    photo: { src: "/photos/stage-goalgetters.jpg", alt: "Libni teaching at Goal-Getters Academy", ratio: "620/357" },
-    curriculumTitle: "The 20 modules",
-    // From the course outline + what the app holds (MINE wording)
-    included: [
-      "The full pre-study course in the Alpha Human app: 161 recorded lessons, about 21 hours",
-      "Lesson notes and PDFs beside the recordings",
-      "A private community wall for your cohort",
-      "A resources library of books, documents and links",
-    ],
-  },
   hypnotherapy: {
     eyebrow: "Certification training",
     // HER — title slide of her hypnotherapy deck
@@ -183,30 +150,6 @@ export const NEXT_INTAKE = {
   title: "Next intake",
   body: "Dates and investment are shared on request. Ask, and we’ll reply by email with the next intake and how to join.",
 };
-
-// HER — module topics from the INLP course outline (official lesson contents; Programs 1–20).
-export const NLP_MODULES: string[] = [
-  "Introduction to NLP",
-  "The Communication Model, Goals & Outcomes",
-  "Presuppositions of NLP",
-  "Sensory Acuity & Rapport",
-  "Representational Systems & Eye Patterns",
-  "Submodalities",
-  "Language & the Hierarchy of Ideas",
-  "Milton Model, Metaphors & Meta Model",
-  "Anchoring",
-  "Strategies",
-  "Installing Strategies & Learning",
-  "Reframing",
-  "Parts Integration",
-  "Time Line Therapy®",
-  "Time Line Therapy®: Emotions, Goals & Phobias",
-  "The 5-Step Sales Process",
-  "Objections & Closing",
-  "NLP in Business, Education & Therapy",
-  "Your Time Line Journey",
-  "Using NLP in the Future",
-];
 
 // Topics from her hypnotherapy deck (Prac-Hypno-2022_AlphaHuman.pptx). Titles are the deck's;
 // the one-line notes paraphrase what each slide covers (MINE).

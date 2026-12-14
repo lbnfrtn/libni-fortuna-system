@@ -5,7 +5,7 @@ import { listLeads } from "@/lib/leadlog";
 
 const good = {
   name: "  Maria   Santos ", email: " Maria@Example.com ", phone: "+63 917 123 4567",
-  training: "hypnotherapy", message: "Hello\r\nthere", heard: "Instagram", ah_trap: "", elapsedMs: 20000,
+  training: "nlp-practitioner", message: "Hello\r\nthere", heard: "Instagram", ah_trap: "", elapsedMs: 20000,
 };
 
 describe("Alpha Human enquiry check", () => {
@@ -13,8 +13,8 @@ describe("Alpha Human enquiry check", () => {
     const r = checkAhEnquiry(good);
     expect(r).toEqual({
       data: {
-        name: "Maria Santos", email: "maria@example.com", phone: "+63 917 123 4567", training: "hypnotherapy",
-        message: "Hello\nthere", heard: "Instagram", trainingLabel: "Hypnotherapist Certification",
+        name: "Maria Santos", email: "maria@example.com", phone: "+63 917 123 4567", training: "nlp-practitioner",
+        message: "Hello\nthere", heard: "Instagram", trainingLabel: "Immersive NLP Practitioner",
       },
     });
   });
@@ -38,11 +38,11 @@ describe("Alpha Human enquiry check", () => {
     if (!("data" in r)) throw new Error("expected data");
     const row = ahLeadEntry(r.data, new Date("2026-12-04T10:00:00Z"));
     expect(row).toMatchObject({
-      offerSlug: "alpha-human", source: "alpha-human", sourceDetail: "Hypnotherapist Certification",
-      tags: ["lead:alpha-human", "alpha-human:hypnotherapy"], answers: { training: "Hypnotherapist Certification", about: "Hello\nthere", heard: "Instagram" },
+      offerSlug: "alpha-human", source: "alpha-human", sourceDetail: "Immersive NLP Practitioner",
+      tags: ["lead:alpha-human", "alpha-human:nlp-practitioner"], answers: { training: "Immersive NLP Practitioner", about: "Hello\nthere", heard: "Instagram" },
     });
     const mail = ahOwnerEmail(r.data);
-    expect(mail.subject).toBe("Alpha Human enquiry: Hypnotherapist Certification — Maria Santos");
+    expect(mail.subject).toBe("Alpha Human enquiry: Immersive NLP Practitioner — Maria Santos");
     expect(mail.text).toMatch(/Mobile: \+63 917 123 4567/);
   });
 });
