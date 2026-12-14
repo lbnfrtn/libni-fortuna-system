@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SitePage } from "@/app/components/Chrome";
 import { EdFinal } from "@/app/components/Editorial";
 import "./own-your-year.css";
+import Peek from "./Peek";
 
 // Own Your Year — an interactive full-year wall calendar (a digital product).
 // SOLD ON PAYHIP, not through this site's own Xendit checkout (Libni's choice,
@@ -14,16 +15,6 @@ const PRICE = "₱750";
 
 const IMG_DESKTOP = "/photos/own-your-year/planner-desktop.jpg";
 const IMG_PHONE = "/photos/own-your-year/planner-phone.jpg";
-// A self-contained demo copy of the planner (sample year, separate storage, no backup/export).
-const DEMO_URL = "/ownyouryear/demo.html";
-
-const TRY_PROMPTS = [
-  "Drag across a few days to add a trip",
-  "Tap ✦ Stickers, then tap a day",
-  "Tap “my word” and type yours",
-  "Open the Vision, Monthly and Vision Board tabs",
-];
-
 const USES: [string, string][] = [
   ["The big things", "Trips, launches, retreats, the course you keep putting off — see where they fit before the year fills up."],
   ["Your rest", "Block whole seasons to slow down, so rest stops being whatever is left over."],
@@ -39,7 +30,7 @@ const STEPS: [string, string][] = [
 
 const FEATURES: [string, string, string][] = [
   ["🗓️", "Your whole year, at a glance", "All twelve months on one screen — the view your mind actually wants."],
-  ["✨", "Your vision for the year", "How you want to feel, the goals you're going for (tick them off!), and an intention for every part of your life."],
+  ["✨", "Your vision for the year", "Guided prompts to name what you want this year, and goals you get to tick off as they happen."],
   ["🖼️", "A vision board, built in", "Add your own photos and the words that light you up — your year, made visible."],
   ["📋", "Month-by-month summary", "Every plan and holiday listed per month, with a focus for each one. Tap any plan to change it."],
   ["🖱️", "Drag to plan", "Drag across a run of days for a trip or a whole season; tap one day for a quick note."],
@@ -94,7 +85,7 @@ export default function OwnYourYearPage() {
               </p>
               <div className="oy-buy">
                 <BuyButton label={`Get it for ${PRICE}`} />
-                <a className="oy-try-link" href="#try">Try it free first ↓</a>
+                <a className="oy-try-link" href="#inside">See what&rsquo;s inside ↓</a>
               </div>
               <ul className="oy-assure">
                 <li>Instant download</li>
@@ -117,26 +108,18 @@ export default function OwnYourYearPage() {
           </div>
         </section>
 
-        {/* 02 — TRY IT LIVE */}
-        <section className="ed-sec ed-ivory oy-try" id="try">
+        {/* 02 — A PEEK INSIDE (pictures only, no free trial) */}
+        <section className="ed-sec ed-ivory" id="inside">
           <div className="ed-wrap">
             <div className="oy-head">
-              <p className="ed-eyebrow">Try it — it&rsquo;s live</p>
-              <h2 className="oy-h2">Go ahead. <em>Plan a little of your year.</em></h2>
-              <p className="oy-p">This is the real planner. Play with it right here, before you buy.</p>
+              <p className="ed-eyebrow">A peek inside</p>
+              <h2 className="oy-h2">More than a calendar. <em>A home for your whole year.</em></h2>
+              <p className="oy-p">Four spaces that work together: your plans, your vision, your vision board and your months.</p>
             </div>
-            <ol className="oy-prompts">
-              {TRY_PROMPTS.map((t, i) => (
-                <li key={t}><span>{i + 1}</span>{t}</li>
-              ))}
-            </ol>
-            <div className="oy-try-frame">
-              <iframe src={DEMO_URL} title="Own Your Year — live demo" loading="lazy" />
-            </div>
+            <Peek />
             <div className="oy-try-cta">
-              <p className="oy-p"><b>Loving it?</b> Keep your own year — your plans stay yours.</p>
-              <BuyButton label={`Get my own for ${PRICE}`} />
-              <span className="oy-note">one-time · instant download · this demo resets anytime</span>
+              <BuyButton label={`Get the full planner — ${PRICE}`} />
+              <span className="oy-note">one-time · instant download · yours to keep</span>
             </div>
           </div>
         </section>
@@ -158,6 +141,29 @@ export default function OwnYourYearPage() {
               This is the zoom-out. One screen. Twelve months. Your whole year in front of you, so you can finally see its shape and choose what goes in it.
             </p>
             <p className="oy-p">You&rsquo;re not chasing the year anymore. You&rsquo;re <span className="oy-em">holding</span> it.</p>
+          </div>
+        </section>
+
+        {/* 03b — VISION BOARD HIGHLIGHT */}
+        <section className="ed-sec ed-ivory">
+          <div className="ed-wrap oy-vb">
+            <div className="oy-vb-img">
+              <img src="/photos/own-your-year/peek-board-phone.jpg" alt="The built-in vision board on a phone" width={640} height={1107} />
+            </div>
+            <div>
+              <p className="ed-eyebrow">Yes, there&rsquo;s a vision board</p>
+              <h2 className="oy-h2" style={{ margin: "12px 0 22px" }}>See the dream. <em>Then plan it in.</em></h2>
+              <p className="oy-p">
+                Most vision boards end up in a drawer. This one lives right beside your calendar, so the life you&rsquo;re calling in is never more than a tap away.
+              </p>
+              <ul className="oy-vb-list">
+                <li>Add your own photos, straight from your phone or laptop</li>
+                <li>Add the words and lines that light you up, in your colours</li>
+                <li>Guided prompts to help you name what you want this year</li>
+                <li>Save it as an image and make it your lock screen</li>
+              </ul>
+              <BuyButton label={`Start my vision board — ${PRICE}`} />
+            </div>
           </div>
         </section>
 
@@ -253,6 +259,8 @@ export default function OwnYourYearPage() {
               <ul className="oy-includes">
                 <li>The full interactive year-planner — one file, no app</li>
                 <li>Phone, iPad and laptop views</li>
+                <li>A built-in vision board for your photos and words</li>
+                <li>Guided vision prompts and a month-by-month summary</li>
                 <li>Drag-to-plan events, colours, stickers and your word for the year</li>
                 <li>Your country&rsquo;s holidays and a one-click wallpaper export</li>
                 <li>Use it for any year — 2027 and every year after</li>
