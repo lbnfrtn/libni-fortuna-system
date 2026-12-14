@@ -7,7 +7,8 @@ import Peek from "./Peek";
 // Own Your Year — an interactive full-year wall calendar (a digital product).
 // SOLD ON PAYHIP, not through this site's own Xendit checkout (Libni's choice,
 // Dec 2026). So this page only links out — it adds no offer, payment or email.
-// Payhip emails every buyer a receipt with their download link automatically.
+// Payhip emails every buyer a receipt with their download: a one-page PDF holding the
+// private planner link (public/ownyouryear-app/<random>/ — never link it anywhere public).
 // PRICE is shown for display only and MUST match the Payhip listing below.
 // If this ever becomes a native offer, move the price into config/offers.ts.
 const PAYHIP_URL = "https://payhip.com/b/xCKn0";
@@ -23,8 +24,8 @@ const USES: [string, string][] = [
 ];
 
 const STEPS: [string, string][] = [
-  ["Get it", "One-time payment through a secure checkout. Your download arrives instantly, and the link comes to your inbox too."],
-  ["Open it", "It's a single file. Double-click and it opens in your browser — no app, no account, no learning curve."],
+  ["Get it", "One-time payment through a secure checkout. Your private planner link arrives instantly, and in your inbox too."],
+  ["Open it", "Tap your link and it opens in your browser. On your phone, add it to your home screen like an app. No account, no learning curve."],
   ["Fill your year", "Write your vision, build your board, then drag across days to plan. It saves itself as you go."],
 ];
 
@@ -42,10 +43,10 @@ const FEATURES: [string, string, string][] = [
 
 const FAQ: [string, string][] = [
   ["Is this a subscription?", "No. You pay once and it's yours to keep — for this year and every year after."],
-  ["How do I get it after I pay?", "Your download opens right away, and Payhip emails you the link so you can come back to it anytime."],
+  ["How do I get it after I pay?", "Right after you pay you get your private planner link, and it's emailed to you too so you can come back to it anytime."],
   ["Will it work on my phone?", "Yes. On your phone and iPad it becomes a tap-friendly month view. On a laptop you see the whole year at once."],
-  ["Do I need internet or an app?", "No app, no account. Once it's downloaded it works offline — including the wallpaper export."],
-  ["Will my plans be saved?", "Yes. Your calendar saves itself in the browser you use, and the back-up and restore buttons let you carry your year to another device."],
+  ["Do I need an app?", "No app, no account. It opens in Safari or Chrome, and you can add it to your home screen so it feels like one."],
+  ["Will my plans be saved?", "Yes. Your planner saves itself on the device you use it on, and the back-up and restore buttons let you carry your year to another device."],
   ["Can I use it for more than one year?", "Of course. Switch years with the arrows, and each year keeps its own plans, stickers and word."],
   ["What if I need help?", "Send me a message on Instagram at @libnifortuna and I'll help you get set up."],
 ];
@@ -88,7 +89,7 @@ export default function OwnYourYearPage() {
                 <a className="oy-try-link" href="#inside">See what&rsquo;s inside ↓</a>
               </div>
               <ul className="oy-assure">
-                <li>Instant download</li>
+                <li>Instant access</li>
                 <li>Phone, iPad &amp; laptop</li>
                 <li>No app, no subscription</li>
               </ul>
@@ -119,7 +120,7 @@ export default function OwnYourYearPage() {
             <Peek />
             <div className="oy-try-cta">
               <BuyButton label={`Get the full planner — ${PRICE}`} />
-              <span className="oy-note">one-time · instant download · yours to keep</span>
+              <span className="oy-note">one-time · instant access · yours to keep</span>
             </div>
           </div>
         </section>
@@ -224,7 +225,7 @@ export default function OwnYourYearPage() {
                 <li><b>Phone</b> — a tap-friendly month view. Tap any day to add a plan.</li>
                 <li><b>iPad</b> — a roomy month view that&rsquo;s a joy to fill in.</li>
                 <li><b>Laptop</b> — your whole year at a glance, on one screen.</li>
-                <li><b>Offline</b> — no internet needed once it&rsquo;s yours.</li>
+                <li><b>Home screen</b> — add it to your phone like an app, one tap away.</li>
               </ul>
             </div>
           </div>
@@ -257,7 +258,7 @@ export default function OwnYourYearPage() {
               <h2 className="oy-h2">One calendar. <em>One year held on purpose.</em></h2>
               <div className="oy-price"><b>{PRICE}</b><span>one-time · yours forever</span></div>
               <ul className="oy-includes">
-                <li>The full interactive year-planner — one file, no app</li>
+                <li>The full interactive year-planner — your own private link, no app</li>
                 <li>Phone, iPad and laptop views</li>
                 <li>A built-in vision board for your photos and words</li>
                 <li>Guided vision prompts and a month-by-month summary</li>
@@ -270,8 +271,8 @@ export default function OwnYourYearPage() {
               <img src={IMG_DESKTOP} alt="" loading="lazy" width={1600} height={1086} />
               <p className="oy-k">Own Your Year</p>
               <h3>See your whole year, and shape it on purpose.</h3>
-              <BuyButton label={`Buy & download — ${PRICE}`} wide />
-              <p className="oy-sub">Secure checkout · GCash, cards &amp; more<br />Instant download — the link also comes to your inbox</p>
+              <BuyButton label={`Buy now — ${PRICE}`} wide />
+              <p className="oy-sub">Secure checkout · GCash, cards &amp; more<br />Instant access — your link also comes to your inbox</p>
             </div>
           </div>
         </section>
