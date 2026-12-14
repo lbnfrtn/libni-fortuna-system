@@ -46,7 +46,7 @@ const FAQ: [string, string][] = [
   ["How do I get it after I pay?", "Right after you pay you get your private planner link, and it's emailed to you too so you can come back to it anytime."],
   ["Will it work on my phone?", "Yes. On your phone and iPad it becomes a tap-friendly month view. On a laptop you see the whole year at once."],
   ["Do I need an app?", "No app, no account. It opens in Safari or Chrome, and you can add it to your home screen so it feels like one."],
-  ["Will my plans be saved?", "Yes. Your planner saves itself on the device you use it on, and the back-up and restore buttons let you carry your year to another device."],
+  ["Will my plans be saved?", "Yes, and it syncs. Enter the key from your purchase email once on each device, and your phone, iPad and laptop all show the same year."],
   ["Can I use it for more than one year?", "Of course. Switch years with the arrows, and each year keeps its own plans, stickers and word."],
   ["What if I need help?", "Send me a message on Instagram at @libnifortuna and I'll help you get set up."],
 ];
@@ -226,6 +226,7 @@ export default function OwnYourYearPage() {
                 <li><b>iPad</b> — a roomy month view that&rsquo;s a joy to fill in.</li>
                 <li><b>Laptop</b> — your whole year at a glance, on one screen.</li>
                 <li><b>Home screen</b> — add it to your phone like an app, one tap away.</li>
+                <li><b>Always in sync</b> — plan on your laptop, check it on your phone. Same year, everywhere.</li>
               </ul>
             </div>
           </div>

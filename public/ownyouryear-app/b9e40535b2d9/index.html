@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#5B4470">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
+<script>window.OYY_SYNC=true;</script>
 <title>Own Your Year</title>
 <script>/*! html2canvas 1.4.1 | MIT License | bundled for offline use */
 /*!
@@ -246,6 +247,22 @@
   .vb-tile:hover .vb-x{opacity:1;}
   @media (max-width:820px){ .vis-areas{grid-template-columns:1fr 1fr;} .mon-grid{grid-template-columns:1fr 1fr;} .vb-x{opacity:1;} .tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px;} .tab{flex:0 0 auto;} }
   @media (max-width:520px){ .tabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible;} .tab{padding:9px 8px;} .vis-areas,.vis-two,.mon-grid{grid-template-columns:1fr;} .vb-grid{columns:2 140px;} }
+  .sync-badge{font-size:12px;font-weight:600;color:#fff;opacity:.85;padding:0 6px;white-space:nowrap;}
+  .lock{position:fixed;inset:0;z-index:200;background:#5B4470;display:flex;align-items:center;justify-content:center;padding:20px;}
+  .lock[hidden]{display:none;}
+  .lock-card{background:#fdf8f2;border-radius:22px;max-width:440px;width:100%;padding:34px 28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.25);}
+  .lock-eb{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#b8623b;margin:0 0 10px;font-weight:700;}
+  .lock-card h2{font-family:Georgia,serif;font-weight:400;font-size:32px;color:#2d2536;margin:0 0 12px;}
+  .lock-card h2 em{color:#7c6357;}
+  .lock-p{font-size:15px;line-height:1.55;color:#5c5266;margin:0 0 20px;}
+  #lockKey{width:100%;box-sizing:border-box;border:1.5px solid #dccbd9;border-radius:12px;padding:14px;font-size:16px;text-align:center;letter-spacing:1px;font-family:ui-monospace,Menlo,monospace;outline:none;background:#fff;}
+  #lockKey:focus{border-color:#5B4470;}
+  .lock-btn{margin-top:12px;width:100%;border:none;border-radius:12px;background:#5B4470;color:#fff;font:inherit;font-size:16px;font-weight:700;padding:14px;cursor:pointer;}
+  .lock-btn:disabled{opacity:.6;cursor:default;}
+  .lock-err{color:#b8623b;font-size:14px;min-height:20px;margin:12px 0 4px;}
+  .lock-help{font-size:13px;color:#8a7c9a;margin:0;line-height:1.5;}
+  .lock-help a{color:#5B4470;font-weight:700;}
+  @media (max-width:820px){ .sync-badge{display:none;} }
 </style>
 </head>
 <body>
@@ -273,6 +290,7 @@
     <option value="IN">🇮🇳 India</option>
   </select>
   <div class="spacer"></div>
+  <span class="sync-badge" id="syncBadge" hidden></span>
   <button class="btn" id="helpBtn">How to use</button>
   <button class="btn" id="wallBtn">Wallpaper view</button>
   <button class="btn" id="imgBtn">Download image</button>
@@ -315,6 +333,18 @@
 
 <button class="btn solid exit-wall" id="exitWall">✕ Exit</button>
 
+<div class="lock" id="lock" hidden>
+  <div class="lock-card">
+    <p class="lock-eb">Own Your Year · by Libni Fortuna</p>
+    <h2>Welcome to <em>your year.</em></h2>
+    <p class="lock-p">Enter the key from your purchase email. You only do this once on each device, and your planner stays in sync on your phone, iPad and laptop.</p>
+    <input id="lockKey" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX">
+    <button class="lock-btn" id="lockGo">Open my planner</button>
+    <p class="lock-err" id="lockErr"></p>
+    <p class="lock-help">Can&rsquo;t find your key? Look for the email from Payhip, or message <a href="https://instagram.com/libnifortuna" target="_blank" rel="noopener">@libnifortuna</a> on Instagram.</p>
+  </div>
+</div>
+
 <p class="hint">Drag across days to place an event · click a day for a one-day note · ✦ Stickers to stamp your days · double-click the title, year or your word to make them yours.</p>
 
 <!-- event modal -->
@@ -355,7 +385,7 @@
       <li><span class="ico">🎨</span><span><b>Colour-code.</b> Pick a colour up top before you add, or change it in the popup. Click any block to rename, move, or delete it.</span></li>
       <li><span class="ico">✦</span><span><b>Stickers.</b> Tap <b>Stickers</b>, choose a marker, and click days to stamp them. Click a sticker to remove it.</span></li>
       <li><span class="ico">🖼️</span><span><b>Make it your wallpaper.</b> “Download image” saves a crisp picture of your year for your desktop background.</span></li>
-      <li><span class="ico">💾</span><span><b>It saves itself.</b> Everything stays in this browser. “Back up” and “Restore” move your year to another device.</span></li>
+      <li><span class="ico">💾</span><span><b>It saves itself.</b> Open your planner link on your phone, iPad or laptop and it&rsquo;s the same year everywhere. &ldquo;Back up&rdquo; saves an extra copy as a file.</span></li>
     </ul>
     <button class="btn primary go" id="guideGo">Start my year</button>
   </div>
@@ -409,11 +439,11 @@
     try{ const raw=localStorage.getItem(STORE_KEY); if(raw){ const d=JSON.parse(raw);
       let years=d.years;
       if(!years){ years={}; if(d.events||d.stickers){ years['2027']={events:d.events||[],stickers:d.stickers||[],word:d.word||''}; } }
-      return {years:years, title:d.title||null, tag:d.tag||null, currentYear:d.currentYear||2027, holidayCountry:d.holidayCountry||'none', tab:d.tab||'cal'};
+      return {years:years, title:d.title||null, tag:d.tag||null, currentYear:d.currentYear||2027, holidayCountry:d.holidayCountry||'none', tab:d.tab||'cal', savedAt:d.savedAt||0};
     } }catch(e){}
     return {years:{}, title:null, tag:null, currentYear:2027, holidayCountry:'none'};
   }
-  function save(){ try{ localStorage.setItem(STORE_KEY,JSON.stringify(state)); return true; }catch(e){ return false; } }
+  function save(){ state.savedAt=Date.now(); let ok=true; try{ localStorage.setItem(STORE_KEY,JSON.stringify(state)); }catch(e){ ok=false; } if(typeof queueSync==='function') queueSync(); return ok; }
   function yr(){ const k=String(state.currentYear); if(!state.years[k]) state.years[k]={events:[],stickers:[],word:''}; return state.years[k]; }
   function daysInMonth(m){ return new Date(state.currentYear,m+1,0).getDate(); }
   function weekdayOf(m,d){ return new Date(state.currentYear,m,d).getDay(); }
@@ -727,8 +757,77 @@
   document.getElementById('guideGo').addEventListener('click',closeGuide);
   guide.addEventListener('click',e=>{ if(e.target===guide) closeGuide(); });
 
+
+  // ---------- sync across devices (only in the hosted copy, which sets window.OYY_SYNC) ----------
+  // The buyer's Payhip license key opens their planner on any device. The site keeps
+  // the latest version; this device keeps a copy so it still works offline.
+  var queueSync=null;
+  const API='/api/oyy', KEY_STORE='oyy-key', UP_STORE='oyy-uploaded', DIRTY='oyy-dirty';
+  const badge=document.getElementById('syncBadge');
+  function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){ return null; } }
+  function setBadge(t){ if(!badge) return; badge.hidden=!t; badge.textContent=t||''; }
+  async function call(path,body){ const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); let j={}; try{ j=await r.json(); }catch(e){} if(!r.ok) throw Object.assign(new Error(j.error||'Something went wrong'),{status:r.status}); return j; }
+  function boardImages(st){ const out=[]; Object.values(st.years||{}).forEach(y=>(y.board||[]).forEach(t=>{ if(t.type==='img'&&t.src) out.push(t); })); return out; }
+  function stripped(st){ const c=JSON.parse(JSON.stringify(st)); Object.values(c.years||{}).forEach(y=>(y.board||[]).forEach(t=>{ if(t.type==='img') delete t.src; })); return c; }
+  function adopt(remote,images){
+    Object.values(remote.years||{}).forEach(y=>(y.board||[]).forEach(t=>{ if(t.type==='img') t.src=images[t.id]||''; }));
+    remote.tab=state.tab; state=remote;
+    try{ localStorage.setItem(STORE_KEY,JSON.stringify(state)); }catch(e){}
+    paintMeta(); buildGrid(); showTab(curTab);
+  }
+  let syncT=null, syncing=false, again=false;
+  async function push(){
+    const key=ls(KEY_STORE); if(!key) return;
+    if(syncing){ again=true; return; } syncing=true; setBadge('Saving…');
+    try{
+      let up=[]; try{ up=JSON.parse(ls(UP_STORE)||'[]'); }catch(e){}
+      for(const t of boardImages(state)){ if(up.includes(t.id)) continue; await call('/image',{key,id:t.id,src:t.src}); up.push(t.id); ls(UP_STORE,JSON.stringify(up)); }
+      await call('/save',{key,state:stripped(state)});
+      ls(DIRTY,null); setBadge('✓ Synced');
+    }catch(e){
+      ls(DIRTY,'1'); setBadge('Saved on this device');
+      if(e.status===401||e.status===403){ ls(KEY_STORE,null); showLock('Please enter your key again.'); }
+    }
+    syncing=false; if(again){ again=false; push(); }
+  }
+  async function pull(){
+    const key=ls(KEY_STORE); if(!key||syncing) return;
+    try{ const j=await call('/open',{key}); if(j.state&&(j.state.savedAt||0)>(state.savedAt||0)&&!ls(DIRTY)){ adopt(j.state,j.images||{}); } setBadge('✓ Synced'); }catch(e){}
+  }
+  const lockEl=document.getElementById('lock'), lockKey=document.getElementById('lockKey'), lockGo=document.getElementById('lockGo'), lockErr=document.getElementById('lockErr');
+  function showLock(msg){ lockEl.hidden=false; lockErr.textContent=msg||''; setTimeout(()=>lockKey.focus(),50); }
+  async function openWith(key,fromLock){
+    const j=await call('/open',{key});
+    ls(KEY_STORE,key);
+    const local=state, hasLocal=Object.keys(local.years||{}).length>0;
+    if(j.state && !( (ls(DIRTY)||!j.state.savedAt) && (local.savedAt||0)>(j.state.savedAt||0) )){ ls(UP_STORE,JSON.stringify(Object.keys(j.images||{}))); adopt(j.state,j.images||{}); setBadge('✓ Synced'); }
+    else if(hasLocal){ ls(UP_STORE,'[]'); queueSync(true); }
+    else setBadge('✓ Synced');
+    if(fromLock){ lockEl.hidden=true; toast('Your year is here ✨'); try{ if(!localStorage.getItem(STORE_KEY+'-seen')) openGuide(); }catch(e){} }
+  }
+  lockGo.addEventListener('click',async()=>{
+    const key=lockKey.value.trim().toUpperCase(); if(key.length<8){ lockErr.textContent='Please paste the full key from your email.'; return; }
+    lockGo.disabled=true; lockErr.textContent='';
+    try{ await openWith(key,true); }
+    catch(e){ lockErr.textContent=e.status===404||e.status===403?'That key doesn’t match a purchase. Please check it and try again.':(e.status===429?'Too many tries. Please wait a minute.':'We couldn’t connect. Please check your internet and try again.'); }
+    lockGo.disabled=false;
+  });
+  lockKey.addEventListener('keydown',e=>{ if(e.key==='Enter') lockGo.click(); });
+  async function startSync(){
+    if(!window.OYY_SYNC) return false;
+    let st={}; try{ st=await (await fetch(API+'/status')).json(); }catch(e){ return false; }
+    if(!st.sync) return false;
+    queueSync=function(now){ clearTimeout(syncT); setBadge('Saving…'); syncT=setTimeout(push, now===true?0:1200); };
+    document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') pull(); });
+    window.addEventListener('online',()=>{ if(ls(DIRTY)) push(); });
+    const key=ls(KEY_STORE);
+    if(!key){ showLock(); return true; }
+    try{ await openWith(key,false); }catch(e){ if(e.status===403||e.status===404){ ls(KEY_STORE,null); showLock('Please enter your key again.'); } else setBadge('Saved on this device'); }
+    return true;
+  }
+
   paintMeta(); buildGrid(); showTab(curTab);
-  try{ if(!localStorage.getItem(STORE_KEY+'-seen')) openGuide(); }catch(e){ openGuide(); }
+  startSync().then(locked=>{ if(lockEl.hidden){ try{ if(!localStorage.getItem(STORE_KEY+'-seen')) openGuide(); }catch(e){ openGuide(); } } });
 })();
 </script>
 </body>
