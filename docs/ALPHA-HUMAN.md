@@ -75,10 +75,8 @@ Tests: `test/alphaHuman.test.ts`.
    demonstrating live, and Libni teaching (the stage shots on file are small; largest is 620 px wide).
 6. Included item 06: "a preparation call or pre-reading before day one" — confirm or drop.
 7. A WhatsApp or phone number, and links for a privacy policy, terms and refund policy (her footer).
-8. Speaker Training details, when ready. **Master NLP Practitioner is off the site for now** (2026-12-15:
-   "dont put the master nlp yet") — both the training card and "Master" in her title on these pages
-   (her title reads "NLP Practitioner"; her media-kit words in `config/alpha-human.ts` keep a note).
-   libni.co's own pages are unchanged.
+8. Speaker Training details, when ready. **The Master NLP Practitioner training is off the site for now**
+   (2026-12-15: "dont put the master nlp yet"). Her title stays "Master NLP Practitioner" ("Yes, put it back").
 9. Whether to add a link from libni.co's own menu (e.g. under "Work with Me").
 10. Whether alphahumantraining.com should forward here (keep the `app`, `send`, `resend._domainkey`
     and `_dmarc` DNS records — the students' app and its email depend on them).

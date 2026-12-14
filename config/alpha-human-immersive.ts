@@ -268,7 +268,8 @@ export const IMMERSIVE = {
 
   trainer: {
     eyebrow: "Your trainer",
-    roles: "Trainer · Transformational mentor · NLP practitioner · Nervous system regulation specialist · TEDx speaker",
+    // HER, with "Master" added so it matches the rest of the site (Libni, 2026-12-15: "Yes, put it back").
+    roles: "Trainer · Transformational mentor · Master NLP practitioner · Nervous system regulation specialist · TEDx speaker",
     body: [
       "Libni is a trainer, transformational mentor and emotional wellness facilitator who has supported more than 1,000 people through change. Her work draws on NLP, Jungian ideas, inner child healing and somatic approaches.",
       "She teaches the way she works: precisely, warmly, and with the nervous system in mind. People learn change work best when they feel safe in the room, so that is where she begins.",

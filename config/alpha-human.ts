@@ -45,10 +45,10 @@ export const HOME = {
 
 // HER — facts from her bio (libni.co media kit): "U.S.-Certified Master Practitioner of
 // Neuro-Linguistic Programming (NLP) and Certified Hypnotherapist", "TEDx Speaker",
-// "guided over 1,000 individuals". "Master" left off on these pages for now
-// (Libni, 2026-12-15: "dont put the master nlp yet"); her NLP page calls her "NLP practitioner".
+// "guided over 1,000 individuals". Title stays "Master NLP Practitioner" (Libni, 2026-12-15:
+// "Yes, put it back"); only the Master NLP *training* is off the site for now.
 export const CREDENTIALS: { big: string; small: string }[] = [
-  { big: "NLP", small: "U.S.-Certified Practitioner" },
+  { big: "Master NLP", small: "U.S.-Certified Master Practitioner" },
   { big: "Hypnotherapist", small: "Certified" },
   { big: "TEDx", small: "Speaker" },
   { big: "1,000+", small: "Individuals guided" },
@@ -113,7 +113,7 @@ export const ABOUT = {
   bio: [
     "Libni Fortuna is a Life Strategist, TEDx Speaker, entrepreneur, podcast host, transformational mentor, and founder of The Safe Space PH and the Essence Community, where she has guided over 1,000 individuals across the Philippines and internationally through transformational retreats, keynote experiences, corporate workshops, and private mentorships.",
     "Recognized as one of the Philippines’ emerging voices in subconscious transformation, nervous system regulation, and emotional resilience, Libni combines science-backed modalities with deeply human experiences to create lasting change.",
-    "As a U.S.-Certified Practitioner of Neuro-Linguistic Programming (NLP) and Certified Hypnotherapist, her work integrates neuroscience, psychology, subconscious reprogramming, breathwork, meditation, somatic practices, sound healing, and energy work to help individuals move beyond limiting beliefs and into authentic leadership.",
+    "As a U.S.-Certified Master Practitioner of Neuro-Linguistic Programming (NLP) and Certified Hypnotherapist, her work integrates neuroscience, psychology, subconscious reprogramming, breathwork, meditation, somatic practices, sound healing, and energy work to help individuals move beyond limiting beliefs and into authentic leadership.",
     "Committed to lifelong learning, Libni continues to train with internationally respected facilitators and practitioners across Australia and the Philippines. Her studies span breathwork, meditation, nervous system regulation, trauma-informed facilitation, hypnotherapy, sound healing, quantum healing, energy work, and transformational coaching, reflecting her belief that the most impactful facilitators are those who never stop learning themselves.",
     "Her work has been featured in Vogue Philippines, Manila Bulletin, Bilyonaryo, PhilSTAR, NET25, Rise & Shine Pilipinas, and other national media platforms. She has partnered with organizations including Sun Life Grepa, Dove Philippines, Manulife, Women’s Fitness Asia, Amare Global, KMC Solutions, Vida Yoga, Longevity Labs, and many more to deliver experiences that inspire deeper connection, stronger leadership, and lasting personal transformation.",
     "Beyond the stage, Libni is the creator and host of the Anyway, Moving Forward with Libni podcast, where she sits down with entrepreneurs, psychologists, founders, creatives, and thought leaders to explore healing, leadership, entrepreneurship, relationships, and the inner work that shapes meaningful success.",
@@ -125,7 +125,7 @@ export const ABOUT = {
   quote:
     "Lasting transformation doesn’t happen by changing what people do. It happens by changing who they believe they are.",
   // HER — libni.co credentials line
-  roles: ["NLP Practitioner", "Certified Hypnotherapist", "Breathwork & Somatic Facilitator", "TEDx Speaker"],
+  roles: ["Master NLP Practitioner", "Certified Hypnotherapist", "Breathwork & Somatic Facilitator", "TEDx Speaker"],
   // MINE — heading over the TEDx block
   stageHeadline: ["A TEDx speaker", "who teaches."],
   // HER — libni.co speaking page, “The science behind every experience”

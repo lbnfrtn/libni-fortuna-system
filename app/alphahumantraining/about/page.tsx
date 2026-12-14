@@ -7,7 +7,7 @@ import { IconPlay } from "@/app/components/alpha-human/icons";
 export const metadata: Metadata = {
   title: "About Libni",
   description:
-    "Libni Fortuna: Life Strategist, TEDx Speaker, U.S.-Certified NLP Practitioner and Certified Hypnotherapist.",
+    "Libni Fortuna: Life Strategist, TEDx Speaker, U.S.-Certified Master Practitioner of NLP and Certified Hypnotherapist.",
 };
 
 const STAGES = [
