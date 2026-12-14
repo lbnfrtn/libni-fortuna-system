@@ -75,6 +75,8 @@
   .yarr:hover{background:var(--plum);color:#fff;border-color:var(--plum);}
   .tagline{text-align:center;color:#8a7c9a;font-size:clamp(11.5px,1.05vw,14px);letter-spacing:1.5px;margin:0 0 12px;outline:none;font-weight:500;font-style:italic;}
   .tagline:focus,.title:focus{background:#f6efe4;border-radius:6px;}
+  .tagline[hidden]{display:none!important;}
+  .yearbar{margin-bottom:10px;}
   .word{text-align:center;margin:0 0 6px;font-size:12px;letter-spacing:2px;color:var(--plum);text-transform:uppercase;font-weight:600;}
   .word .wordval{color:var(--terra);outline:none;border-bottom:1.5px dotted var(--grid-strong);padding:0 8px 1px;min-width:60px;display:inline-block;font-weight:700;}
   .word .wordval:focus{background:#f6efe4;border-radius:4px 4px 0 0;}
@@ -302,6 +304,8 @@
     body[data-tab]:not([data-tab=cal]) .toolbar .chip, body[data-tab]:not([data-tab=cal]) #stickerToggle{display:none;}
     body[data-tab]:not([data-tab=cal]) .toolbar{justify-content:flex-end;}
   }
+  .mob-sticker{border:none;background:none;padding:2px 1px;margin:-2px 0;font-size:inherit;line-height:1;cursor:pointer;}
+  .mob-sticker:active{transform:scale(1.25);}
 </style>
 </head>
 <body>
@@ -352,7 +356,7 @@
     <span class="yr" id="calYear" contenteditable="true" spellcheck="false">2027</span>
     <button class="yarr" id="yNext" title="Next year">›</button>
   </div>
-  <div class="tagline" id="calTag" contenteditable="true" spellcheck="false">see the whole thing — and shape it on purpose.</div>
+  <div class="tagline" id="calTag" contenteditable="true" spellcheck="false" hidden>see the whole thing — and shape it on purpose.</div>
   <div class="word">my word for <span id="wordYear">2027</span> · <span class="wordval" id="calWord" contenteditable="true" spellcheck="false" data-ph="tap to add your word"></span></div>
   <div class="tabs" id="tabs" role="tablist">
     <button class="tab on" data-tab="cal"><span class="ti">🗓️</span> <span class="tl">Calendar</span></button>
@@ -418,7 +422,7 @@
     <p class="sub">Here's how to make it yours in about a minute.</p>
     <ul class="guide-list">
       <li><span class="ico">✦</span><span><b>More than a calendar.</b> Use the tabs up top: write your <b>Vision</b> for the year, see a <b>Monthly</b> summary of everything you&rsquo;ve planned, and build your <b>Vision Board</b> with photos and words.</span></li>
-      <li><span class="ico">✏️</span><span><b>Make it yours.</b> Double-click the title or tagline to rename them, then set <b>your word</b> for the year.</span></li>
+      <li><span class="ico">✏️</span><span><b>Make it yours.</b> Double-click the title to rename it, then set <b>your word</b> for the year.</span></li>
       <li><span class="ico">📅</span><span><b>Choose your year.</b> Use the ‹ › arrows beside the year, or click the year to type any year you like — each year keeps its own plan.</span></li>
       <li><span class="ico">🎌</span><span><b>Add your holidays.</b> Use the <b>Holidays</b> menu up top to drop in your country's public holidays — or leave it off.</span></li>
       <li><span class="ico">🖱️</span><span><b>Add events.</b> Drag across a run of days for a trip or season; click a single day for a one-day note.</span></li>
@@ -568,7 +572,7 @@
     for(let d=1;d<=dim;d++){
       const wd=weekdayOf(m,d);
       const cls='mob-cell'+((wd===0||wd===6)?' weekend':'')+((thisYear&&today.getMonth()===m&&today.getDate()===d)?' today':'');
-      const stk=yr().stickers.filter(s=>s.month===m&&s.day===d).map(s=>s.emoji).join('');
+      const stk=yr().stickers.filter(s=>s.month===m&&s.day===d).map(s=>'<button class="mob-sticker" data-sid="'+esc(s.id)+'" aria-label="Remove sticker">'+esc(s.emoji)+'</button>').join('');
       h+='<div class="'+cls+'" data-day="'+d+'"><div class="mob-dnum"><span>'+d+'</span><span class="mob-stk">'+stk+'</span></div>';
       hols.filter(x=>x.day===d).forEach(x=> h+='<div class="mob-ev hol">'+esc(x.name)+'</div>');
       yr().events.filter(e=>e.month===m&&d>=e.start&&d<=e.end).forEach(e=>{
@@ -585,6 +589,8 @@
     mobileEl.querySelectorAll('.mob-cell[data-day]').forEach(cell=>{
       cell.addEventListener('click',ev=>{
         if(ev.target.closest('.mob-ev[data-id]')) return;
+        const sb=ev.target.closest('.mob-sticker');
+        if(sb){ ev.stopPropagation(); yr().stickers=yr().stickers.filter(x=>x.id!==sb.dataset.sid); save(); renderStickers(); toast('Sticker removed'); return; }
         const d=+cell.dataset.day;
         if(stickerMode){ yr().stickers.push({id:uid(),month:m,day:d,emoji:activeSticker}); save(); renderStickers(); return; }
         openModal(m,d,d,null);
@@ -645,7 +651,7 @@
   STICKERS.forEach((emo,i)=>{ const b=document.createElement('div'); b.className='stk'+(i===0?' active':''); b.textContent=emo; b.dataset.emo=emo;
     b.addEventListener('click',()=>{ activeSticker=emo; tray.querySelectorAll('.stk').forEach(s=>s.classList.toggle('active',s.dataset.emo===emo)); enterStickerMode(); });
     tray.insertBefore(b,document.getElementById('stickerDone')); });
-  function enterStickerMode(){ stickerMode=true; tray.classList.add('show'); stickerToggle.classList.add('on'); toast('Sticker mode — click days to stamp'); }
+  function enterStickerMode(){ stickerMode=true; tray.classList.add('show'); stickerToggle.classList.add('on'); toast('Tap days to stamp · tap a sticker to remove it'); }
   function exitStickerMode(){ stickerMode=false; tray.classList.remove('show'); stickerToggle.classList.remove('on'); }
   stickerToggle.addEventListener('click',()=>{ stickerMode?exitStickerMode():enterStickerMode(); });
   document.getElementById('stickerDone').addEventListener('click',exitStickerMode);
