@@ -139,7 +139,7 @@ export default function ImmersiveNlp() {
             <div className="md:sticky md:top-28 md:self-start">
               <Eyebrow>{P.start.eyebrow}</Eyebrow>
               <Display lines={["The user manual", "for your own mind."]} className="mt-8 !text-[clamp(2rem,3.7vw,3.1rem)]" />
-              <Shot id="small-group" pos="50% 40%" aspect="aspect-[5/4]" corner="left" className="mt-10" />
+              <Shot id="candlelight-group" aspect="aspect-[8/5]" corner="left" className="mt-10" />
             </div>
             <div>
               <p className="font-ah-display text-[clamp(1.2rem,2vw,1.5rem)] leading-[1.5] font-light">{P.start.lead}</p>

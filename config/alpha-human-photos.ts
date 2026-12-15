@@ -29,7 +29,7 @@ export const TRAINING_PHOTOS: AhPhoto[] = [
   P("suggestion", 1600, 1067, "A live demonstration", "Libni watching as a student holds both arms out with eyes lowered, beside the welcome sign"),
   P("demonstration", 1350, 1800, "Libni demonstrating live", "Libni guiding a student through a technique in front of the group"),
   P("practice", 1800, 1200, "Practice in small groups", "Two students practising together with their workbooks"),
-  P("small-group", 1600, 1404, "Practice in a small group", "Three students working through an exercise together"),
+  P("candlelight-group", 1600, 993, "The group, by candlelight", "Libni and four students smiling together by candlelight, with crystal bowls beside them and the city at dusk behind"),
   P("conversation", 1600, 1067, "Practice, one to one", "Two students talking through an exercise with a highlighted workbook"),
   P("presenting", 1600, 1057, "Libni presenting", "Libni in a white shirt, speaking to the class in front of windows over the city"),
   P("guiding", 1067, 1600, "One guides, one explores", "A student reading from the workbook as they guide a classmate"),
