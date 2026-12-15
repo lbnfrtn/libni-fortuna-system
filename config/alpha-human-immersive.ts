@@ -302,6 +302,18 @@ export const IMMERSIVE = {
     ],
   },
 
+  // HER — her "Inside the training" section; the three captions are her photo notes.
+  // Photos: her NLP training folder (~/Downloads/NLP), sent 2026-12-15. Alt text is MINE.
+  inside: {
+    eyebrow: "Inside the training",
+    title: ["See what the room", "feels like."],
+    photos: [
+      { src: "/alphahuman/training/room.jpg", caption: "The room on a training day", alt: "Libni teaching from the front of the room while students listen and take notes" },
+      { src: "/alphahuman/training/practice.jpg", caption: "Practice in small groups", alt: "Two students practising together with their workbooks" },
+      { src: "/alphahuman/training/demonstration.jpg", caption: "Libni demonstrating live", alt: "Libni guiding a student through a technique in front of the group" },
+    ],
+  },
+
   join: {
     eyebrow: "How to join",
     title: ["Three ways to join.", "Always live."] as [string, string],

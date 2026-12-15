@@ -30,6 +30,12 @@ show one 7-day Immersive NLP Practitioner Training (with Hypnotherapy and Time L
 interest-list trainings. The old Hypnotherapist Certification page was removed on her yes (2026-12-15); its address redirects to the
 NLP page (`next.config.mjs`).
 
+## Training photos (2026-12-15)
+From her folder ~/Downloads/NLP ("please use images from here"), resized to 1800 px with camera/location
+data stripped, in `public/alphahuman/training/`: `libni-teaching` (trainer, R0021476), `graduation` (What you
+earn, DSC01274), `libni-day` (A day in the room, IMG_0484), and her "Inside the training" trio `room`
+(DSC01176), `practice` (R0021338), `demonstration` (IMG_0496). The folder has ~450 photos and ~185 videos.
+
 ## Where things are
 - **All the words:** `config/alpha-human.ts`. Each item is marked `HER` (Libni's own words, source named)
   or `MINE` (written by Claude — Libni to approve or rewrite).
@@ -71,12 +77,10 @@ Tests: `test/alphaHuman.test.ts`.
    "ADD ACCREDITATION OR REGISTRATION NOTE"); whether the site may name Tad James Co. / ABNLP / The American
    Board of Hypnotherapy.
 4. Three graduate testimonials (name + role, with their permission) for a "From the room" section.
-5. Photos for "Inside the training": the room on a training day, practice in small groups, Libni
-   demonstrating live, and Libni teaching (the stage shots on file are small; largest is 620 px wide).
-6. Included item 06: "a preparation call or pre-reading before day one" — confirm or drop.
-7. A WhatsApp or phone number, and links for a privacy policy, terms and refund policy (her footer).
-8. Speaker Training details, when ready. **The Master NLP Practitioner training is off the site for now**
+5. Included item 06: "a preparation call or pre-reading before day one" — confirm or drop.
+6. A WhatsApp or phone number, and links for a privacy policy, terms and refund policy (her footer).
+7. Speaker Training details, when ready. **The Master NLP Practitioner training is off the site for now**
    (2026-12-15: "dont put the master nlp yet"). Her title stays "Master NLP Practitioner" ("Yes, put it back").
-9. Whether to add a link from libni.co's own menu (e.g. under "Work with Me").
-10. Whether alphahumantraining.com should forward here (keep the `app`, `send`, `resend._domainkey`
+8. Whether to add a link from libni.co's own menu (e.g. under "Work with Me").
+9. Whether alphahumantraining.com should forward here (keep the `app`, `send`, `resend._domainkey`
     and `_dmarc` DNS records — the students' app and its email depend on them).

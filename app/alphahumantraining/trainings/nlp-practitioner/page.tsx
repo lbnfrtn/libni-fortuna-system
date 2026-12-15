@@ -296,20 +296,34 @@ export default function ImmersiveNlp() {
           </div>
           <LevelsClimb />
 
-          <div className="mt-20 md:mt-24">
-            <p className="ah-eyebrow">What you earn</p>
-            <p className="mt-5 font-ah-display text-[clamp(1.4rem,2.6vw,2rem)] leading-snug font-light">{P.levels.earnTitle}</p>
-            <ol className="mt-10 grid gap-px bg-white/12 md:grid-cols-3">
-              {P.levels.list.map((l) => (
-                <li key={l.title} className="flex gap-5 bg-ah-ink py-6 md:px-8 md:first:pl-0">
-                  <Seal className="mt-1 shrink-0 text-ah-gold" />
-                  <div>
-                    <p className="font-ah-display text-[17px] font-semibold">{l.title}</p>
-                    <p className="mt-1.5 text-[15px] leading-relaxed text-[#bfb6a8]">{l.cert}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+          <div className="mt-20 grid items-center gap-12 md:mt-28 md:grid-cols-[1.15fr_.85fr] md:gap-20">
+            <div>
+              <p className="ah-eyebrow">What you earn</p>
+              <p className="mt-5 font-ah-display text-[clamp(1.4rem,2.6vw,2rem)] leading-snug font-light">{P.levels.earnTitle}</p>
+              <ol className="mt-10 border-t border-white/12">
+                {P.levels.list.map((l) => (
+                  <li key={l.title} className="flex gap-5 border-b border-white/12 py-6">
+                    <Seal className="mt-1 shrink-0 text-ah-gold" />
+                    <div>
+                      <p className="font-ah-display text-[17px] font-semibold">{l.title}</p>
+                      <p className="mt-1.5 text-[15px] leading-relaxed text-[#bfb6a8]">{l.cert}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <figure className="ah-reveal relative mx-auto w-full max-w-[380px]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden">
+                <Image
+                  src="/alphahuman/training/graduation.jpg"
+                  alt="Libni beside a graduate holding her new certificate"
+                  fill
+                  sizes="(min-width: 768px) 380px, 90vw"
+                  className="object-cover object-[50%_30%]"
+                />
+              </div>
+              <span aria-hidden className="absolute -right-4 -bottom-4 h-20 w-20 border-r border-b border-ah-gold" />
+            </figure>
           </div>
         </div>
       </section>
@@ -320,11 +334,11 @@ export default function ImmersiveNlp() {
           <div className="ah-reveal relative mx-auto w-full max-w-[440px]">
             <div className="relative aspect-[773/1080] w-full overflow-hidden bg-ah-sand">
               <Image
-                src="/photos/stage-tedx.jpg"
-                alt="Libni on the TEDx stage, in front of a full room"
+                src="/alphahuman/training/libni-teaching.jpg"
+                alt="Libni laughing with the room while teaching the Immersive NLP Practitioner Training"
                 fill
                 sizes="(min-width: 768px) 440px, 90vw"
-                className="object-cover"
+                className="object-cover object-[50%_35%]"
               />
             </div>
             <span aria-hidden className="absolute -top-5 -right-5 h-28 w-28 border-t border-r border-ah-gold" />
@@ -406,8 +420,8 @@ export default function ImmersiveNlp() {
               </h2>
               <p className="mt-6 text-[17px] leading-[1.75] text-ah-dark-taupe">{P.teaching.dayLede}</p>
               <figure className="relative mt-10 hidden max-w-[460px] md:block">
-                <div className="relative aspect-[620/357] w-full overflow-hidden">
-                  <Image src="/photos/stage-goalgetters.jpg" alt="Libni teaching a room at Goal-Getters Academy" fill sizes="460px" className="object-cover" />
+                <div className="relative aspect-[4/5] w-full overflow-hidden">
+                  <Image src="/alphahuman/training/libni-day.jpg" alt="Libni teaching from her chair, one hand raised, on a training day" fill sizes="460px" className="object-cover" />
                 </div>
                 <span aria-hidden className="absolute -bottom-4 -left-4 h-20 w-20 border-b border-l border-ah-gold" />
               </figure>
@@ -423,6 +437,35 @@ export default function ImmersiveNlp() {
                 </li>
               ))}
             </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── INSIDE THE TRAINING ───────────── */}
+      <section className="ah-sec">
+        <div className="ah-wrap">
+          <Eyebrow>{P.inside.eyebrow}</Eyebrow>
+          <Display lines={P.inside.title} className="mt-8" />
+          <div className="mt-14 grid gap-5 md:mt-16 md:grid-cols-2 md:gap-6">
+            {P.inside.photos.map((ph, i) => (
+              <figure
+                key={ph.src}
+                className={`ah-reveal flex flex-col ${i === 2 ? "md:col-start-2 md:row-span-2 md:row-start-1" : ""}`}
+              >
+                <div className={`relative w-full overflow-hidden bg-ah-sand ${i === 2 ? "aspect-[4/5] md:aspect-auto md:flex-1" : "aspect-[16/10]"}`}>
+                  <Image
+                    src={ph.src}
+                    alt={ph.alt}
+                    fill
+                    sizes="(min-width: 768px) 46vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-3 font-ah-display text-[11px] font-semibold uppercase tracking-[0.2em] text-ah-taupe">
+                  {ph.caption}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
