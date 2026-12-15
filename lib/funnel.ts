@@ -528,7 +528,9 @@ export async function enrol(input: EnrolInput): Promise<{ enrolled: string[] }> 
   for (const seq of chosen) {
     if (!seq.steps.length) continue;
     if (input.key && d.enrolments.some((e) => e.key === input.key)) continue;
-    const dup = d.enrolments.find((e) => e.email === email && e.sequenceId === seq.id && (e.status === "active" || now - new Date(e.startedAt).getTime() < 30 * DAY));
+    // A keyed letter (one payment reminder) is unique by its key alone: someone paying weekly
+    // must get a reminder for every payment, not one a month.
+    const dup = !input.key && d.enrolments.find((e) => e.email === email && e.sequenceId === seq.id && (e.status === "active" || now - new Date(e.startedAt).getTime() < 30 * DAY));
     if (dup) continue;
     const e: Enrolment = {
       id: `${seq.id}-${now.toString(36)}-${Math.random().toString(36).slice(2, 6)}`,

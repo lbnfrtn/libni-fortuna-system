@@ -104,7 +104,7 @@ export async function markPaid(orderId: string, payment: PaymentInfo): Promise<M
     amount: peso(payment.amountPHP),
     balance: peso(order.balancePHP),
     via: `${payment.channel}:${payment.method}`,
-  }).catch(() => {});
+  }, order.contact).catch(() => {});
 
   return { order, changed: true, fullyPaid };
 }

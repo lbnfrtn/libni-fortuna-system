@@ -43,6 +43,14 @@ gallery is now 11 photos in even columns (`galleryColumns` in the NLP page): + `
 Not used: the Zoom screenshot (shows participants' full names), near-duplicates of photos already in use.
 Two graduates' names are readable on their certificates (`graduation-online`, `certificates`).
 
+## Checkout alerts and reminders (2026-12-16)
+Libni gets an email (NOTIFY_OWNER_EMAIL, default hello@libni.co) when someone starts checkout, when the
+payment page can't open, on every payment, when a link expires unpaid and when an instalment is overdue.
+Reply goes straight to the student. Needs RESEND_API_KEY on Vercel.
+Fixed: payment reminders were blocked by the "same sequence once in 30 days" rule (weekly payers missed
+most of them); overdue letters now carry a fresh link; people who never paid are not called overdue; a
+failed payment returns to /pay/<order>, not the welcome page.
+
 ## Graduates' video testimonies (2026-12-16)
 Libni sent 5 Vimeo videos (Dani, Mykee, Anna, Cris, Zyra): "can you please add these testimonies!! add a
 write up too". `config/alpha-human-testimonies.ts` holds them; `app/components/alpha-human/testimonies.tsx`

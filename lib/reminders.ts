@@ -32,6 +32,9 @@ export function dueReminders(orders: Order[], todayISO: string): ReminderAction[
   const out: ReminderAction[] = [];
   for (const o of orders) {
     if (o.status === "paid" || o.status === "cancelled") continue;
+    // Started checkout on the site and never paid: that's the "payment-pending" letters' job.
+    // Nothing is "overdue" until they've joined.
+    if (o.createdBy === "website" && !o.instalments.some((i) => i.status === "paid")) continue;
     const next = o.instalments.find((i) => i.status !== "paid");
     if (!next) continue;
     const diff = daysBetween(todayISO, next.dueDate); // +3 = due in 3 days, -3 = 3 days overdue

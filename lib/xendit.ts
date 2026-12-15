@@ -58,7 +58,8 @@ export async function createInvoice(input: CreateInvoiceInput): Promise<CreateIn
     payer_email: input.payerEmail,
     description: input.description,
     success_redirect_url: input.successRedirectUrl,
-    failure_redirect_url: input.successRedirectUrl,
+    // Not the welcome page: a failed payment must never read "You're in". Back to their own pay page.
+    failure_redirect_url: `${baseUrl()}/pay/${encodeURIComponent(input.externalId.split("#")[0])}`,
     // No `payment_methods`: let Xendit present every channel activated on the
     // account (GCash, Maya, QRPh now; cards / direct debit automatically once
     // enabled). Forcing a list 400s if any listed method isn't activated yet.

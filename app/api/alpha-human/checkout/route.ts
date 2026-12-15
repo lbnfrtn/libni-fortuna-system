@@ -3,7 +3,9 @@ import { z } from "zod";
 import { getOffer } from "@/config/offers";
 import { AH_FORMATS, IMMERSIVE_OFFER } from "@/config/alpha-human-immersive";
 import { checkoutWithPlan, intakeLead } from "@/lib/lead";
+import { notifyTeam } from "@/lib/notify";
 import { rateLimit, clientIp } from "@/lib/ratelimit";
+import { peso } from "@/lib/util";
 
 export const runtime = "nodejs";
 
@@ -52,6 +54,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Sorry, that didn't go through. Please try again in a moment." }, { status: 500 });
   }
   const pay = await checkoutWithPlan(lead, plan.id);
-  if (!pay) return NextResponse.json({ error: "We couldn't open the payment page just now. We'll email you your link personally." }, { status: 500 });
+  // Libni hears about every checkout, not only the paid ones (markPaid sends the "you got paid" alert).
+  const contact = { name: d.name, email: d.email, phone: d.phone };
+  const detail = { client: d.name, training: offer.name, plan: plan.label, joining: d.format };
+  if (!pay) {
+    await notifyTeam("Checkout problem: please send this person a payment link", detail, contact);
+    return NextResponse.json({ error: "We couldn't open the payment page just now. We'll email you your link personally." }, { status: 500 });
+  }
+  await notifyTeam("Checkout started, not paid yet", { ...detail, "first payment": peso(pay.amount), total: peso(pay.total) }, contact);
   return NextResponse.json({ ok: true, link: pay.link || pay.manualPayUrl });
 }

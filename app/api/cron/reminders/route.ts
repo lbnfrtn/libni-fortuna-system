@@ -25,15 +25,19 @@ export async function GET(req: Request) {
   let processed = 0;
 
   for (const a of actions) {
-    const order = await store().get(a.orderId);
+    let order = await store().get(a.orderId);
     if (!order) continue;
-    const inst = order.instalments.find((i) => i.n === a.instalmentN);
+    let inst = order.instalments.find((i) => i.n === a.instalmentN);
     if (!inst) continue;
 
-    // Make sure a fresh link exists for the instalment coming due.
-    if (!inst.invoiceUrl && a.kind !== "overdue") {
+    // Make sure the letter carries a link that works. Links last 7 days, so the one made
+    // 3 days before has expired by the time a payment is overdue: make a new one (once).
+    const firstOverdue = a.kind === "overdue" && !order.events.some((e) => e.type === "overdue-tasked" && e.note.includes(`i${a.instalmentN}`));
+    if (!inst.invoiceUrl || firstOverdue) {
       try {
         await generateInstalmentLink(order.id, inst.n);
+        order = (await store().get(a.orderId)) ?? order;
+        inst = order.instalments.find((i) => i.n === a.instalmentN) ?? inst;
       } catch {
         /* link generation is best-effort */
       }
@@ -45,7 +49,7 @@ export async function GET(req: Request) {
       if (!already) {
         await notifyTeam("Instalment overdue — please follow up (human, not a threat)", {
           order: order.id, client: a.name, offer: a.offerSlug, amount: a.amountPHP, due: a.dueDate,
-        });
+        }, order.contact);
         order.events.push({ at: new Date().toISOString(), type: "overdue-tasked", note: `i${inst.n}` });
         await store().put(order);
       }

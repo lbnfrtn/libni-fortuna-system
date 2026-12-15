@@ -43,6 +43,13 @@ describe("dueReminders", () => {
   it("marks overdue when more than 3 days late", () => {
     expect(dueReminders([orderWithNextDue("2026-10-01")], TODAY)[0].kind).toBe("overdue");
   });
+  it("never calls someone overdue who started checkout on the site and didn't pay", () => {
+    const o = orderWithNextDue("2026-10-01");
+    o.createdBy = "website";
+    expect(dueReminders([o], TODAY)).toHaveLength(1); // has paid once: on a plan, so reminded
+    o.instalments.forEach((i) => (i.status = "pending"));
+    expect(dueReminders([o], TODAY)).toHaveLength(0);
+  });
   it("says nothing on an ordinary day", () => {
     expect(dueReminders([orderWithNextDue("2026-12-01")], TODAY)).toHaveLength(0);
   });
