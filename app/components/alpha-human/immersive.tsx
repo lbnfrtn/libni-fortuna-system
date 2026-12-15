@@ -239,6 +239,63 @@ export function Seal({ className = "" }: { className?: string }) {
 }
 
 /**
+ * A certification emblem in the Alpha Human language: the brand's arch, in gold foil, with the
+ * engraved A mark and an ink plaque carrying the certification. Purely decorative (the name is
+ * written out in text next to it), so it is hidden from screen readers.
+ */
+export function CertEmblem({ label, className = "" }: { label: string; className?: string }) {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const gold = `g${uid}`, sheen = `s${uid}`, arc = `a${uid}`, clip = `c${uid}`;
+  const L = label.toUpperCase();
+  const size = L.length <= 4 ? 21 : L.length <= 12 ? 14.5 : 12;
+  const track = L.length <= 4 ? 5 : L.length <= 12 ? 3 : 1.8;
+  const ARCH = "M14 276 V112 A96 96 0 0 1 206 112 V276 Z";
+  return (
+    <svg viewBox="0 0 220 290" aria-hidden className={`font-ah-display ${className}`}>
+      <defs>
+        <linearGradient id={gold} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f7e9cc" />
+          <stop offset=".28" stopColor="#ddb67c" />
+          <stop offset=".52" stopColor="#c99a5b" />
+          <stop offset=".74" stopColor="#ecd3a4" />
+          <stop offset="1" stopColor="#9a6d31" />
+        </linearGradient>
+        <radialGradient id={sheen} cx=".3" cy=".18" r=".7">
+          <stop offset="0" stopColor="#fff8ea" stopOpacity=".55" />
+          <stop offset="1" stopColor="#fff8ea" stopOpacity="0" />
+        </radialGradient>
+        <path id={arc} d="M37 124 A74 74 0 1 1 183 124" />
+        <clipPath id={clip}>
+          <path d={ARCH} />
+        </clipPath>
+      </defs>
+      <path d={ARCH} fill={`url(#${gold})`} />
+      <path d={ARCH} fill={`url(#${sheen})`} />
+      <path d={ARCH} fill="none" stroke="#fbefd6" strokeOpacity=".7" strokeWidth="1.2" />
+      <path d="M24 266 V112 A86 86 0 0 1 196 112 V266 Z" fill="none" stroke="#5b3f16" strokeOpacity=".5" strokeWidth=".9" />
+      <path d="M29 261 V112 A81 81 0 0 1 191 112 V261 Z" fill="none" stroke="#5b3f16" strokeOpacity=".3" strokeWidth=".6" strokeDasharray="1.5 3" />
+      <text fill="#4a3414" fontSize="7" fontWeight="600" letterSpacing="1.55">
+        <textPath href={`#${arc}`} startOffset="50%" textAnchor="middle">
+          ALPHA HUMAN · TRAINING AND COACHING
+        </textPath>
+      </text>
+      <image href="/alphahuman/alpha-human-symbol-engraved.svg" x="88" y="96" width="44" height="51" />
+      <text x="110" y="168" textAnchor="middle" fill="#5b3f16" fontSize="8" fontWeight="600" letterSpacing="3.4">CERTIFIED</text>
+      <text x="110" y="185" textAnchor="middle" fill="#3a2810" fontSize="11.5" fontWeight="700" letterSpacing="2.4">PRACTITIONER</text>
+      <g clipPath={`url(#${clip})`}>
+        <rect x="0" y="200" width="220" height="42" fill="#171717" />
+        <line x1="0" x2="220" y1="204.5" y2="204.5" stroke="#e4c99d" strokeOpacity=".55" strokeWidth=".7" />
+        <line x1="0" x2="220" y1="237.5" y2="237.5" stroke="#e4c99d" strokeOpacity=".55" strokeWidth=".7" />
+      </g>
+      <text x="110" y={221 + size * 0.36} textAnchor="middle" fill="#e4c99d" fontSize={size} fontWeight="700" letterSpacing={track}>
+        {L}
+      </text>
+      <path d="M110 252 l4 4 -4 4 -4 -4z" fill="#5b3f16" fillOpacity=".55" />
+    </svg>
+  );
+}
+
+/**
  * Phone only: a "Reserve your seat" pill once the hero has scrolled away,
  * tucked out of sight while the reserve card or the closing section is on screen.
  */

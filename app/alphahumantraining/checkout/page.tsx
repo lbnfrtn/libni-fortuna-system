@@ -20,7 +20,7 @@ const date = (iso: string) =>
   new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 /** Her four options, shown the way she wrote them, plus the real dates for this buyer. */
-function describe(p: OfferPlan): CheckoutPlan {
+function describe(p: OfferPlan, best: boolean): CheckoutPlan {
   const total = planTotal(p);
   const unit = p.every === "week" ? "week" : "month";
   const s = buildPlanSchedule(p);
@@ -33,9 +33,12 @@ function describe(p: OfferPlan): CheckoutPlan {
   return {
     id: p.id,
     label: p.label,
-    headline: p.deposit ? `${peso(p.deposit)} deposit` : single ? peso(p.amount) : `${p.count} × ${peso(p.amount)}`,
-    detail: p.deposit ? `Then ${p.count} × ${peso(p.amount)}/${unit}` : single ? "One-time payment" : undefined,
-    total: single ? undefined : `Total: ${peso(total)}`,
+    price: peso(p.deposit ?? p.amount),
+    priceNote: p.deposit ? "Deposit" : single ? "One payment" : "Per payment",
+    detail: p.deposit ? `then ${p.count} × ${peso(p.amount)}/${unit}` : single ? undefined : `${p.count} ${unit}ly payments`,
+    total: peso(total),
+    cta: single ? "Pay in full" : p.label.replace(/ payment$/i, ""),
+    best,
     dueToday: peso(s[0].amountPHP),
     schedule,
     totalPlain: single ? `Total: ${peso(total)}` : `Total: ${peso(total)} over ${s.length} payments`,
@@ -45,22 +48,30 @@ function describe(p: OfferPlan): CheckoutPlan {
 export default function Checkout() {
   const offer = getOffer(IMMERSIVE_OFFER);
   if (!offer?.plans?.length || !isSellable(offer)) notFound();
-  const plans = offer.plans.map(describe);
+  const lowest = Math.min(...offer.plans.map(planTotal));
+  const plans = offer.plans.map((p) => describe(p, offer.plans!.length > 1 && planTotal(p) === lowest));
 
   return (
     <section className="ah-wrap pt-12 pb-24 md:pt-20 md:pb-32">
       <Link href="/alphahumantraining/trainings/nlp-practitioner" className="ah-eyebrow !text-ah-taupe hover:!text-ah-ink">
         ← The training
       </Link>
-      <div className="mt-10 max-w-3xl">
-        <Eyebrow>{P.reserve.eyebrow}</Eyebrow>
+      <div className="mx-auto mt-10 max-w-3xl text-center md:mt-6">
+        <div className="flex justify-center">
+          <Eyebrow>{P.reserve.eyebrow}</Eyebrow>
+        </div>
         <Display as="h1" size="h2" lines={["Immersive NLP", "Practitioner Training"]} className="mt-8" />
-        <p className="ah-lede mt-6">{P.reserve.certs}</p>
-        <p className="mt-5 font-ah-display text-[12px] font-semibold uppercase tracking-[0.18em] text-ah-bronze">
-          {P.cohort.dates} · {P.cohort.place} · {P.cohort.formats}
+        <p className="ah-lede mx-auto mt-6 max-w-2xl">{P.reserve.certs}</p>
+        <p className="mt-5 font-ah-display text-[12px] font-semibold uppercase tracking-[0.18em] text-ah-taupe">
+          <span className="block sm:inline">{P.cohort.place}</span>
+          <span className="hidden sm:inline"> · </span>
+          <span className="mt-1 block sm:mt-0 sm:inline">{P.cohort.formats}</span>
+        </p>
+        <p className="mt-10 inline-flex rounded-full border border-ah-sand bg-ah-paper px-6 py-2.5 font-ah-display text-[13px] font-semibold uppercase tracking-[0.2em] text-ah-ink">
+          {P.cohort.dates}
         </p>
       </div>
-      <div className="mt-14 md:mt-16">
+      <div className="mt-12 md:mt-14">
         <CheckoutForm
           plans={plans}
           formats={AH_FORMATS}

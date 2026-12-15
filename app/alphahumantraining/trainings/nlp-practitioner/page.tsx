@@ -7,7 +7,7 @@ import { getOffer } from "@/config/offers";
 import { peso } from "@/lib/util";
 import { Display, Eyebrow } from "@/app/components/alpha-human/blocks";
 import { IconArrow, IconCheck, IconPlay } from "@/app/components/alpha-human/icons";
-import { LevelsClimb, Seal, StickyReserve, UsesTabs } from "@/app/components/alpha-human/immersive";
+import { CertEmblem, LevelsClimb, StickyReserve, UsesTabs } from "@/app/components/alpha-human/immersive";
 
 export const metadata: Metadata = {
   title: P.name,
@@ -301,17 +301,6 @@ export default function ImmersiveNlp() {
               <p className="ah-eyebrow">What you earn</p>
               <p className="mt-5 font-ah-display text-[clamp(1.4rem,2.6vw,2rem)] leading-snug font-light">{P.levels.earnTitle}</p>
               <p className="mt-4 max-w-lg text-[15.5px] leading-relaxed text-[#bfb6a8]">{P.reserve.certs}</p>
-              <ol className="mt-10 border-t border-white/12">
-                {P.levels.list.map((l) => (
-                  <li key={l.title} className="flex gap-5 border-b border-white/12 py-6">
-                    <Seal className="mt-1 shrink-0 text-ah-gold" />
-                    <div>
-                      <p className="font-ah-display text-[17px] font-semibold">{l.title}</p>
-                      <p className="mt-1.5 text-[15px] leading-relaxed text-[#bfb6a8]">{l.cert}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
             </div>
             <figure className="ah-reveal relative mx-auto w-full max-w-[380px]">
               <div className="relative aspect-[4/5] w-full overflow-hidden">
@@ -326,6 +315,18 @@ export default function ImmersiveNlp() {
               <span aria-hidden className="absolute -right-4 -bottom-4 h-20 w-20 border-r border-b border-ah-gold" />
             </figure>
           </div>
+
+          <ol className="mt-20 grid gap-16 md:mt-24 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/10">
+            {P.levels.list.map((l) => (
+              <li key={l.title} className="ah-reveal flex flex-col items-center text-center md:px-8 lg:px-12">
+                <CertEmblem label={l.badge} className="w-[184px] drop-shadow-[0_22px_34px_rgba(0,0,0,.45)] md:w-[212px]" />
+                <span aria-hidden className="mt-9 h-[2px] w-9 bg-ah-gold" />
+                <p className="mt-5 font-ah-display text-[11px] font-semibold tracking-[0.28em] text-[#8f8577]">{l.num}</p>
+                <h3 className="mt-3 font-ah-display text-[clamp(1.45rem,2.1vw,1.8rem)] leading-tight font-light">{l.certName}</h3>
+                <p className="mt-4 max-w-[30ch] text-[15.5px] leading-relaxed text-[#bfb6a8]">{l.cert}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

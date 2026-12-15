@@ -212,6 +212,8 @@ export const IMMERSIVE = {
         moves: [] as { t: string; d: string }[],
         leave: "See how a person builds their experience, and guide them toward a different one.",
         cert: "Your foundation in how people think, communicate and change.",
+        certName: "NLP Practitioner",
+        badge: "NLP",
       },
       {
         num: "02",
@@ -235,6 +237,8 @@ export const IMMERSIVE = {
         moves: [] as { t: string; d: string }[],
         leave: "Guide a client through a complete hypnosis session with confidence and care.",
         cert: "The skill to guide a full session with safety, structure and care.",
+        certName: "Hypnotherapy Practitioner",
+        badge: "Hypnotherapy",
       },
       {
         num: "03",
@@ -261,6 +265,8 @@ export const IMMERSIVE = {
         ],
         leave: "Facilitate a Time Line session from first conversation to complete release.",
         cert: "The method for releasing old emotion and the decisions built on it.",
+        certName: "Time Line Therapy Practitioner",
+        badge: "Time Line Therapy",
       },
     ],
     earnTitle: "Three certifications, earned in the room.",
