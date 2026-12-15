@@ -3,6 +3,7 @@ import { DM_Sans, Montserrat } from "next/font/google";
 import "./ah.css";
 import { Header } from "@/app/components/alpha-human/header";
 import { Footer } from "@/app/components/alpha-human/footer";
+import { Lightbox } from "@/app/components/alpha-human/lightbox";
 import { SITE } from "@/config/alpha-human";
 
 // Alpha Human Training and Coaching keeps its own brand (Montserrat + DM Sans, Ink / Gold / Cream)
@@ -45,6 +46,7 @@ export default function AlphaHumanLayout({ children }: { children: React.ReactNo
         {children}
       </main>
       <Footer />
+      <Lightbox />
     </div>
   );
 }

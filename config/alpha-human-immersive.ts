@@ -7,6 +7,8 @@
 // photos, certifying body, WhatsApp, policy links) are NOT shown until she sends the real thing —
 // see docs/ALPHA-HUMAN.md → "Waiting on Libni".
 
+import { photo } from "@/config/alpha-human-photos";
+
 export const IMMERSIVE = {
   name: "Immersive NLP Practitioner Training",
   eyebrow: "Alpha Human Training and Coaching",
@@ -315,19 +317,8 @@ export const IMMERSIVE = {
     title: ["See what the room", "feels like."],
     // Photos: Libni's folders ~/Downloads/NLP and ~/Downloads/NLP/website (2026-12-15/16).
     // Captions for the new ones are MINE (describe only what the photo shows).
-    photos: [
-      { src: "/alphahuman/training/room.jpg", w: 1800, h: 1012, caption: "The room on a training day", alt: "Libni teaching from the front of the room while students listen and take notes" },
-      { src: "/alphahuman/training/welcome.jpg", w: 1350, h: 1800, caption: "Welcome to the training", alt: "Students seated before a wall of windows over the city, beside a hand-lettered welcome sign" },
-      { src: "/alphahuman/training/flipchart.jpg", w: 1800, h: 1200, caption: "Learning at the flip chart", alt: "A lesson at the flip chart while students listen from their chairs" },
-      { src: "/alphahuman/training/demonstration.jpg", w: 1350, h: 1800, caption: "Libni demonstrating live", alt: "Libni guiding a student through a technique in front of the group" },
-      { src: "/alphahuman/training/practice.jpg", w: 1800, h: 1200, caption: "Practice in small groups", alt: "Two students practising together with their workbooks" },
-      { src: "/alphahuman/training/pairs.jpg", w: 1800, h: 1200, caption: "Practising in pairs", alt: "One student guides another through a technique, Alpha Human workbook in hand" },
-      { src: "/alphahuman/training/online-class.jpg", w: 1350, h: 1800, caption: "In the room and online, one class", alt: "Students gathered around a laptop showing their classmates who joined online" },
-      { src: "/alphahuman/training/graduation-online.jpg", w: 1800, h: 1012, caption: "A certificate for a graduate online", alt: "A certificate held up beside a laptop showing the graduate who joined online" },
-      { src: "/alphahuman/training/graduation-group.jpg", w: 1800, h: 1012, caption: "Graduation, in the room and online", alt: "Classmates celebrating a certificate beside a laptop showing a graduate who joined online" },
-      { src: "/alphahuman/training/graduates.jpg", w: 1350, h: 1800, caption: "Graduation day", alt: "Graduates holding up their certificates, with an online classmate on a laptop" },
-      { src: "/alphahuman/training/certificates.jpg", w: 1800, h: 1200, caption: "A graduate and her certificates", alt: "A smiling graduate holding her certificates by the window" },
-    ],
+    // The album itself (files, captions, alt text) is config/alpha-human-photos.ts.
+    photos: ["room", "welcome", "flipchart", "demonstration", "practice", "pairs", "online-class", "graduation-online", "graduation-group", "certificates"].map(photo),
   },
 
   join: {

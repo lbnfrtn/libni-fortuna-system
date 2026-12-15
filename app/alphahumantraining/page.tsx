@@ -3,6 +3,8 @@ import Image from "next/image";
 import { ABOUT, APP_FEATURES, CREDENTIALS, HOME, TRAININGS } from "@/config/alpha-human";
 import { ArrowLink, ClosingCta, Display, Eyebrow, PressRow, TrainingCard } from "@/app/components/alpha-human/blocks";
 import { IconArrow } from "@/app/components/alpha-human/icons";
+import { PhotoStrip } from "@/app/components/alpha-human/photo-strip";
+import { IMMERSIVE } from "@/config/alpha-human-immersive";
 
 export default function Home() {
   return (
@@ -88,6 +90,20 @@ export default function Home() {
               <TrainingCard key={t.slug} t={t} index={i} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* INSIDE THE TRAINING — swipe, tap to open the album */}
+      <section className="ah-sec pt-0 md:pt-0">
+        <div className="ah-wrap flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div>
+            <Eyebrow>{IMMERSIVE.inside.eyebrow}</Eyebrow>
+            <Display lines={IMMERSIVE.inside.title} className="mt-8" />
+          </div>
+          <ArrowLink href="/alphahumantraining/trainings/nlp-practitioner">See the training</ArrowLink>
+        </div>
+        <div className="mt-12 md:mt-16">
+          <PhotoStrip ids={["welcome", "day-teaching", "flipchart", "demonstration", "pairs", "online-class", "graduation-group", "graduates", "certificates"]} />
         </div>
       </section>
 

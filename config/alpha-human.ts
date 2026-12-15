@@ -62,6 +62,8 @@ export type Training = {
   summary: string;
   facts?: string[];
   badge?: string;
+  /** A photo from the training album (config/alpha-human-photos.ts) shown across the top of the card. */
+  photo?: string;
   open: boolean; // false = "Next intake to be announced"
 };
 
@@ -77,6 +79,7 @@ export const TRAININGS: Training[] = [
     summary:
       "An immersive, live NLP Practitioner training with Hypnotherapy and Time Line Therapy certification, taught by Libni Fortuna.",
     facts: ["Next cohort: January 18–24, 2027", "In person · Hybrid · Online"],
+    photo: "room",
     open: true,
   },
   // Master NLP Practitioner left off for now (Libni, 2026-12-15: "dont put the master nlp yet").

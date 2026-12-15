@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { CTA, PRESS, type Training } from "@/config/alpha-human";
+import { photo } from "@/config/alpha-human-photos";
 import { IconArrow } from "./icons";
 
 /** Light line + Bold line, like the ALPHA / HUMAN wordmark. */
@@ -51,6 +52,7 @@ export function ArrowLink({ href, children, external }: { href: string; children
 
 /** The open training, full width in ink, above the interest-list cards. */
 export function FeaturedTrainingCard({ t }: { t: Training }) {
+  const ph = t.photo ? photo(t.photo) : null;
   return (
     <Link
       href={t.href ?? `/alphahumantraining/apply?training=${t.slug}`}
@@ -64,6 +66,19 @@ export function FeaturedTrainingCard({ t }: { t: Training }) {
         height={312}
         className="pointer-events-none absolute -right-16 -bottom-24 w-[300px] opacity-[0.06]"
       />
+      {ph && (
+        <div className="relative -mx-7 -mt-7 -mb-4 aspect-[16/9] overflow-hidden md:col-span-2 md:-mx-12 md:-mt-12 md:-mb-6 md:aspect-[21/8]">
+          <Image
+            src={ph.src}
+            alt={ph.alt}
+            fill
+            sizes="(min-width: 1200px) 1120px, 100vw"
+            className="object-cover object-[50%_42%] transition-transform duration-[900ms] ease-out group-hover:scale-[1.03]"
+          />
+          <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ah-ink via-ah-ink/5 to-transparent" />
+          <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-ah-ink" />
+        </div>
+      )}
       <div className="relative">
         <div className="flex items-center gap-5">
           <span className="font-ah-display text-[44px] leading-none font-light text-ah-gold">01</span>

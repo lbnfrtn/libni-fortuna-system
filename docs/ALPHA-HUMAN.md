@@ -32,8 +32,8 @@ NLP page (`next.config.mjs`).
 
 ## Training photos (2026-12-15)
 From her folder ~/Downloads/NLP ("please use images from here"), resized to 1800 px with camera/location
-data stripped, in `public/alphahuman/training/`: `libni-teaching` (trainer, R0021476), `graduation` (What you
-earn, DSC01274), `libni-day` (A day in the room, IMG_0484), and her "Inside the training" trio `room`
+data stripped, in `public/alphahuman/training/`: `libni-teaching` (trainer, R0021476), `graduates` (What you
+earn, IMG_0638 — her pick 2026-12-16; the DSC01274 one-graduate photo removed), `day-teaching` (A day in the room, IMG_0490; was the raised-hand IMG_0484, removed at her request 2026-12-16), and her "Inside the training" trio `room`
 (DSC01176), `practice` (R0021338), `demonstration` (IMG_0496). The folder has ~450 photos and ~185 videos.
 
 2026-12-16, from ~/Downloads/NLP/website ("also photos come from here too"): the "Inside the training"
@@ -42,6 +42,15 @@ gallery is now 11 photos in even columns (`galleryColumns` in the NLP page): + `
 `graduation-group` (DSC01256), `graduates` (IMG_0638), `certificates` (R0021485). Captions on these are MINE.
 Not used: the Zoom screenshot (shows participants' full names), near-duplicates of photos already in use.
 Two graduates' names are readable on their certificates (`graduation-online`, `certificates`).
+
+## Photos you can tap (2026-12-16)
+Libni: "please put photos so it can be interactive in different areas of the website". One album,
+`config/alpha-human-photos.ts` (13 photos, story order). Any photo wrapped in `<PhotoButton id>`
+opens it full screen (`app/components/alpha-human/lightbox.tsx`, mounted once in the layout):
+swipe / arrows / ← → to move, Esc, ✕ or swipe down to close. Hover zoom on computers.
+Where: NLP page (gallery, trainer, A day in the room, What you earn), swipeable `PhotoStrip` on the
+Alpha Human home (after the trainings) and on About ("In the training room"), and a photo across the
+top of the training card (`Training.photo`). Captions are MINE.
 
 ## Certification badges + checkout cards (2026-12-16)
 - "What you earn" shows a gold arch emblem per certification (`CertEmblem` in

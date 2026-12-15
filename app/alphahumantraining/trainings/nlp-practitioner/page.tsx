@@ -8,6 +8,7 @@ import { peso } from "@/lib/util";
 import { Display, Eyebrow } from "@/app/components/alpha-human/blocks";
 import { IconArrow, IconCheck, IconPlay } from "@/app/components/alpha-human/icons";
 import { CertEmblem, LevelsClimb, StickyReserve, UsesTabs } from "@/app/components/alpha-human/immersive";
+import { PhotoButton } from "@/app/components/alpha-human/lightbox";
 
 export const metadata: Metadata = {
   title: P.name,
@@ -320,15 +321,15 @@ export default function ImmersiveNlp() {
               <p className="mt-4 max-w-lg text-[15.5px] leading-relaxed text-[#bfb6a8]">{P.reserve.certs}</p>
             </div>
             <figure className="ah-reveal relative mx-auto w-full max-w-[380px]">
-              <div className="relative aspect-[4/5] w-full overflow-hidden">
+              <PhotoButton id="graduates" className="aspect-[4/5]">
                 <Image
-                  src="/alphahuman/training/graduation.jpg"
-                  alt="Libni beside a graduate holding her new certificate"
+                  src="/alphahuman/training/graduates.jpg"
+                  alt="Graduates holding up their certificates, with Libni behind them and a classmate joining on a laptop"
                   fill
                   sizes="(min-width: 768px) 380px, 90vw"
-                  className="object-cover object-[50%_30%]"
+                  className="object-cover object-[50%_62%]"
                 />
-              </div>
+              </PhotoButton>
               <span aria-hidden className="absolute -right-4 -bottom-4 h-20 w-20 border-r border-b border-ah-gold" />
             </figure>
           </div>
@@ -351,7 +352,7 @@ export default function ImmersiveNlp() {
       <section className="ah-sec">
         <div className="ah-wrap grid items-center gap-14 md:grid-cols-[.85fr_1.15fr] md:gap-24">
           <div className="ah-reveal relative mx-auto w-full max-w-[440px]">
-            <div className="relative aspect-[773/1080] w-full overflow-hidden bg-ah-sand">
+            <PhotoButton id="libni-teaching" className="aspect-[773/1080] bg-ah-sand">
               <Image
                 src="/alphahuman/training/libni-teaching.jpg"
                 alt="Libni laughing with the room while teaching the Immersive NLP Practitioner Training"
@@ -359,7 +360,7 @@ export default function ImmersiveNlp() {
                 sizes="(min-width: 768px) 440px, 90vw"
                 className="object-cover object-[50%_35%]"
               />
-            </div>
+            </PhotoButton>
             <span aria-hidden className="absolute -top-5 -right-5 h-28 w-28 border-t border-r border-ah-gold" />
           </div>
           <div className="ah-reveal">
@@ -439,9 +440,9 @@ export default function ImmersiveNlp() {
               </h2>
               <p className="mt-6 text-[17px] leading-[1.75] text-ah-dark-taupe">{P.teaching.dayLede}</p>
               <figure className="relative mt-10 hidden max-w-[460px] md:block">
-                <div className="relative aspect-[4/5] w-full overflow-hidden">
-                  <Image src="/alphahuman/training/libni-day.jpg" alt="Libni teaching from her chair, one hand raised, on a training day" fill sizes="460px" className="object-cover" />
-                </div>
+                <PhotoButton id="day-teaching" className="aspect-[4/5]">
+                  <Image src="/alphahuman/training/day-teaching.jpg" alt="Libni teaching from the front of the room by the windows while the class listens" fill sizes="460px" className="object-cover object-[50%_55%]" />
+                </PhotoButton>
                 <span aria-hidden className="absolute -bottom-4 -left-4 h-20 w-20 border-b border-l border-ah-gold" />
               </figure>
             </div>
@@ -475,7 +476,7 @@ export default function ImmersiveNlp() {
                 <div key={c} className="flex min-w-0 flex-1 flex-col gap-6 md:gap-9">
                   {col.map((ph) => (
                     <figure key={ph.src} className="ah-reveal">
-                      <div className="overflow-hidden bg-ah-sand">
+                      <PhotoButton id={ph.id} className="bg-ah-sand">
                         <Image
                           src={ph.src}
                           alt={ph.alt}
@@ -484,7 +485,7 @@ export default function ImmersiveNlp() {
                           sizes={n === 3 ? "(min-width: 1200px) 360px, 30vw" : "48vw"}
                           className="h-auto w-full"
                         />
-                      </div>
+                      </PhotoButton>
                       <figcaption className="mt-2.5 font-ah-display text-[10px] leading-snug font-semibold uppercase tracking-[0.18em] text-ah-taupe md:mt-3 md:text-[11px] md:tracking-[0.2em]">
                         {ph.caption}
                       </figcaption>

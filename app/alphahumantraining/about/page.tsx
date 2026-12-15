@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ABOUT, CHANNELS } from "@/config/alpha-human";
-import { ClosingCta, Display, Eyebrow, PressRow } from "@/app/components/alpha-human/blocks";
+import { ArrowLink, ClosingCta, Display, Eyebrow, PressRow } from "@/app/components/alpha-human/blocks";
 import { IconPlay } from "@/app/components/alpha-human/icons";
+import { PhotoStrip } from "@/app/components/alpha-human/photo-strip";
 
 export const metadata: Metadata = {
   title: "About Libni",
@@ -73,6 +74,17 @@ export default function About() {
               </p>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* In the training room — swipe, tap to open the album */}
+      <section className="ah-sec border-t border-ah-sand">
+        <div className="ah-wrap flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <Eyebrow>In the training room</Eyebrow>
+          <ArrowLink href="/alphahumantraining/trainings/nlp-practitioner">See the training</ArrowLink>
+        </div>
+        <div className="mt-10 md:mt-12">
+          <PhotoStrip ids={["libni-teaching", "room", "day-teaching", "demonstration", "graduation-online", "graduates"]} />
         </div>
       </section>
 
