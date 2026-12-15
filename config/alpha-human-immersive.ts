@@ -338,8 +338,12 @@ export const IMMERSIVE = {
 
   reserve: {
     eyebrow: "Reserve your seat",
-    // MINE — stands in for her seats / payment placeholders until she sends them.
-    howTo: "Send us your details and we will reply personally by email with payment options and how to confirm your seat.",
+    // HER — sent 2026-12-15 with her payment options.
+    certs: "Our 7-Day NLP Practitioner Training includes 3 American Board certifications: NLP Practitioner, Hypnotherapy Practitioner & Time Line Therapy Practitioner.",
+    // HER — the four options' names, in her order (amounts live in config/offers.ts).
+    ways: "Pay in Full · Split Payment · Monthly · Weekly",
+    // MINE
+    howTo: "Choose how you would like to pay, then make your first payment securely by GCash, Maya, card or QR Ph.",
   },
 
   faq: {
@@ -349,14 +353,14 @@ export const IMMERSIVE = {
       { q: "Do I need any NLP or hypnosis experience?", a: "No. The training starts at the beginning and builds level by level, so you can arrive as a complete beginner or as someone who has picked up pieces along the way." },
       { q: "Do I have to be a coach or therapist?", a: "No. Many people come to understand themselves and communicate better, or to lead teams. If you do plan to work with clients, we cover scope of practice clearly. This training does not make you a licensed mental-health professional." },
       { q: "Can I join online or hybrid?", a: "Yes. You can join in person in Mandaluyong, hybrid, or fully online. Write to us and we will help you choose the format that suits you." },
-      // HER, with her "[ADD CERTIFYING BODY…]" note left off until she sends it.
-      { q: "What will I be certified in?", a: "You will be certified as an NLP Practitioner, in Hypnotherapy, and in Time Line Therapy." },
+      // HER — her certification line, sent 2026-12-15.
+      { q: "What will I be certified in?", a: "Our 7-Day NLP Practitioner Training includes 3 American Board certifications: NLP Practitioner, Hypnotherapy Practitioner & Time Line Therapy Practitioner." },
       { q: "Will I practise, or just watch?", a: "You will do both, and practice is the larger share. You watch each technique demonstrated live, then work through it yourself in small groups with feedback." },
       { q: "What if the work brings up strong emotions?", a: "Change work touches real material, so the room is built for safety. Pacing, consent and nervous system regulation are part of how Libni teaches, and you always choose how far to go." },
       { q: "What if I am not ready for this?", a: "Most people never feel completely ready. If something in you is curious, that is usually enough to begin. Write to us and we can talk it through before you decide." },
       { q: "What if I cannot keep up?", a: "The days are paced so you can learn, not just survive. There is time to practise, ask questions and rest, and you are supported throughout." },
-      // MINE — her answer pointed to a Pay now button that has no payment link yet. {price} = config/offers.ts.
-      { q: "How do I pay and reserve my seat?", a: "The investment is {price}. Tap Reserve your seat and send us your details. We will reply personally by email with payment options and how to confirm your seat." },
+      // MINE — built on her four payment options. {price} = config/offers.ts.
+      { q: "How do I pay and reserve my seat?", a: "The investment is {price}. Tap Reserve your seat and choose how you would like to pay: in full, in two payments, monthly or weekly. You make your first payment securely by GCash, Maya, card or QR Ph, and we email you a link before each payment after that." },
       { q: "Can my company send me or my team?", a: "Yes. Write to us about team or corporate enrolment and we will arrange it with you." },
     ],
   },
@@ -371,5 +375,10 @@ export const IMMERSIVE = {
 
 /** Its price lives in config/offers.ts (the one place prices live). */
 export const IMMERSIVE_OFFER = "alpha-human-nlp";
+
+/** The checkout (her four payment options). */
+export const IMMERSIVE_CHECKOUT = "/alphahumantraining/checkout";
+/** How a student can join; asked at checkout. */
+export const AH_FORMATS = ["In person", "Hybrid", "Online"] as const;
 
 export const IMMERSIVE_APPLY = "/alphahumantraining/apply?training=nlp-practitioner";

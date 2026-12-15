@@ -64,22 +64,34 @@ Training choices come from `TRAININGS` in `config/alpha-human.ts`; closed ones s
 
 Tests: `test/alphaHuman.test.ts`.
 
+## Checkout (2026-12-15)
+`/alphahumantraining/checkout` — every Reserve button on the NLP page (and the sticky bar) leads here.
+The buyer picks one of her four options (`config/offers.ts` → `alpha-human-nlp.plans`), gives name,
+email, WhatsApp and how they will join (In person / Hybrid / Online), ticks consent, and goes straight to
+the Xendit payment page for the first payment (`/api/alpha-human/checkout` → `intakeLead` +
+`checkoutWithPlan` in `lib/lead.ts`). Later payments: the daily reminders cron emails a fresh link 3 days
+before each one and on the day (weekly plan = every week). After paying: `/welcome/alpha-human-nlp`
+(copy in `config/onboarding.ts`, MINE) and the generic "paid-general" letter unless she writes a
+`paid:alpha-human-nlp` one in /admin/email. Tested end to end in test mode (weekly plan, ₱11,200 deposit,
+27 payments to 15 Jun 2027). The Apply form stays for questions.
+
 ## Waiting on Libni
-1. Approve or rewrite every `MINE` line in `config/alpha-human.ts` and `config/alpha-human-immersive.ts`
-   (on the NLP page: the "Send us your details…" line in the Reserve card, and the FAQ answer
-   "How do I pay and reserve my seat?").
-2. **NLP training, from her own page's placeholders:** number of seats, venue details, payment link +
-   payment methods + payment deadline, refund policy, and whether the ₱70,000 and the certification are
-   the same for every format (in person / hybrid / online) — shown as one price for now.
-   (Price given 2026-12-15: "the price is 70,000" → `config/offers.ts`, offer `alpha-human-nlp`, which
-   also lets the Payment Desk send a ₱70,000 link. Instalments/deposit left off until she says.)
+1. Approve or rewrite every `MINE` line in `config/alpha-human.ts`, `config/alpha-human-immersive.ts`
+   and the `alpha-human-nlp` welcome page in `config/onboarding.ts` (on the NLP page: the "Choose how you
+   would like to pay…" line in the Reserve card, and the FAQ answer "How do I pay and reserve my seat?").
+2. **NLP training, from her own page's placeholders:** number of seats, venue details, payment deadline,
+   refund policy, and whether the ₱70,000 and the certification are the same for every format
+   (in person / hybrid / online) — shown as one price for now.
+   (Price + her 4 payment options given 2026-12-15 → `config/offers.ts`, offer `alpha-human-nlp`, `plans`.
+   **When the 2nd Split payment falls is not set by her — it is one month after the first for now.**)
 3. Which body certifies each of the three certificates and what each certificate states (her page:
    "ADD ACCREDITATION OR REGISTRATION NOTE"); whether the site may name Tad James Co. / ABNLP / The American
    Board of Hypnotherapy.
 4. Three graduate testimonials (name + role, with their permission) for a "From the room" section.
 5. Included item 06: "a preparation call or pre-reading before day one" — confirm or drop.
 6. A WhatsApp or phone number, and links for a privacy policy, terms and refund policy (her footer).
-7. Speaker Training details, when ready. **The Master NLP Practitioner training is off the site for now**
+7. **Speaker Training is off the site** (2026-12-15: "remove speaker training because it's not gonna be
+   there"). **The Master NLP Practitioner training is off the site for now**
    (2026-12-15: "dont put the master nlp yet"). Her title stays "Master NLP Practitioner" ("Yes, put it back").
 8. Whether to add a link from libni.co's own menu (e.g. under "Work with Me").
 9. Whether alphahumantraining.com should forward here (keep the `app`, `send`, `resend._domainkey`

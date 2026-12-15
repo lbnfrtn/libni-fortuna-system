@@ -44,6 +44,13 @@ export function addMonths(iso: string, months: number): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** Add whole days to an ISO date, returning ISO (date only). */
+export function addDays(iso: string, days: number): string {
+  const d = new Date(iso + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
 export function todayISO(now = Date.now()): string {
   return new Date(now).toISOString().slice(0, 10);
 }

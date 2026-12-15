@@ -111,21 +111,28 @@ export const OFFERS: Record<string, Offer> = {
   },
 
   // Alpha Human — the 7-day Immersive NLP Practitioner Training (libni.co/alphahumantraining).
-  // Price from Libni, 2026-12-15: "the price is 70,000". People apply on the Alpha Human page and
-  // get a personal reply; the Payment Desk can send the link. Refund terms: hers, not set yet.
+  // Price and the four payment options are Libni's, 2026-12-15 ("Investment: ₱70,000 / We offer
+  // 4 payment options"). Bought straight from libni.co/alphahumantraining/checkout (her ask: "create
+  // like a checkout right away"). Refund terms: hers, not set yet.
   "alpha-human-nlp": {
     slug: "alpha-human-nlp",
     name: "Alpha Human · Immersive NLP Practitioner Training",
-    blurb: "Seven days, three certifications: NLP Practitioner, Hypnotherapy and Time Line Therapy.",
+    blurb: "Seven days, 3 American Board certifications: NLP Practitioner, Hypnotherapy Practitioner & Time Line Therapy Practitioner.",
     track: "consumer",
-    journey: "B",
+    journey: "A",
     pricePHP: 70000,
     allowPayInFull: true,
-    allowInstalments: false,
+    allowInstalments: true,
     allowDeposit: false,
-    callOptional: true,
+    plans: [
+      { id: "full", label: "Pay in Full", amount: 70000, count: 1 },
+      // She didn't say when the 2nd payment falls; one month after the first.
+      { id: "split", label: "Split Payment", amount: 36400, count: 2, every: "month" },
+      { id: "monthly", label: "Monthly", deposit: 14000, amount: 12600, count: 5, every: "month" },
+      { id: "weekly", label: "Weekly", deposit: 11200, amount: 2800, count: 26, every: "week" },
+    ],
     methods: ["GCASH", "PAYMAYA", "QRPH", "CREDIT_CARD"],
-    onboardingPack: "workshops",
+    onboardingPack: "alpha-human-nlp",
     hideFromStart: true, // sold from its own page, not the libni.co recommender
   },
 

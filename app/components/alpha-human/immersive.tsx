@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { IMMERSIVE, IMMERSIVE_APPLY } from "@/config/alpha-human-immersive";
+import { IMMERSIVE, IMMERSIVE_CHECKOUT } from "@/config/alpha-human-immersive";
 import { IconArrow, IconCheck } from "./icons";
 
 /** Arrow keys move between tabs (WAI-ARIA tabs pattern). */
@@ -277,7 +277,7 @@ export function StickyReserve() {
           <span className="block font-ah-display text-[9.5px] font-semibold uppercase tracking-[0.22em] text-ah-soft-gold">Next cohort</span>
           <span className="mt-1 block text-[14px] text-ah-cream">{IMMERSIVE.cohort.dates}</span>
         </p>
-        <Link href={IMMERSIVE_APPLY} tabIndex={show ? 0 : -1} className="ah-btn ah-btn-gold !min-h-[44px] !px-4 !tracking-[0.14em]">
+        <Link href={IMMERSIVE_CHECKOUT} tabIndex={show ? 0 : -1} className="ah-btn ah-btn-gold !min-h-[44px] !px-4 !tracking-[0.14em]">
           Reserve <IconArrow />
         </Link>
       </div>

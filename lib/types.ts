@@ -78,8 +78,26 @@ export interface Offer {
   refundNote?: string;
   /** Where the buyer lands after paying, instead of /welcome/<slug> (digital products have their own page). */
   welcomePath?: string;
+  /**
+   * Fixed payment plans a buyer picks from at checkout (e.g. Alpha Human): each plan's
+   * exact amounts and spacing, as Libni wrote them. Totals can differ from pricePHP.
+   */
+  plans?: OfferPlan[];
   /** EmailOctopus tags for this offer: `started` when checkout begins, `paid` when payment clears (the paid tag starts her automation). */
   emailOctopus?: { started: string; paid: string; linkField?: string };
+}
+
+/**
+ * One fixed payment plan. Optional `deposit` is due today; then `count` payments of
+ * `amount`, one per `every` (the first of them due today when there is no deposit).
+ */
+export interface OfferPlan {
+  id: string;
+  label: string;
+  deposit?: number;
+  amount: number;
+  count: number;
+  every?: "week" | "month";
 }
 
 export type OrderStatus =
@@ -114,6 +132,9 @@ export interface Order {
   offerSlug: string;
   offerName: string;
   planType: PaymentPlanType;
+  /** For offers with fixed plans: which one was chosen (OfferPlan.id / label). */
+  planId?: string;
+  planLabel?: string;
   /** Full contract value in PHP. */
   totalPHP: number;
   /** Free-text description (needed for custom track-D amounts). */

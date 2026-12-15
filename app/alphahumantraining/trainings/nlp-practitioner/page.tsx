@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { CHANNELS, PRESS } from "@/config/alpha-human";
-import { IMMERSIVE as P, IMMERSIVE_APPLY, IMMERSIVE_OFFER } from "@/config/alpha-human-immersive";
+import { IMMERSIVE as P, IMMERSIVE_CHECKOUT, IMMERSIVE_OFFER } from "@/config/alpha-human-immersive";
 import { getOffer } from "@/config/offers";
 import { peso } from "@/lib/util";
 import { Display, Eyebrow } from "@/app/components/alpha-human/blocks";
@@ -300,6 +300,7 @@ export default function ImmersiveNlp() {
             <div>
               <p className="ah-eyebrow">What you earn</p>
               <p className="mt-5 font-ah-display text-[clamp(1.4rem,2.6vw,2rem)] leading-snug font-light">{P.levels.earnTitle}</p>
+              <p className="mt-4 max-w-lg text-[15.5px] leading-relaxed text-[#bfb6a8]">{P.reserve.certs}</p>
               <ol className="mt-10 border-t border-white/12">
                 {P.levels.list.map((l) => (
                   <li key={l.title} className="flex gap-5 border-b border-white/12 py-6">
@@ -512,6 +513,7 @@ export default function ImmersiveNlp() {
                   ["Where", P.cohort.place],
                   ["Format", P.cohort.formats],
                   ...(PRICE ? [["Investment", PRICE]] : []),
+                  ["Ways to pay", P.reserve.ways],
                   ["Every day", P.cohort.hours],
                   ["Seats", P.cohort.seats],
                 ].map(([k, v]) => (
@@ -522,7 +524,7 @@ export default function ImmersiveNlp() {
                 ))}
               </dl>
               <p className="mt-6 text-[15px] leading-relaxed text-ah-dark-taupe">{P.reserve.howTo}</p>
-              <Link href={IMMERSIVE_APPLY} className="ah-btn ah-btn-ink mt-8 w-full">
+              <Link href={IMMERSIVE_CHECKOUT} className="ah-btn ah-btn-ink mt-8 w-full">
                 Reserve your seat <IconArrow />
               </Link>
               <a href={P.close.mailto} className="mt-5 block text-center text-[14px] text-ah-dark-taupe underline decoration-ah-gold underline-offset-4 hover:text-ah-ink">
@@ -578,7 +580,7 @@ export default function ImmersiveNlp() {
             </h2>
             <p className="ah-lede mt-8 max-w-xl">{P.close.lede}</p>
             <div className="mt-11 flex flex-wrap gap-4">
-              <Link href={IMMERSIVE_APPLY} className="ah-btn ah-btn-gold">
+              <Link href={IMMERSIVE_CHECKOUT} className="ah-btn ah-btn-gold">
                 Reserve your seat <IconArrow />
               </Link>
               <a href={P.close.mailto} className="ah-btn ah-btn-line">

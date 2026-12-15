@@ -100,6 +100,16 @@ export const ONBOARDING: Record<string, OnboardingPack> = {
     closing: CONTACT,
   },
 
+  // MINE — Alpha Human Immersive NLP Practitioner Training (2026-12-15), for Libni to approve.
+  "alpha-human-nlp": {
+    intro: "Thank you. Your place in the Immersive NLP Practitioner Training, January 18–24, 2027, is reserved.",
+    steps: [
+      { title: "Check your email", body: "A confirmation is on its way to your inbox." },
+      { title: "Before January 18", body: "We'll write to you personally with the venue details, the schedule and how to prepare." },
+      { title: "On a payment plan?", body: "We'll email you a link a few days before each payment is due, and again on the day." },
+    ],
+    closing: CONTACT,
+  },
   workshops: { intro: "You're registered. Here's what's next.", steps: [{ title: "Save the date", body: "Details and joining instructions are on their way to your inbox." }], closing: CONTACT },
   liberate: { intro: "Welcome to the circle. Here's how we begin.", steps: [
     { title: "Open your portal", body: "Your welcome email has your access code. Sign in with the same email you paid with — the roadmap, each week's session, the replays and the practices all live there.", ctaLabel: "Go to the portal", ctaHref: "/portal/liberate" },

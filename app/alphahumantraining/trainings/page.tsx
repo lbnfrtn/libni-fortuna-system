@@ -4,7 +4,7 @@ import { ClosingCta, PageHead, TrainingCard } from "@/app/components/alpha-human
 
 export const metadata: Metadata = {
   title: "Trainings",
-  description: "The Immersive NLP Practitioner Training with Hypnotherapy and Time Line Therapy certification, plus Speaker Training.",
+  description: "The Immersive NLP Practitioner Training with Hypnotherapy and Time Line Therapy certification, taught live by Libni Fortuna.",
 };
 
 export default function Trainings() {

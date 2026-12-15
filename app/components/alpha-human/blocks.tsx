@@ -54,7 +54,7 @@ export function FeaturedTrainingCard({ t }: { t: Training }) {
   return (
     <Link
       href={t.href ?? `/alphahumantraining/apply?training=${t.slug}`}
-      className="ah-reveal ah-on-ink group relative grid gap-10 overflow-hidden bg-ah-ink p-7 text-ah-cream transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_28px_56px_-28px_rgba(23,23,23,.6)] md:col-span-2 md:grid-cols-[1.25fr_.75fr] md:gap-16 md:p-12"
+      className="ah-reveal ah-on-ink group relative grid gap-10 overflow-hidden bg-ah-ink p-7 text-ah-cream transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_28px_56px_-28px_rgba(23,23,23,.6)] md:col-span-full md:grid-cols-[1.25fr_.75fr] md:gap-16 md:p-12"
     >
       <Image
         src="/alphahuman/alpha-human-symbol-gold.svg"

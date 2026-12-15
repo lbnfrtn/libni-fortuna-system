@@ -1,9 +1,10 @@
-import type { Instalment, Order, PaymentMethod, PaymentPlanType } from "@/lib/types";
+import type { Instalment, OfferPlan, Order, PaymentMethod, PaymentPlanType } from "@/lib/types";
 import { getOffer } from "@/config/offers";
 import { store } from "@/lib/store";
 import { createInvoice } from "@/lib/xendit";
 import { welcomeLink } from "@/lib/downloads";
 import {
+  addDays,
   addMonths,
   instalmentExternalId,
   manualReference,
@@ -21,6 +22,8 @@ export interface CreateOrderInput {
   /** Track D custom amount + description. If omitted, uses offer price. */
   customAmountPHP?: number;
   customDescription?: string;
+  /** For offers with fixed plans (offer.plans): the chosen plan's id. Sets amounts, dates and planType. */
+  planId?: string;
   /** Instalment plan overrides. */
   instalmentCount?: number;
   /** Deposit plan: when the balance is due (ISO). Defaults to +1 month. */
@@ -59,6 +62,21 @@ export function buildSchedule(
   ];
 }
 
+/** The schedule for one of an offer's fixed plans (OfferPlan). No I/O. */
+export function buildPlanSchedule(plan: OfferPlan, now?: number): Array<{ n: number; amountPHP: number; dueDate: string }> {
+  const today = todayISO(now);
+  const step = (k: number) => (k === 0 ? today : plan.every === "week" ? addDays(today, 7 * k) : addMonths(today, k));
+  const out: Array<{ n: number; amountPHP: number; dueDate: string }> = [];
+  if (plan.deposit) out.push({ n: 1, amountPHP: plan.deposit, dueDate: today });
+  for (let i = 0; i < plan.count; i++) {
+    out.push({ n: out.length + 1, amountPHP: plan.amount, dueDate: step(plan.deposit ? i + 1 : i) });
+  }
+  return out;
+}
+
+/** What a fixed plan costs in total. */
+export const planTotal = (plan: OfferPlan) => (plan.deposit ?? 0) + plan.amount * plan.count;
+
 /**
  * Create an order: compute the plan, generate the Xendit link for the FIRST
  * (due-now) instalment, and save the order. Later instalments get their link generated when due
@@ -68,16 +86,18 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
   const offer = getOffer(input.offerSlug);
   if (!offer) throw new Error(`unknown offer: ${input.offerSlug}`);
 
-  const total = input.customAmountPHP ?? offer.pricePHP ?? 0;
+  const fixed = input.planId ? offer.plans?.find((p) => p.id === input.planId) : undefined;
+  if (input.planId && !fixed) throw new Error(`${offer.name} has no "${input.planId}" plan`);
+  const total = fixed ? planTotal(fixed) : input.customAmountPHP ?? offer.pricePHP ?? 0;
   if (total <= 0) {
     throw new Error(
       `No price for "${offer.name}". Set a price in config/offers.ts or pass a custom amount.`
     );
   }
-  // Guard against plans the offer doesn't allow.
-  if (input.planType === "instalment" && !offer.allowInstalments)
+  // Guard against plans the offer doesn't allow (a fixed plan is allowed by definition).
+  if (!fixed && input.planType === "instalment" && !offer.allowInstalments)
     throw new Error(`${offer.name} does not offer instalments`);
-  if (input.planType === "deposit" && !offer.allowDeposit)
+  if (!fixed && input.planType === "deposit" && !offer.allowDeposit)
     throw new Error(`${offer.name} does not offer a deposit plan`);
 
   const now = input.now ?? Date.now();
@@ -86,12 +106,15 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
   const description =
     input.customDescription || `${offer.name}${offer.priceUnit ? ` (${offer.priceUnit})` : ""}`;
 
-  const schedule = buildSchedule(input.planType, total, {
-    instalmentCount: input.instalmentCount ?? offer.instalmentCount,
-    depositFraction: offer.depositFraction,
-    balanceDueDate: input.balanceDueDate,
-    now,
-  });
+  const schedule = fixed
+    ? buildPlanSchedule(fixed, now)
+    : buildSchedule(input.planType, total, {
+        instalmentCount: input.instalmentCount ?? offer.instalmentCount,
+        depositFraction: offer.depositFraction,
+        balanceDueDate: input.balanceDueDate,
+        now,
+      });
+  const planType: PaymentPlanType = fixed ? (schedule.length > 1 ? "instalment" : "full") : input.planType;
 
   const instalments: Instalment[] = schedule.map((s) => ({
     n: s.n,
@@ -119,7 +142,8 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
     id,
     offerSlug: offer.slug,
     offerName: offer.name,
-    planType: input.planType,
+    planType,
+    ...(fixed ? { planId: fixed.id, planLabel: fixed.label } : {}),
     totalPHP: total,
     description,
     contact: input.contact,
@@ -130,7 +154,7 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
     createdAt: new Date(now).toISOString(),
     createdBy: input.createdBy,
     manual: { reference: manualReference() },
-    events: [{ at: new Date(now).toISOString(), type: "created", note: `plan=${input.planType} total=${peso(total)}` }],
+    events: [{ at: new Date(now).toISOString(), type: "created", note: `plan=${fixed ? fixed.id : planType} total=${peso(total)}` }],
   };
 
   await store().put(order);

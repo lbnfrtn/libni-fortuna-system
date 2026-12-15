@@ -19,7 +19,7 @@ describe("Alpha Human enquiry check", () => {
     });
   });
   it("interest-list trainings say so", () => {
-    expect(AH_TRAININGS.speaker).toBe("Speaker Training (interest list)");
+    expect(AH_TRAININGS.speaker).toBeUndefined();
     expect(AH_TRAININGS["master-nlp"]).toBeUndefined();
     expect(AH_TRAININGS.unsure).toBe("Not sure yet");
   });

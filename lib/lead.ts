@@ -130,6 +130,39 @@ export async function selfPayAfterApply(lead: LeadInput): Promise<SelfPay | null
   };
 }
 
+/**
+ * Pay-now checkout for an offer with fixed plans (offer.plans): create the order for the
+ * chosen plan and start the payment-link letter. Returns null if the link couldn't be made.
+ */
+export async function checkoutWithPlan(lead: LeadInput, planId: string): Promise<SelfPay | null> {
+  const offer = getOffer(lead.offerSlug);
+  if (!offer?.plans?.some((p) => p.id === planId)) return null;
+  let order;
+  try {
+    order = await createOrder({
+      offerSlug: offer.slug,
+      planType: "full", // replaced by the plan's own shape
+      planId,
+      contact: { name: lead.name, email: lead.email, phone: lead.phone },
+      createdBy: "website",
+    });
+  } catch (e) {
+    console.error("[lead] plan checkout order failed", e);
+    return null;
+  }
+  const first = order.instalments[0];
+  const manualPayUrl = `${(process.env.APP_BASE_URL || "").replace(/\/$/, "")}/pay/${order.id}`;
+  await enrol({
+    email: lead.email, name: lead.name, trigger: "payment-pending",
+    vars: { offer: offer.name, payment_link: first.invoiceUrl || manualPayUrl, amount: String(first.amountPHP) },
+  }).catch(() => {});
+  return {
+    plan: order.planType === "full" ? "full" : "instalment", link: first.invoiceUrl, manualPayUrl, amount: first.amountPHP,
+    total: order.totalPHP, offer: offer.name,
+    instalments: order.instalments.map((i) => ({ n: i.n, amount: i.amountPHP, dueDate: i.dueDate })),
+  };
+}
+
 export async function intakeLead(lead: LeadInput): Promise<LeadResult> {
   const offer = getOffer(lead.offerSlug);
   // Waitlist if: no price / explicitly waitlist-only / a capped offer is full.

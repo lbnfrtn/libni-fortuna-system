@@ -80,15 +80,7 @@ export const TRAININGS: Training[] = [
     open: true,
   },
   // Master NLP Practitioner left off for now (Libni, 2026-12-15: "dont put the master nlp yet").
-  {
-    slug: "speaker",
-    // HER — program name from the app brief
-    name: "Speaker Training",
-    kicker: "Training",
-    // MINE
-    summary: "Train with a TEDx speaker. Join the interest list to hear first when the next intake opens.",
-    open: false,
-  },
+  // Speaker Training removed (Libni, 2026-12-15: "remove speaker training because it's not gonna be there").
 ];
 
 export const trainingBySlug = (slug: string) => TRAININGS.find((t) => t.slug === slug);
