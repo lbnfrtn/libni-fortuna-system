@@ -72,6 +72,16 @@ Where: NLP page (gallery, trainer, A day in the room, What you earn), swipeable 
 Alpha Human home (after the trainings) and on About ("In the training room"), and a photo across the
 top of the training card (`Training.photo`). Captions are MINE.
 
+## Photos inside the wordy sections (2026-12-16)
+Libni: "add some photos too on some sections so its not wordy!" 14 new photos from ~/Downloads/NLP, placed
+with `<Shot id>` (`app/components/alpha-human/shot.tsx`): Start here, each "Use it everywhere" tab, Is this
+for you, The idea underneath, each of the three levels, In person / Online, Questions. Tab, level
+and format photos are set by `photo` + `photoPos` in `config/alpha-human-immersive.ts`. No words removed.
+Libni swapped five of them the same day: she chose R0021328 for Start here, and asked for something "more
+professional" than the makeup-table pair, the red mirror, the laptop at the flip chart, and her peace sign. Keep
+backgrounds tidy and poses proper. Do not bring those back.
+Left out on purpose: photos of people crying or lying in trance, and the Zoom screenshot (shows surnames).
+
 ## "American Board certified" (2026-12-16)
 Libni: "also emphasize that they are american board certified nlp". Every graduate card carries
 "American Board Certified NLP Practitioner"; also in the testimonies intro, the page's facts strip, "What you

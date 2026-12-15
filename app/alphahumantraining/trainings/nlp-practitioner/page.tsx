@@ -9,6 +9,7 @@ import { Display, Eyebrow } from "@/app/components/alpha-human/blocks";
 import { IconArrow, IconCheck, IconPlay } from "@/app/components/alpha-human/icons";
 import { CertEmblem, LevelsClimb, StickyReserve, UsesTabs } from "@/app/components/alpha-human/immersive";
 import { PhotoButton } from "@/app/components/alpha-human/lightbox";
+import { Shot } from "@/app/components/alpha-human/shot";
 import { Testimonies } from "@/app/components/alpha-human/testimonies";
 
 export const metadata: Metadata = {
@@ -138,6 +139,7 @@ export default function ImmersiveNlp() {
             <div className="md:sticky md:top-28 md:self-start">
               <Eyebrow>{P.start.eyebrow}</Eyebrow>
               <Display lines={["The user manual", "for your own mind."]} className="mt-8 !text-[clamp(2rem,3.7vw,3.1rem)]" />
+              <Shot id="small-group" pos="50% 40%" aspect="aspect-[5/4]" corner="left" className="mt-10" />
             </div>
             <div>
               <p className="font-ah-display text-[clamp(1.2rem,2vw,1.5rem)] leading-[1.5] font-light">{P.start.lead}</p>
@@ -219,6 +221,7 @@ export default function ImmersiveNlp() {
                   See what you will learn <IconArrow />
                 </a>
               </div>
+              <Shot id="listening" pos="20% 50%" corner="left" className="mt-12" />
             </div>
             <ul>
               {P.forYou.nods.map((n) => (
@@ -275,14 +278,17 @@ export default function ImmersiveNlp() {
       {/* ───────────── THE IDEA UNDERNEATH ───────────── */}
       <section className="ah-sec">
         <div className="ah-wrap">
-          <div className="max-w-4xl">
-            <Eyebrow>{P.method.ideaEyebrow}</Eyebrow>
-            <Display lines={P.method.ideaTitle} className="mt-8" />
-            {P.method.idea.map((t) => (
-              <p key={t} className="mt-7 text-[17px] leading-[1.75] text-ah-dark-taupe">
-                {t}
-              </p>
-            ))}
+          <Eyebrow>{P.method.ideaEyebrow}</Eyebrow>
+          <Display lines={P.method.ideaTitle} className="mt-8" />
+          <div className="mt-10 grid items-center gap-10 md:mt-14 md:grid-cols-2 md:gap-16 lg:gap-20">
+            <Shot id="class-skyline" pos="50% 60%" corner="left" className="ah-reveal" />
+            <div>
+              {P.method.idea.map((t, i) => (
+                <p key={t} className={`text-[17px] leading-[1.75] text-ah-dark-taupe md:text-[18px] ${i ? "mt-7" : ""}`}>
+                  {t}
+                </p>
+              ))}
+            </div>
           </div>
           <ol className="relative mt-16 grid gap-10 md:mt-20 md:grid-cols-4 md:gap-8">
             <span aria-hidden className="absolute top-[7px] right-[12%] left-[1%] hidden h-px bg-ah-gold/60 md:block" />
@@ -507,11 +513,14 @@ export default function ImmersiveNlp() {
         <div className="ah-wrap ah-sec">
           <Eyebrow>{P.join.eyebrow}</Eyebrow>
           <Display lines={P.join.title} className="mt-8" />
-          <ul className="mt-14 grid max-w-4xl gap-px bg-white/12 md:grid-cols-2">
+          <ul className="mt-14 grid gap-14 md:grid-cols-2 md:gap-10 lg:gap-14">
             {P.join.formats.map((f) => (
-              <li key={f.t} className="ah-reveal bg-ah-ink py-8 md:px-9 md:py-4 md:first:pl-0">
-                <FormatIcon online={f.t === "Online"} />
-                <p className="ah-eyebrow mt-7">{f.kicker}</p>
+              <li key={f.t} className="ah-reveal">
+                <Shot id={f.photo} pos={f.photoPos} sizes="(min-width: 768px) 540px, 92vw" />
+                <div className="mt-8">
+                  <FormatIcon online={f.t === "Online"} />
+                </div>
+                <p className="ah-eyebrow mt-6">{f.kicker}</p>
                 <h3 className="mt-3 font-ah-display text-[24px] font-semibold">{f.t}</h3>
                 <p className="mt-3 text-[15.5px] leading-relaxed text-[#bfb6a8]">{f.d}</p>
               </li>
@@ -575,6 +584,7 @@ export default function ImmersiveNlp() {
             <h2 className="ah-display mt-8 text-[clamp(1.75rem,3vw,2.4rem)] font-light">
               Things people ask <b className="font-bold">before they say yes.</b>
             </h2>
+            <Shot id="libni-smiling" pos="50% 26%" aspect="aspect-[3/2] md:aspect-[4/5]" corner="left" sizes="(min-width: 768px) 420px, 92vw" className="mt-10" />
           </div>
           <div className="border-t border-ah-sand">
             {P.faq.items.map((f, i) => (

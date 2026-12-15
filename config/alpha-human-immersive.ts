@@ -77,6 +77,8 @@ export const IMMERSIVE = {
     tabs: [
       {
         label: "Everyday life",
+        photo: "balcony",
+        photoPos: "40% 35%",
         title: "Stop being run by the same reactions.",
         sound:
           "You know exactly what you should do, and still catch yourself putting it off, snapping at someone you love, or replaying the same thought at 2am.",
@@ -90,6 +92,8 @@ export const IMMERSIVE = {
       },
       {
         label: "Work and business",
+        photo: "presenting",
+        photoPos: "50% 30%",
         title: "Communicate so people say yes.",
         sound:
           "Your offer is good, your idea is solid and your team is capable, yet conversations stall, people hear something other than what you meant, or you go blank at the moment that matters.",
@@ -104,6 +108,8 @@ export const IMMERSIVE = {
       },
       {
         label: "Relationships",
+        photo: "conversation",
+        photoPos: "50% 45%",
         title: "Be understood, and understand.",
         sound: "You and someone you care about keep having the same argument, and somehow you are both sure you are right.",
         lines: [
@@ -116,6 +122,8 @@ export const IMMERSIVE = {
       },
       {
         label: "Leadership",
+        photo: "sharing",
+        photoPos: "50% 42%",
         title: "Lead people, not just tasks.",
         sound:
           "You are great at the work. Leading the people doing the work asks for a different set of skills, and nobody ever taught you them.",
@@ -129,6 +137,8 @@ export const IMMERSIVE = {
       },
       {
         label: "Helping others",
+        photo: "guiding",
+        photoPos: "50% 52%",
         title: "Give your clients real tools.",
         sound:
           "You care about helping people change, and you want more than good intentions: methods you can trust, session after session.",
@@ -216,6 +226,8 @@ export const IMMERSIVE = {
         cert: "Your foundation in how people think, communicate and change.",
         certName: "NLP Practitioner",
         badge: "NLP",
+        photo: "teaching-flip-chart",
+        photoPos: "50% 50%",
       },
       {
         num: "02",
@@ -241,6 +253,8 @@ export const IMMERSIVE = {
         cert: "The skill to guide a full session with safety, structure and care.",
         certName: "Hypnotherapy Practitioner",
         badge: "Hypnotherapy",
+        photo: "suggestion",
+        photoPos: "60% 45%",
       },
       {
         num: "03",
@@ -269,6 +283,8 @@ export const IMMERSIVE = {
         cert: "The method for releasing old emotion and the decisions built on it.",
         certName: "Time Line Therapy Practitioner",
         badge: "Time Line Therapy",
+        photo: "session",
+        photoPos: "55% 52%",
       },
     ],
     // "American Board" made prominent 2026-12-16 at her request. Words only: never their name or seal on our emblem.
@@ -328,8 +344,8 @@ export const IMMERSIVE = {
     // Hybrid and Online are the same thing (Libni, 2026-12-16: "online and hybrid are the same"), so two ways.
     title: ["Two ways to join.", "Always live."] as [string, string],
     formats: [
-      { kicker: "The full experience", t: "In person", d: "Be in the room in Mandaluyong, Metro Manila. Demonstrations up close, practice partners beside you, and the energy of a group learning together." },
-      { kicker: "From anywhere", t: "Online", d: "Join the room live by video from wherever you are. Same days, same teaching, taught as it happens, with practice in small breakout groups." },
+      { kicker: "The full experience", t: "In person", photo: "class-by-the-windows", photoPos: "50% 62%", d: "Be in the room in Mandaluyong, Metro Manila. Demonstrations up close, practice partners beside you, and the energy of a group learning together." },
+      { kicker: "From anywhere", t: "Online", photo: "online-seat", photoPos: "50% 50%", d: "Join the room live by video from wherever you are. Same days, same teaching, taught as it happens, with practice in small breakout groups." },
     ],
     hoursNote: "Every day runs 8:00am to 6:00pm Philippine time.",
     includedEyebrow: "Included",

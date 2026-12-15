@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { IMMERSIVE, IMMERSIVE_CHECKOUT } from "@/config/alpha-human-immersive";
 import { IconArrow, IconCheck } from "./icons";
+import { Shot } from "./shot";
 
 /** Arrow keys move between tabs (WAI-ARIA tabs pattern). */
 function useTabKeys(count: number, set: (i: number) => void, current: number) {
@@ -69,6 +70,7 @@ export function UsesTabs() {
             <h3 className="font-ah-display text-[clamp(1.7rem,3.2vw,2.5rem)] leading-[1.12] font-light tracking-[-0.015em]">{t.title}</h3>
             <p className="ah-eyebrow mt-10">Sound familiar?</p>
             <p className="mt-4 border-l border-ah-gold pl-5 text-[17px] leading-[1.7] text-[#d9d2c6]">{t.sound}</p>
+            <Shot id={t.photo} pos={t.photoPos} aspect="aspect-[16/10]" className="mt-9" />
           </div>
           <div className="ah-fade">
             <p className="ah-eyebrow">With NLP you learn to</p>
@@ -146,7 +148,8 @@ export function LevelsClimb() {
                 {l.curTitle}
               </h3>
               <p className="mt-6 text-[17px] leading-[1.75] text-ah-dark-taupe">{l.lede}</p>
-              <div className="mt-10 bg-ah-ink p-6 text-ah-cream md:p-7">
+              <Shot id={l.photo} pos={l.photoPos} className="mt-8" />
+              <div className="bg-ah-ink p-6 text-ah-cream md:p-7">
                 <p className="ah-eyebrow !text-ah-soft-gold">You leave able to</p>
                 <p className="mt-3 font-ah-display text-[18px] leading-snug font-light">{l.leave}</p>
               </div>
