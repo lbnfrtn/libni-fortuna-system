@@ -75,7 +75,7 @@ export const TRAININGS: Training[] = [
     // HER — her page "Alpha Human — Immersive NLP Practitioner Training" (2026-12-15). Hypnotherapy and
     // Time Line Therapy are part of this one 7-day training now (Libni, 2026-12-15: "It's all one training now").
     name: "Immersive NLP Practitioner",
-    kicker: "7 days · 3 certifications",
+    kicker: "7 days · 3 American Board certifications",
     summary:
       "An immersive, live NLP Practitioner training with Hypnotherapy and Time Line Therapy certification, taught by Libni Fortuna.",
     facts: ["Next cohort: January 18–24, 2027", "In person · Online"],

@@ -72,6 +72,13 @@ Where: NLP page (gallery, trainer, A day in the room, What you earn), swipeable 
 Alpha Human home (after the trainings) and on About ("In the training room"), and a photo across the
 top of the training card (`Training.photo`). Captions are MINE.
 
+## "American Board certified" (2026-12-16)
+Libni: "also emphasize that they are american board certified nlp". Every graduate card carries
+"American Board Certified NLP Practitioner"; also in the testimonies intro, the page's facts strip, "What you
+earn", the training card and the included list. Text only, no ABNLP/ABH seal. Her certificates (photo
+`certificates.jpg`) carry the ABNLP seal on the NLP one and the American Board of Hypnotherapy seal on the
+hypnosis one; the seal on the Time Line Therapy one isn't visible there.
+
 ## Certification badges + checkout cards (2026-12-16)
 - "What you earn" shows a gold arch emblem per certification (`CertEmblem` in
   `app/components/alpha-human/immersive.tsx`; engraved mark `public/alphahuman/alpha-human-symbol-engraved.svg`).

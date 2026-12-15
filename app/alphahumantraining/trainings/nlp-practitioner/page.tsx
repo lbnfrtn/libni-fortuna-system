@@ -318,8 +318,8 @@ export default function ImmersiveNlp() {
           <div className="mt-20 grid items-center gap-12 md:mt-28 md:grid-cols-[1.15fr_.85fr] md:gap-20">
             <div>
               <p className="ah-eyebrow">What you earn</p>
-              <p className="mt-5 font-ah-display text-[clamp(1.4rem,2.6vw,2rem)] leading-snug font-light">{P.levels.earnTitle}</p>
-              <p className="mt-4 max-w-lg text-[15.5px] leading-relaxed text-[#bfb6a8]">{P.reserve.certs}</p>
+              <Display lines={P.levels.earnTitle} className="mt-6 !text-[clamp(2rem,4vw,3.3rem)]" />
+              <p className="mt-6 max-w-lg text-[15.5px] leading-relaxed text-[#bfb6a8]">{P.reserve.certs}</p>
             </div>
             <figure className="ah-reveal relative mx-auto w-full max-w-[380px]">
               <PhotoButton id="graduates" className="aspect-[4/5]">
@@ -340,7 +340,7 @@ export default function ImmersiveNlp() {
               <li key={l.title} className="ah-reveal flex flex-col items-center text-center md:px-8 lg:px-12">
                 <CertEmblem label={l.badge} className="w-[184px] drop-shadow-[0_22px_34px_rgba(0,0,0,.45)] md:w-[212px]" />
                 <span aria-hidden className="mt-9 h-[2px] w-9 bg-ah-gold" />
-                <p className="mt-5 font-ah-display text-[11px] font-semibold tracking-[0.28em] text-[#8f8577]">{l.num}</p>
+                <p className="mt-5 font-ah-display text-[11px] font-semibold tracking-[0.2em] text-ah-soft-gold uppercase">{P.levels.earnTag}</p>
                 <h3 className="mt-3 font-ah-display text-[clamp(1.45rem,2.1vw,1.8rem)] leading-tight font-light">{l.certName}</h3>
                 <p className="mt-4 max-w-[30ch] text-[15.5px] leading-relaxed text-[#bfb6a8]">{l.cert}</p>
               </li>

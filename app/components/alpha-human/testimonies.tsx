@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { TESTIMONIES, TESTIMONIES_INTRO as T, clock, type Testimony } from "@/config/alpha-human-testimonies";
 import { IMMERSIVE as P } from "@/config/alpha-human-immersive";
 import { Display, Eyebrow } from "./blocks";
-import { IconArrow, IconClose } from "./icons";
+import { IconArrow, IconCheck, IconClose } from "./icons";
 
 // Graduates' video testimonies (config/alpha-human-testimonies.ts). Each card shows the poster,
 // their words and a short write-up; tapping it plays the video full screen (Vimeo player, loaded
@@ -66,14 +66,20 @@ export function Testimonies({ cta }: { cta: { href: string; label: string } }) {
                 <span className="mt-1.5 block font-ah-display text-[26px] leading-none font-semibold">{t.name}</span>
               </span>
             </button>
+            <p className="mt-5 flex items-center gap-2.5 font-ah-display text-[12px] leading-snug font-semibold tracking-[0.02em] text-ah-soft-gold md:text-[12.5px]">
+              <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ah-gold text-ah-ink">
+                <IconCheck size={12} />
+              </span>
+              {T.credential}
+            </p>
             {t.quote && (
-              <blockquote className="mt-6 mb-3.5 font-ah-display text-[18px] leading-[1.45] font-light md:text-[19px]">
+              <blockquote className="mt-4 mb-3.5 font-ah-display text-[18px] leading-[1.45] font-light md:text-[19px]">
                 <span aria-hidden className="mr-0.5 text-ah-gold">“</span>
                 {t.quote}
                 <span aria-hidden className="text-ah-gold">”</span>
               </blockquote>
             )}
-            <p className={`${t.quote ? "" : "mt-6 "}text-[14.5px] leading-relaxed text-[#9d9384]`}>{t.story}</p>
+            <p className={`${t.quote ? "" : "mt-4 "}text-[14.5px] leading-relaxed text-[#9d9384]`}>{t.story}</p>
           </li>
         ))}
 

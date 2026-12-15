@@ -17,7 +17,7 @@ export const IMMERSIVE = {
     "An immersive, live NLP Practitioner training with Hypnotherapy and Time Line Therapy certification, taught by Libni Fortuna. Join in person in Mandaluyong or online.",
   tagline: "Human Potential. Conscious Change. Exceptional Leadership.",
   description:
-    "Immersive NLP Practitioner training with Hypnotherapy and Time Line Therapy certification, taught live by Libni Fortuna.",
+    "Seven-day NLP Practitioner training with three American Board certifications: NLP, Hypnotherapy and Time Line Therapy. Taught live by Libni Fortuna.",
 
   cohort: {
     dates: "January 18–24, 2027",
@@ -29,7 +29,7 @@ export const IMMERSIVE = {
   },
 
   facts: [
-    { k: "Seven days, three certifications", v: "NLP Practitioner, Hypnotherapy and Time Line Therapy, in one training." },
+    { k: "Three American Board certifications", v: "NLP Practitioner, Hypnotherapy and Time Line Therapy, in one seven-day training." },
     { k: "Live, two ways", v: "In person in Mandaluyong or online. Always real practice, with feedback." },
     { k: "Next cohort", v: "January 18–24, 2027 · Mandaluyong, Metro Manila" },
   ],
@@ -271,7 +271,9 @@ export const IMMERSIVE = {
         badge: "Time Line Therapy",
       },
     ],
-    earnTitle: "Three certifications, earned in the room.",
+    // "American Board" made prominent 2026-12-16 at her request. Words only: never their name or seal on our emblem.
+    earnTitle: ["Three American Board", "certifications."] as [string, string],
+    earnTag: "American Board certified",
   },
 
   trainer: {
@@ -335,7 +337,7 @@ export const IMMERSIVE = {
     includedLede:
       "Whichever way you join, you learn live and you practise with real people, in a group small enough that you are seen and coached.",
     included: [
-      "Certification in NLP Practitioner, Hypnotherapy and Time Line Therapy",
+      "Three American Board certifications: NLP Practitioner, Hypnotherapy and Time Line Therapy",
       "A training manual written by Libni, yours to keep",
       "Live demonstrations of every core technique",
       "Guided practice with feedback, not just observation",

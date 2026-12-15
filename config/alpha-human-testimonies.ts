@@ -29,8 +29,10 @@ const thumb = (id: string, width: number) => `https://i.vimeocdn.com/video/${id}
 export const TESTIMONIES_INTRO = {
   eyebrow: "In their own words",
   title: ["Seven days,", "in their own words."] as [string, string],
+  // Libni, 2026-12-16: "emphasize that they are american board certified nlp". Shown on every card.
+  credential: "American Board Certified NLP Practitioner",
   lede:
-    "Eight graduates of the Immersive NLP Practitioner Training, in the room and online, on what the seven days changed for them: finding their voice, healing old patterns, speaking to their community with more clarity, and bringing it all home.",
+    "Eight American Board certified NLP Practitioners, trained in the room and online, on what the seven days changed for them: finding their voice, healing old patterns, speaking to their community with more clarity, and bringing it all home.",
 };
 
 export const TESTIMONIES: Testimony[] = [
