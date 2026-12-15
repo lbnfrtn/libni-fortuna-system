@@ -43,6 +43,10 @@ gallery is now 11 photos in even columns (`galleryColumns` in the NLP page): + `
 Not used: the Zoom screenshot (shows participants' full names), near-duplicates of photos already in use.
 Two graduates' names are readable on their certificates (`graduation-online`, `certificates`).
 
+## Two ways to join (2026-12-16)
+Libni: "online and hybrid are the same". Hybrid is gone everywhere; it is In person or Online
+(`AH_FORMATS`). The Online card keeps the Hybrid card's words (live by video, same days, same teaching).
+
 ## Photos you can tap (2026-12-16)
 Libni: "please put photos so it can be interactive in different areas of the website". One album,
 `config/alpha-human-photos.ts` (13 photos, story order). Any photo wrapped in `<PhotoButton id>`
@@ -89,7 +93,7 @@ Tests: `test/alphaHuman.test.ts`.
 ## Checkout (2026-12-15)
 `/alphahumantraining/checkout` — every Reserve button on the NLP page (and the sticky bar) leads here.
 The buyer picks one of her four options (`config/offers.ts` → `alpha-human-nlp.plans`), gives name,
-email, WhatsApp and how they will join (In person / Hybrid / Online), ticks consent, and goes straight to
+email, WhatsApp and how they will join (In person / Online), ticks consent, and goes straight to
 the Xendit payment page for the first payment (`/api/alpha-human/checkout` → `intakeLead` +
 `checkoutWithPlan` in `lib/lead.ts`). Later payments: the daily reminders cron emails a fresh link 3 days
 before each one and on the day (weekly plan = every week). After paying: `/welcome/alpha-human-nlp`
@@ -103,7 +107,7 @@ before each one and on the day (weekly plan = every week). After paying: `/welco
    would like to pay…" line in the Reserve card, and the FAQ answer "How do I pay and reserve my seat?").
 2. **NLP training, from her own page's placeholders:** number of seats, venue details, payment deadline,
    refund policy, and whether the ₱70,000 and the certification are the same for every format
-   (in person / hybrid / online) — shown as one price for now.
+   (in person / online) — shown as one price for now.
    (Price + her 4 payment options given 2026-12-15 → `config/offers.ts`, offer `alpha-human-nlp`, `plans`.
    **When the 2nd Split payment falls is not set by her — it is one month after the first for now.**)
 3. Which body certifies each of the three certificates and what each certificate states (her page:

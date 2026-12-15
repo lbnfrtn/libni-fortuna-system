@@ -503,10 +503,10 @@ export default function ImmersiveNlp() {
         <div className="ah-wrap ah-sec">
           <Eyebrow>{P.join.eyebrow}</Eyebrow>
           <Display lines={P.join.title} className="mt-8" />
-          <ul className="mt-14 grid gap-px bg-white/12 md:grid-cols-3">
-            {P.join.formats.map((f, i) => (
+          <ul className="mt-14 grid max-w-4xl gap-px bg-white/12 md:grid-cols-2">
+            {P.join.formats.map((f) => (
               <li key={f.t} className="ah-reveal bg-ah-ink py-8 md:px-9 md:py-4 md:first:pl-0">
-                <FormatIcon kind={i} />
+                <FormatIcon online={f.t === "Online"} />
                 <p className="ah-eyebrow mt-7">{f.kicker}</p>
                 <h3 className="mt-3 font-ah-display text-[24px] font-semibold">{f.t}</h3>
                 <p className="mt-3 text-[15.5px] leading-relaxed text-[#bfb6a8]">{f.d}</p>
@@ -647,23 +647,14 @@ function ThreePlaces() {
   );
 }
 
-function FormatIcon({ kind }: { kind: number }) {
+function FormatIcon({ online }: { online: boolean }) {
   const common = { width: 40, height: 40, viewBox: "0 0 40 40", fill: "none", "aria-hidden": true, className: "text-ah-gold" } as const;
-  if (kind === 0)
+  if (!online)
     return (
       <svg {...common}>
         <circle cx="14" cy="13" r="5" stroke="currentColor" strokeWidth="1.3" />
         <circle cx="27" cy="13" r="5" stroke="currentColor" strokeWidth="1.3" />
         <path d="M5 33c0-5 4-9 9-9s9 4 9 9M18 33c0-5 4-9 9-9s9 4 9 9" stroke="currentColor" strokeWidth="1.3" />
-      </svg>
-    );
-  if (kind === 1)
-    return (
-      <svg {...common}>
-        <circle cx="11" cy="14" r="4.5" stroke="currentColor" strokeWidth="1.3" />
-        <path d="M3 33c0-4.5 3.6-8 8-8s8 3.5 8 8" stroke="currentColor" strokeWidth="1.3" />
-        <rect x="21" y="9" width="16" height="12" stroke="currentColor" strokeWidth="1.3" />
-        <path d="M26 25h6M29 21v4" stroke="currentColor" strokeWidth="1.3" />
       </svg>
     );
   return (

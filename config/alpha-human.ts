@@ -78,7 +78,7 @@ export const TRAININGS: Training[] = [
     kicker: "7 days · 3 certifications",
     summary:
       "An immersive, live NLP Practitioner training with Hypnotherapy and Time Line Therapy certification, taught by Libni Fortuna.",
-    facts: ["Next cohort: January 18–24, 2027", "In person · Hybrid · Online"],
+    facts: ["Next cohort: January 18–24, 2027", "In person · Online"],
     photo: "room",
     open: true,
   },

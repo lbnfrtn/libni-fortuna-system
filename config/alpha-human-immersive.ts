@@ -14,7 +14,7 @@ export const IMMERSIVE = {
   eyebrow: "Alpha Human Training and Coaching",
   headline: ["Become the practitioner", "people trust with their change."] as [string, string],
   lede:
-    "An immersive, live NLP Practitioner training with Hypnotherapy and Time Line Therapy certification, taught by Libni Fortuna. Join in person in Mandaluyong, hybrid, or fully online.",
+    "An immersive, live NLP Practitioner training with Hypnotherapy and Time Line Therapy certification, taught by Libni Fortuna. Join in person in Mandaluyong or online.",
   tagline: "Human Potential. Conscious Change. Exceptional Leadership.",
   description:
     "Immersive NLP Practitioner training with Hypnotherapy and Time Line Therapy certification, taught live by Libni Fortuna.",
@@ -22,7 +22,7 @@ export const IMMERSIVE = {
   cohort: {
     dates: "January 18–24, 2027",
     place: "Mandaluyong, Metro Manila",
-    formats: "In person · Hybrid · Online",
+    formats: "In person · Online",
     hours: "8:00am to 6:00pm Philippine time",
     later: "More dates to be announced",
     seats: "Seats are limited",
@@ -30,7 +30,7 @@ export const IMMERSIVE = {
 
   facts: [
     { k: "Seven days, three certifications", v: "NLP Practitioner, Hypnotherapy and Time Line Therapy, in one training." },
-    { k: "Live, three ways", v: "In person in Mandaluyong, hybrid, or fully online. Always real practice, with feedback." },
+    { k: "Live, two ways", v: "In person in Mandaluyong or online. Always real practice, with feedback." },
     { k: "Next cohort", v: "January 18–24, 2027 · Mandaluyong, Metro Manila" },
   ],
 
@@ -323,11 +323,11 @@ export const IMMERSIVE = {
 
   join: {
     eyebrow: "How to join",
-    title: ["Three ways to join.", "Always live."] as [string, string],
+    // Hybrid and Online are the same thing (Libni, 2026-12-16: "online and hybrid are the same"), so two ways.
+    title: ["Two ways to join.", "Always live."] as [string, string],
     formats: [
       { kicker: "The full experience", t: "In person", d: "Be in the room in Mandaluyong, Metro Manila. Demonstrations up close, practice partners beside you, and the energy of a group learning together." },
-      { kicker: "Room and screen", t: "Hybrid", d: "Join the room live by video while others attend in person. Same days, same teaching, taught as it happens." },
-      { kicker: "From anywhere", t: "Online", d: "Join from wherever you are, live and on the same schedule, with practice in small breakout groups." },
+      { kicker: "From anywhere", t: "Online", d: "Join the room live by video from wherever you are. Same days, same teaching, taught as it happens, with practice in small breakout groups." },
     ],
     hoursNote: "Every day runs 8:00am to 6:00pm Philippine time.",
     includedEyebrow: "Included",
@@ -359,7 +359,7 @@ export const IMMERSIVE = {
     items: [
       { q: "Do I need any NLP or hypnosis experience?", a: "No. The training starts at the beginning and builds level by level, so you can arrive as a complete beginner or as someone who has picked up pieces along the way." },
       { q: "Do I have to be a coach or therapist?", a: "No. Many people come to understand themselves and communicate better, or to lead teams. If you do plan to work with clients, we cover scope of practice clearly. This training does not make you a licensed mental-health professional." },
-      { q: "Can I join online or hybrid?", a: "Yes. You can join in person in Mandaluyong, hybrid, or fully online. Write to us and we will help you choose the format that suits you." },
+      { q: "Can I join online?", a: "Yes. You can join in person in Mandaluyong or online, live by video. Write to us and we will help you choose the format that suits you." },
       // HER — her certification line, sent 2026-12-15.
       { q: "What will I be certified in?", a: "Our 7-Day NLP Practitioner Training includes 3 American Board certifications: NLP Practitioner, Hypnotherapy Practitioner & Time Line Therapy Practitioner." },
       { q: "Will I practise, or just watch?", a: "You will do both, and practice is the larger share. You watch each technique demonstrated live, then work through it yourself in small groups with feedback." },
@@ -386,6 +386,6 @@ export const IMMERSIVE_OFFER = "alpha-human-nlp";
 /** The checkout (her four payment options). */
 export const IMMERSIVE_CHECKOUT = "/alphahumantraining/checkout";
 /** How a student can join; asked at checkout. */
-export const AH_FORMATS = ["In person", "Hybrid", "Online"] as const;
+export const AH_FORMATS = ["In person", "Online"] as const;
 
 export const IMMERSIVE_APPLY = "/alphahumantraining/apply?training=nlp-practitioner";
