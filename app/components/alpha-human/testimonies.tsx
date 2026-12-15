@@ -57,26 +57,28 @@ export function Testimonies({ cta }: { cta: { href: string; label: string } }) {
               </span>
               <span
                 aria-hidden
-                className="absolute top-1/2 left-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-black/25 text-ah-cream backdrop-blur-sm transition-colors duration-300 group-hover:border-ah-gold group-hover:bg-ah-gold group-hover:text-ah-ink"
+                className="absolute right-5 bottom-5 grid h-14 w-14 place-items-center rounded-full border border-white/60 bg-black/25 text-ah-cream backdrop-blur-sm transition-colors duration-300 group-hover:border-ah-gold group-hover:bg-ah-gold group-hover:text-ah-ink"
               >
                 <PlayMark />
               </span>
-              <span className="absolute inset-x-5 bottom-5">
+              <span className="absolute right-24 bottom-5 left-5">
                 <span className="block font-ah-display text-[10.5px] font-semibold uppercase tracking-[0.22em] text-ah-soft-gold">{t.theme}</span>
                 <span className="mt-1.5 block font-ah-display text-[26px] leading-none font-semibold">{t.name}</span>
               </span>
             </button>
-            <blockquote className="mt-6 font-ah-display text-[18px] leading-[1.45] font-light md:text-[19px]">
-              <span aria-hidden className="mr-0.5 text-ah-gold">“</span>
-              {t.quote}
-              <span aria-hidden className="text-ah-gold">”</span>
-            </blockquote>
-            <p className="mt-3.5 text-[14.5px] leading-relaxed text-[#9d9384]">{t.story}</p>
+            {t.quote && (
+              <blockquote className="mt-6 mb-3.5 font-ah-display text-[18px] leading-[1.45] font-light md:text-[19px]">
+                <span aria-hidden className="mr-0.5 text-ah-gold">“</span>
+                {t.quote}
+                <span aria-hidden className="text-ah-gold">”</span>
+              </blockquote>
+            )}
+            <p className={`${t.quote ? "" : "mt-6 "}text-[14.5px] leading-relaxed text-[#9d9384]`}>{t.story}</p>
           </li>
         ))}
 
-        <li className="ah-reveal">
-          <div className="flex h-full min-h-[22rem] flex-col justify-between border border-white/12 p-7 md:aspect-[4/5] md:h-auto md:min-h-0 md:p-9">
+        <li className="ah-reveal md:max-lg:col-span-2">
+          <div className="flex h-full min-h-[22rem] flex-col justify-between border border-white/12 p-7 md:h-auto md:min-h-[18rem] md:p-9 lg:aspect-[4/5] lg:min-h-0">
             <div>
               <p className="ah-eyebrow">Next cohort</p>
               <p className="mt-5 font-ah-display text-[clamp(1.6rem,2.4vw,2rem)] leading-tight font-semibold">{P.cohort.dates}</p>

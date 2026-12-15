@@ -19,7 +19,8 @@ export type Testimony = {
   /** Where the face sits in the poster when it's cropped into the card. */
   focus?: string;
   theme: string;
-  quote: string;
+  /** Their exact words. Left out until we have the transcript; never made up. */
+  quote?: string;
   story: string;
 };
 
@@ -29,7 +30,7 @@ export const TESTIMONIES_INTRO = {
   eyebrow: "In their own words",
   title: ["Seven days,", "in their own words."] as [string, string],
   lede:
-    "Five graduates of the Immersive NLP Practitioner Training, in the room and online, on what the seven days changed for them: finding their voice, healing old patterns, speaking to their community with more clarity, and bringing it all home.",
+    "Eight graduates of the Immersive NLP Practitioner Training, in the room and online, on what the seven days changed for them: finding their voice, healing old patterns, speaking to their community with more clarity, and bringing it all home.",
 };
 
 export const TESTIMONIES: Testimony[] = [
@@ -58,6 +59,19 @@ export const TESTIMONIES: Testimony[] = [
     quote: "All I'm going to say is, this is going to change your game.",
     story:
       "Mykee talks about Time Line Therapy and healing what is stored in the unconscious mind, bringing NLP into the girl community she is building, and why she is grateful for a trainer who doesn't gatekeep.",
+  },
+  {
+    // Libni's dad ("this is king (my dad)", 2026-12-16): the write-up says so, so visitors know.
+    vimeo: "1255594504",
+    name: "King",
+    w: 640,
+    h: 360,
+    seconds: 326,
+    poster: thumb("2237893079-74ff7a5979b9c02ba019801e4d9a57f88d037a1ca8bc11b0189afd66bd7e4377", 1280),
+    theme: "A student of life",
+    quote: "I'm a student of life, and here in NLP, it has broadened my understanding.",
+    story:
+      "King is Libni's dad, and the most senior in the batch. He talks about limiting beliefs that were deeply rooted, learning compassion for ourselves, and a passion that stays regardless of age.",
   },
   {
     vimeo: "1255593361",
@@ -93,6 +107,31 @@ export const TESTIMONIES: Testimony[] = [
     quote: "I made it to day seven. I made it to the graduation.",
     story:
       "A new mom joining from the province, Zyra talks about learning alongside her practice partners and how excited she is to share it with her family.",
+  },
+  {
+    // No transcript on Vimeo yet (2026-12-16): add `quote`, a real `theme` and `story` once there is.
+    vimeo: "1255596390",
+    name: "Jerome",
+    w: 640,
+    h: 1138,
+    seconds: 153,
+    poster: thumb("2237896422-33643a60ad81c7f777a413e3b51920a2aac19aa2474742af34678415d2373a9a", 720),
+    focus: "50% 45%",
+    theme: "In the room",
+    story: "Watch Jerome's video, filmed in the training room.",
+  },
+  {
+    vimeo: "1255596389",
+    name: "Aira",
+    w: 640,
+    h: 1138,
+    seconds: 73,
+    poster: thumb("2237896433-2aab345039a6360882ef823da3f4df75587c5a0f32ff84b096bb7f50538b2e75", 720),
+    focus: "50% 45%",
+    theme: "Beginning again",
+    quote: "I would say this is also an answered prayer.",
+    story:
+      "Aira arrived in the middle of rebuilding a career and a life, and talks about wanting to expand again, learning from each person in the room, and creating change that starts with ourselves.",
   },
 ];
 

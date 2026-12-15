@@ -52,7 +52,7 @@ most of them); overdue letters now carry a fresh link; people who never paid are
 failed payment returns to /pay/<order>, not the welcome page.
 
 ## Graduates' video testimonies (2026-12-16)
-Libni sent 5 Vimeo videos (Dani, Mykee, Anna, Cris, Zyra): "can you please add these testimonies!! add a
+Libni sent 8 Vimeo videos (Dani, Mykee, Anna, Cris, Zyra, then King = her dad, Jerome, Aira; Jerome's quote waits for a transcript): "can you please add these testimonies!! add a
 write up too". `config/alpha-human-testimonies.ts` holds them; `app/components/alpha-human/testimonies.tsx`
 shows them ("Seven days, in their own words.") on the NLP page (after Your trainer) and the Alpha Human
 home (after the trainer). Quotes are THEIR words from Vimeo's automatic transcripts; themes, write-ups and
