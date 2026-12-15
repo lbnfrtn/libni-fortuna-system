@@ -9,6 +9,7 @@ import { Display, Eyebrow } from "@/app/components/alpha-human/blocks";
 import { IconArrow, IconCheck, IconPlay } from "@/app/components/alpha-human/icons";
 import { CertEmblem, LevelsClimb, StickyReserve, UsesTabs } from "@/app/components/alpha-human/immersive";
 import { PhotoButton } from "@/app/components/alpha-human/lightbox";
+import { Testimonies } from "@/app/components/alpha-human/testimonies";
 
 export const metadata: Metadata = {
   title: P.name,
@@ -394,6 +395,9 @@ export default function ImmersiveNlp() {
           </div>
         </div>
       </section>
+
+      {/* ───────────── IN THEIR OWN WORDS (graduates' videos) ───────────── */}
+      <Testimonies cta={{ href: IMMERSIVE_CHECKOUT, label: "Reserve your seat" }} />
 
       {/* ───────────── HOW YOU WILL BE TAUGHT ───────────── */}
       <section className="ah-sec bg-ah-sand/45">

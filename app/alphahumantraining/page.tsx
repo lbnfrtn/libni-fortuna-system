@@ -4,6 +4,7 @@ import { ABOUT, APP_FEATURES, CREDENTIALS, HOME, TRAININGS } from "@/config/alph
 import { ArrowLink, ClosingCta, Display, Eyebrow, PressRow, TrainingCard } from "@/app/components/alpha-human/blocks";
 import { IconArrow } from "@/app/components/alpha-human/icons";
 import { PhotoStrip } from "@/app/components/alpha-human/photo-strip";
+import { Testimonies } from "@/app/components/alpha-human/testimonies";
 import { IMMERSIVE } from "@/config/alpha-human-immersive";
 
 export default function Home() {
@@ -140,6 +141,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* GRADUATES, IN THEIR OWN WORDS (videos) */}
+      <Testimonies cta={{ href: "/alphahumantraining/trainings/nlp-practitioner", label: "See the training" }} />
 
       {/* APP */}
       <section className="ah-sec">

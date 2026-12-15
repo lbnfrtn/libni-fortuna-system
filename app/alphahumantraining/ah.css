@@ -205,6 +205,22 @@
     }
   }
 
+  /* Video testimonies: swipe row on phones, grid on computers (app/components/alpha-human/testimonies.tsx). */
+  .ah-vids {
+    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding-inline: 20px; scroll-padding-inline: 20px; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .ah-vids::-webkit-scrollbar { display: none; }
+  .ah-vids > li { flex: 0 0 min(80vw, 340px); scroll-snap-align: start; }
+  @media (min-width: 768px) {
+    .ah-vids {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; overflow: visible;
+      max-width: 1200px; margin-inline: auto; padding-inline: 40px;
+    }
+    .ah-vids > li { flex: none; }
+  }
+  @media (min-width: 1024px) { .ah-vids { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 36px; } }
+
   /* Full-screen album */
   .ah-lightbox { animation: ah-fade-in .25s ease both; }
   .ah-lightbox-img { animation: ah-fade-in .35s ease both; }

@@ -43,6 +43,14 @@ gallery is now 11 photos in even columns (`galleryColumns` in the NLP page): + `
 Not used: the Zoom screenshot (shows participants' full names), near-duplicates of photos already in use.
 Two graduates' names are readable on their certificates (`graduation-online`, `certificates`).
 
+## Graduates' video testimonies (2026-12-16)
+Libni sent 5 Vimeo videos (Dani, Mykee, Anna, Cris, Zyra): "can you please add these testimonies!! add a
+write up too". `config/alpha-human-testimonies.ts` holds them; `app/components/alpha-human/testimonies.tsx`
+shows them ("Seven days, in their own words.") on the NLP page (after Your trainer) and the Alpha Human
+home (after the trainer). Quotes are THEIR words from Vimeo's automatic transcripts; themes, write-ups and
+the section intro are MINE. Tap a card → the Vimeo player opens full screen (loaded only on tap, dnt=1).
+Posters are Vimeo's thumbnails; to change one, change it in Vimeo and update the `poster` link.
+
 ## Two ways to join (2026-12-16)
 Libni: "online and hybrid are the same". Hybrid is gone everywhere; it is In person or Online
 (`AH_FORMATS`). The Online card keeps the Hybrid card's words (live by video, same days, same teaching).
