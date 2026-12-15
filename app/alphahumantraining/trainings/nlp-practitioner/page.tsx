@@ -517,7 +517,7 @@ export default function ImmersiveNlp() {
                   ["Every day", P.cohort.hours],
                   ["Seats", P.cohort.seats],
                 ].map(([k, v]) => (
-                  <div key={k} className="grid grid-cols-[5.5rem_1fr] gap-3 border-t border-ah-sand py-3.5">
+                  <div key={k} className="grid grid-cols-[6.75rem_1fr] gap-3 border-t border-ah-sand py-3.5">
                     <dt className="font-ah-display text-[11px] font-semibold uppercase tracking-[0.18em] text-ah-taupe">{k}</dt>
                     <dd className={k === "Investment" ? "font-ah-display text-[17px] font-semibold" : undefined}>{v}</dd>
                   </div>
