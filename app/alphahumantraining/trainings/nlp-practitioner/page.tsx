@@ -16,6 +16,23 @@ export const metadata: Metadata = {
 };
 
 // The price lives in config/offers.ts only.
+/**
+ * Split photos into n columns that end level: tallest photos are placed first, each into the
+ * shortest column so far; then each column keeps the config order (so graduation sits at the end).
+ */
+function galleryColumns<T extends { w: number; h: number }>(photos: readonly T[], n: number): T[][] {
+  const tall = (ph: T) => ph.h / ph.w + 0.2; // + caption and gap
+  const cols: number[][] = Array.from({ length: n }, () => []);
+  const height = new Array(n).fill(0);
+  const order = photos.map((_, i) => i).sort((x, y) => tall(photos[y]) - tall(photos[x]) || x - y);
+  for (const i of order) {
+    const c = height.indexOf(Math.min(...height));
+    cols[c].push(i);
+    height[c] += tall(photos[i]);
+  }
+  return cols.map((col) => col.sort((x, y) => x - y).map((i) => photos[i]));
+}
+
 const PRICE_PHP = getOffer(IMMERSIVE_OFFER)?.pricePHP;
 const PRICE = PRICE_PHP ? peso(PRICE_PHP) : null;
 /** FAQ answers may say {price}; without a price the sentence is left out. */
@@ -448,27 +465,35 @@ export default function ImmersiveNlp() {
         <div className="ah-wrap">
           <Eyebrow>{P.inside.eyebrow}</Eyebrow>
           <Display lines={P.inside.title} className="mt-8" />
-          <div className="mt-14 grid gap-5 md:mt-16 md:grid-cols-2 md:gap-6">
-            {P.inside.photos.map((ph, i) => (
-              <figure
-                key={ph.src}
-                className={`ah-reveal flex flex-col ${i === 2 ? "md:col-start-2 md:row-span-2 md:row-start-1" : ""}`}
-              >
-                <div className={`relative w-full overflow-hidden bg-ah-sand ${i === 2 ? "aspect-[4/5] md:aspect-auto md:flex-1" : "aspect-[16/10]"}`}>
-                  <Image
-                    src={ph.src}
-                    alt={ph.alt}
-                    fill
-                    sizes="(min-width: 768px) 46vw, 100vw"
-                    className="object-cover"
-                  />
+          {/* Even columns: each photo goes to the shortest column so far (2 on phones, 3 on computers). */}
+          {([
+            [2, "mt-14 flex gap-3 md:hidden"],
+            [3, "mt-16 hidden gap-6 md:flex"],
+          ] as const).map(([n, cls]) => (
+            <div key={n} className={cls}>
+              {galleryColumns(P.inside.photos, n).map((col, c) => (
+                <div key={c} className="flex min-w-0 flex-1 flex-col gap-6 md:gap-9">
+                  {col.map((ph) => (
+                    <figure key={ph.src} className="ah-reveal">
+                      <div className="overflow-hidden bg-ah-sand">
+                        <Image
+                          src={ph.src}
+                          alt={ph.alt}
+                          width={ph.w}
+                          height={ph.h}
+                          sizes={n === 3 ? "(min-width: 1200px) 360px, 30vw" : "48vw"}
+                          className="h-auto w-full"
+                        />
+                      </div>
+                      <figcaption className="mt-2.5 font-ah-display text-[10px] leading-snug font-semibold uppercase tracking-[0.18em] text-ah-taupe md:mt-3 md:text-[11px] md:tracking-[0.2em]">
+                        {ph.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
                 </div>
-                <figcaption className="mt-3 font-ah-display text-[11px] font-semibold uppercase tracking-[0.2em] text-ah-taupe">
-                  {ph.caption}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+              ))}
+            </div>
+          ))}
         </div>
       </section>
 

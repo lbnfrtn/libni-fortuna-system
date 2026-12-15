@@ -36,6 +36,19 @@ data stripped, in `public/alphahuman/training/`: `libni-teaching` (trainer, R002
 earn, DSC01274), `libni-day` (A day in the room, IMG_0484), and her "Inside the training" trio `room`
 (DSC01176), `practice` (R0021338), `demonstration` (IMG_0496). The folder has ~450 photos and ~185 videos.
 
+2026-12-16, from ~/Downloads/NLP/website ("also photos come from here too"): the "Inside the training"
+gallery is now 11 photos in even columns (`galleryColumns` in the NLP page): + `welcome` (IMG_0435),
+`flipchart` (R0021317 2), `pairs` (R0021434), `online-class` (IMG_0105), `graduation-online` (DSC01250),
+`graduation-group` (DSC01256), `graduates` (IMG_0638), `certificates` (R0021485). Captions on these are MINE.
+Not used: the Zoom screenshot (shows participants' full names), near-duplicates of photos already in use.
+Two graduates' names are readable on their certificates (`graduation-online`, `certificates`).
+
+## Certification badges + checkout cards (2026-12-16)
+- "What you earn" shows a gold arch emblem per certification (`CertEmblem` in
+  `app/components/alpha-human/immersive.tsx`; engraved mark `public/alphahuman/alpha-human-symbol-engraved.svg`).
+  Inspired by a reference she sent, deliberately in Alpha Human's own shapes; no American Board name or seal on it.
+- Checkout: four payment cards in one row; "Best value" ribbon = lowest total (MINE wording).
+
 ## Where things are
 - **All the words:** `config/alpha-human.ts`. Each item is marked `HER` (Libni's own words, source named)
   or `MINE` (written by Claude — Libni to approve or rewrite).
